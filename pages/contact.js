@@ -6,7 +6,7 @@ export default function Contact() {
   const subject = encodeURIComponent('PulseAI reader enquiry')
   const body = encodeURIComponent('Hello PulseAI team,\n\nI am getting in touch about:\n\n')
   return (
-    <SiteChrome>
+    <SiteChrome active="/contact">
       <Head>
         <title>Contact PulseAI</title>
         <meta name="description" content="Contact PulseAI with reader feedback, corrections, story tips and general enquiries." />
