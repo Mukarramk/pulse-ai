@@ -11,6 +11,8 @@ export default function Editorial({ editions }) {
       <Head>
         <title>Monthly Editorial — PulseAI</title>
         <meta name="description" content="The monthly PulseAI editorial: an original perspective from the Editor-in-Chief on an important shift in AI and technology." />
+        <meta property="og:title" content="Monthly Editorial — PulseAI" />
+        <meta property="og:description" content="The monthly PulseAI editorial: an original perspective from the Editor-in-Chief on an important shift in AI and technology." />
       </Head>
       <section className="page-hero">
         <p className="eyebrow">The monthly editorial</p>
