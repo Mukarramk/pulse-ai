@@ -27,6 +27,18 @@ export default function About() {
           <p>PulseAI is built in India and intended for readers worldwide.</p>
         </aside>
       </section>
+      <section className="about-pathways" aria-labelledby="about-pathways-heading">
+        <div className="section-header">
+          <h2 className="section-label" id="about-pathways-heading">Explore PulseAI</h2>
+          <span className="section-meta">Choose how you want to read</span>
+        </div>
+        <div className="about-pathway-grid">
+          <a className="about-pathway" href="/daily"><span className="eyebrow">Every day</span><strong>Daily Pulse</strong><span>Selected stories and concise context.</span></a>
+          <a className="about-pathway" href="/editorial"><span className="eyebrow">Every month</span><strong>Editor’s Editorial</strong><span>An original perspective on a consequential issue.</span></a>
+          <a className="about-pathway" href="/deep-dives"><span className="eyebrow">In depth</span><strong>Deep Dives</strong><span>Long-form analysis for curious professionals.</span></a>
+          <a className="about-pathway" href="/blog"><span className="eyebrow">Community voices</span><strong>Guest Blog</strong><span>Perspectives from outside contributors.</span></a>
+        </div>
+      </section>
       <section className="page-cta">
         <h2>Have a question, correction or story suggestion?</h2>
         <p>We welcome thoughtful feedback from readers.</p>
