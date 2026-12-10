@@ -6,6 +6,7 @@ const primaryLinks = [
   { href: '/editorial', label: 'Editorial' },
   { href: '/blog', label: 'Guest Blog' },
   { href: '/about', label: 'About' },
+  { href: '/#pricing', label: 'Pro' },
 ]
 
 export function SiteHeader({ active = '' }) {
