@@ -7,6 +7,8 @@ export default function Refund() {
       <Head>
         <title>Refund Policy — PulseAI</title>
         <meta name="description" content="PulseAI Pro free-trial, subscription cancellation and refund terms." />
+        <meta property="og:title" content="Refund Policy — PulseAI" />
+        <meta property="og:description" content="PulseAI Pro free-trial, subscription cancellation and refund terms." />
       </Head>
       <SiteChrome>
 
