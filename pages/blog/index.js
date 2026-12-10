@@ -11,6 +11,8 @@ export default function BlogIndex({ posts }) {
       <Head>
         <title>Guest Blog — PulseAI</title>
         <meta name="description" content="Perspectives and original contributions from writers exploring AI, technology and their impact." />
+        <meta property="og:title" content="Guest Blog — PulseAI" />
+        <meta property="og:description" content="Perspectives and original contributions from writers exploring AI, technology and their impact." />
       </Head>
       <section className="page-hero">
         <p className="eyebrow">Guest contributions</p>
