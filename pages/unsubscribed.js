@@ -1,17 +1,12 @@
 import Head from 'next/head'
 import Link from 'next/link'
+import SiteChrome from '../components/SiteChrome'
 
 export default function Unsubscribed() {
   return (
     <>
-      <Head><title>Unsubscribed — PulseAI</title></Head>
-      <div className="container">
-        <header className="header">
-          <Link href="/" className="logo">
-            <span className="logo-mark">P</span>
-            <span className="logo-text">PulseAI</span>
-          </Link>
-        </header>
+      <Head><title>Unsubscribed — PulseAI</title><meta name="robots" content="noindex, nofollow" /></Head>
+      <SiteChrome>
         <div className="article-shell" style={{ textAlign: 'center', padding: '64px 32px' }}>
           <h1 className="article-title">You've been unsubscribed</h1>
           <p style={{ fontSize: '16px', color: 'var(--muted)', margin: '16px 0 32px' }}>
@@ -25,7 +20,7 @@ export default function Unsubscribed() {
             
           </Link>
         </div>
-      </div>
+      </SiteChrome>
     </>
   );
 }
