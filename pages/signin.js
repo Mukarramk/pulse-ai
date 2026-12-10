@@ -1,5 +1,6 @@
 import Head from 'next/head'
 import Link from 'next/link'
+import SiteChrome from '../components/SiteChrome'
 import { useRouter } from 'next/router'
 import { useEffect, useState } from 'react'
 
@@ -51,16 +52,10 @@ export default function SignIn() {
     <>
       <Head>
         <title>Sign in — PulseAI Pro</title>
+        <meta name="description" content="Sign in to your PulseAI Pro membership using a secure email sign-in link." />
         <meta name="robots" content="noindex" />
       </Head>
-      <div className="container">
-        <header className="header">
-          <Link href="/" className="logo">
-            <span className="logo-mark">P</span>
-            <span className="logo-text">PulseAI</span>
-          </Link>
-          <Link href="/" className="back-link">← Home</Link>
-        </header>
+      <SiteChrome>
 
         <div className="article-shell" style={{ textAlign: 'center', padding: '48px 24px', maxWidth: '520px' }}>
           {session === null ? (
@@ -128,7 +123,7 @@ export default function SignIn() {
             </>
           )}
         </div>
-      </div>
+      </SiteChrome>
     </>
   )
 }
