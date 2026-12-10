@@ -9,6 +9,8 @@ export default function DailyPulse({ articles }) {
       <Head>
         <title>Daily Pulse — PulseAI</title>
         <meta name="description" content="A concise, curated view of important AI and technology stories for busy professionals." />
+        <meta property="og:title" content="Daily Pulse — PulseAI" />
+        <meta property="og:description" content="A concise, curated view of important AI and technology stories for busy professionals." />
       </Head>
       <section className="page-hero">
         <p className="eyebrow">The daily briefing</p>
