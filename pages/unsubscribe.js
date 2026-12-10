@@ -1,5 +1,6 @@
 import Head from 'next/head'
 import Link from 'next/link'
+import SiteChrome from '../components/SiteChrome'
 import { useRouter } from 'next/router'
 import { useState } from 'react'
 
@@ -28,15 +29,10 @@ export default function Unsubscribe() {
     <>
       <Head>
         <title>Unsubscribe — PulseAI</title>
-        <meta name="robots" content="noindex" />
+        <meta name="description" content="Confirm or cancel your PulseAI newsletter subscription preferences." />
+        <meta name="robots" content="noindex, nofollow" />
       </Head>
-      <div className="container">
-        <header className="header">
-          <Link href="/" className="logo">
-            <span className="logo-mark">P</span>
-            <span className="logo-text">PulseAI</span>
-          </Link>
-        </header>
+      <SiteChrome>
         <div className="article-shell" style={{ textAlign: 'center', padding: '64px 32px' }}>
           {!router.isReady ? null : valid ? (
             <>
@@ -68,7 +64,7 @@ export default function Unsubscribe() {
             </>
           )}
         </div>
-      </div>
+      </SiteChrome>
     </>
   )
 }
