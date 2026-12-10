@@ -61,5 +61,5 @@ export async function getStaticProps() {
     const { data } = matter(fs.readFileSync(path.join(editorialDir, filename), 'utf8'))
     return { slug: filename.replace(/\.md$/, ''), ...data }
   }).sort((a, b) => new Date(b.date) - new Date(a.date))
-  return { props: { editions } }
+  return { props: { editions: JSON.parse(JSON.stringify(editions)) } }
 }
