@@ -15,6 +15,8 @@ export default function Topics() {
       <Head>
         <title>Explore AI Topics — PulseAI</title>
         <meta name="description" content="Explore PulseAI coverage of AI models and research, tools and applications, business and economics, and policy and safety." />
+        <meta property="og:title" content="Explore AI Topics — PulseAI" />
+        <meta property="og:description" content="Explore PulseAI coverage of AI models and research, tools and applications, business and economics, and policy and safety." />
       </Head>
       <section className="page-hero">
         <p className="eyebrow">Explore by subject</p>
