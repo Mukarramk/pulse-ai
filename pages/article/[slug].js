@@ -1,7 +1,7 @@
 import Head from 'next/head'
 import Link from 'next/link'
 import { useState, useEffect } from 'react'
-import { createClient } from '@supabase/supabase-js'
+import { getServerSupabase } from '../../lib/supabase'
 import { fetchAllFeeds } from '../../lib/rss'
 
 export default function ArticlePage({ article }) {
@@ -31,9 +31,9 @@ export default function ArticlePage({ article }) {
     return (
       <div className="container">
         <p>Article not found.</p>
-        <p><Link href="/"><a className="back-link">← Back to PulseAI</a></Link></p>
+        <p><Link href="/" className="back-link">← Back to PulseAI</Link></p>
       </div>
-    )
+    );
   }
 
   // Article is "archived" if it's older than 24 hours
@@ -50,16 +50,19 @@ export default function ArticlePage({ article }) {
     <>
       <Head>
         <title>{article.title} — PulseAI</title>
-        <meta name="description" content={article.title} />
+        <meta name="description" content={excerpt ? excerpt.slice(0, 160) : article.title} />
+        <meta property="og:title" content={article.title} />
+        <meta property="og:description" content={excerpt ? excerpt.slice(0, 200) : 'Read the story on PulseAI'} />
+        <meta property="og:type" content="article" />
       </Head>
 
       <div className="container">
         <header className="header">
-          <Link href="/"><a className="logo">
+          <Link href="/" className="logo">
             <span className="logo-mark">P</span>
             <span className="logo-text">PulseAI</span>
-          </a></Link>
-          <Link href="/"><a className="back-link">← All stories</a></Link>
+          </Link>
+          <Link href="/" className="back-link">← All stories</Link>
         </header>
 
         <article className="article-shell">
@@ -82,7 +85,7 @@ export default function ArticlePage({ article }) {
             }}>
               <img 
                 src={article.imageUrl} 
-                alt={article.title}
+                alt=""
                 style={{ width: '100%', height: 'auto', display: 'block', objectFit: 'cover' }}
               />
             </div>
@@ -153,11 +156,11 @@ export default function ArticlePage({ article }) {
         </article>
 
         <div style={{ marginTop: '32px', textAlign: 'center' }}>
-          <Link href="/"><a className="back-link">← Back to all stories</a></Link>
+          <Link href="/" className="back-link">← Back to all stories</Link>
         </div>
       </div>
     </>
-  )
+  );
 }
 
 export async function getStaticPaths() {
@@ -176,10 +179,7 @@ export async function getStaticProps({ params }) {
   }
 
   try {
-    const supabase = createClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL,
-      process.env.SUPABASE_SERVICE_ROLE_KEY
-    )
+    const supabase = getServerSupabase()
     const { data, error } = await supabase
       .from('pulse_takes')
       .select('*')

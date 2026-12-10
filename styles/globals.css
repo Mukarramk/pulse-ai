@@ -569,3 +569,97 @@ a { color: inherit; text-decoration: none; }
 .pulse-card .card-image-wrapper {
   height: 140px;
 }
+
+/* ===== Launch fixes: accessibility, header, pricing, controls ===== */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+.skip-link {
+  position: absolute; left: 8px; top: -48px; z-index: 100;
+  background: var(--fg); color: #fff; padding: 10px 16px; border-radius: 8px; font-weight: 600;
+}
+.skip-link:focus { top: 8px; }
+
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.header-nav { display: flex; gap: 20px; align-items: center; }
+.header-nav a, .header-meta { white-space: nowrap; }
+.logo { white-space: nowrap; }
+
+.role-toggle { display: flex; gap: 8px; background: var(--border); padding: 4px; border-radius: 12px; flex-wrap: wrap; }
+.role-btn {
+  padding: 8px 16px; border-radius: 8px; border: none; font-weight: 600; font-size: 13px; cursor: pointer;
+  background: transparent; color: var(--muted); font-family: inherit; transition: all 0.2s ease;
+}
+.role-btn.active { background: var(--bg); color: var(--fg); box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+
+.section-actions { display: flex; gap: 12px; align-items: center; }
+.listen-btn {
+  background: var(--primary); color: #fff; border: none; padding: 8px 14px; border-radius: 6px;
+  font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; white-space: nowrap;
+}
+
+.load-more {
+  background: var(--card); color: var(--fg); border: 1px solid var(--border); padding: 12px 28px;
+  border-radius: 999px; font-weight: 700; font-size: 14px; cursor: pointer; font-family: inherit;
+}
+.load-more:hover { border-color: var(--fg); }
+
+.pricing-section {
+  margin-top: 64px; padding: 48px 32px; background: linear-gradient(135deg, #f0f4ff, #faf5ff);
+  border: 1px solid var(--border); border-radius: 16px; text-align: center; scroll-margin-top: 24px;
+}
+.pricing-title { font-size: 28px; font-weight: 800; margin: 0 0 8px; letter-spacing: -0.02em; }
+.pricing-sub { font-size: 16px; color: var(--muted); margin: 0 auto 8px; max-width: 560px; }
+.pricing-region { font-size: 13px; color: var(--muted); margin: 0 0 32px; }
+.plan-grid { display: grid; grid-template-columns: 1fr; gap: 20px; max-width: 720px; margin: 0 auto; }
+.plan-card {
+  background: #fff; border: 2px solid var(--border); border-radius: 12px; padding: 28px;
+  text-align: left; position: relative;
+}
+.plan-card-best { border-color: var(--primary); }
+.plan-badge {
+  position: absolute; top: -12px; right: 20px; background: var(--primary); color: #fff;
+  padding: 4px 12px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.05em;
+}
+.plan-label { font-size: 13px; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.05em; }
+.plan-price { font-size: 32px; font-weight: 800; margin: 8px 0 4px; }
+.plan-price span { font-size: 14px; font-weight: 600; color: var(--muted); }
+.plan-note { font-size: 14px; color: var(--muted); margin: 0 0 20px; }
+.plan-email {
+  width: 100%; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--border);
+  font-size: 16px; margin-bottom: 10px; font-family: inherit;
+}
+.plan-button {
+  background: #2563eb; color: #fff; border: none; padding: 12px 24px; border-radius: 8px;
+  font-weight: 700; font-size: 15px; font-family: inherit; width: 100%; cursor: pointer;
+}
+.plan-button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+@media (min-width: 700px) {
+  .plan-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 640px) {
+  .header { flex-wrap: wrap; gap: 8px 16px; }
+  .header-nav { gap: 14px; flex-wrap: wrap; }
+  .header-meta { display: none; }
+  .section-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .section-actions { flex-wrap: wrap; }
+  .tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { flex: 0 0 auto; }
+  .pricing-section { padding: 36px 16px; }
+  .pricing-title { font-size: 24px; }
+  .role-btn { padding: 10px 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

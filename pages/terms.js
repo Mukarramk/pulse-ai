@@ -9,16 +9,16 @@ export default function Terms() {
       </Head>
       <div className="container">
         <header className="header">
-          <Link href="/"><a className="logo">
+          <Link href="/" className="logo">
             <span className="logo-mark">P</span>
             <span className="logo-text">PulseAI</span>
-          </a></Link>
-          <Link href="/"><a className="back-link">← Back to home</a></Link>
+          </Link>
+          <Link href="/" className="back-link">← Back to home</Link>
         </header>
 
         <article className="article-shell">
           <h1 className="article-title">Terms of Service</h1>
-          <p className="meta">Last updated: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+          <p className="meta">Last updated: December 10, 2026</p>
 
           <div className="article-body">
             <h2>1. About PulseAI</h2>
@@ -36,7 +36,7 @@ export default function Terms() {
             <p>PulseAI aggregates headlines and summaries from publicly available RSS feeds and other sources. We do not claim ownership of third-party content. All original content remains the property of its respective publishers. You agree to visit the original source to read the full article.</p>
 
             <h2>4. Premium Subscriptions</h2>
-            <p>PulseAI offers a premium subscription ("PulseAI Pro") with a 30-day free trial. After the trial, you will be billed at the rate selected at checkout (₹199/month or ₹1,999/year for Indian users, or $7/month or $69/year for international users). You may cancel any time from your Razorpay or Stripe dashboard or by contacting us.</p>
+            <p>PulseAI offers a premium subscription ("PulseAI Pro") with a 30-day free trial. After the trial, you will be billed at the rate selected at checkout (₹199/month or ₹1,999/year). PulseAI Pro is currently available to customers in India only. You may cancel any time through the cancellation link in your Razorpay subscription emails or by contacting us.</p>
 
             <h2>5. Disclaimer of Warranties</h2>
             <p>The Service is provided "as is" without warranties of any kind. We do not guarantee the accuracy, completeness, or timeliness of any news content. Use the Service at your own risk.</p>
@@ -53,5 +53,5 @@ export default function Terms() {
         </article>
       </div>
     </>
-  )
+  );
 }

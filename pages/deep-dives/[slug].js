@@ -38,11 +38,11 @@ export default function DeepDive({ frontmatter, content }) {
 
       <div className="container">
         <header className="header">
-          <Link href="/"><a className="logo">
+          <Link href="/" className="logo">
             <span className="logo-mark">P</span>
             <span className="logo-text">PulseAI</span>
-          </a></Link>
-          <Link href="/deep-dives"><a className="back-link">← All Deep Dives</a></Link>
+          </Link>
+          <Link href="/deep-dives" className="back-link">← All Deep Dives</Link>
         </header>
 
         <article className="article-shell">
@@ -101,7 +101,7 @@ export default function DeepDive({ frontmatter, content }) {
         </article>
       </div>
     </>
-  )
+  );
 }
 
 export async function getStaticPaths() {

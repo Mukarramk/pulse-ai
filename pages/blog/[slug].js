@@ -14,11 +14,11 @@ export default function BlogPost({ frontmatter, content }) {
       </Head>
       <div className="container">
         <header className="header">
-          <Link href="/"><a className="logo">
+          <Link href="/" className="logo">
             <span className="logo-mark">P</span>
             <span className="logo-text">PulseAI</span>
-          </a></Link>
-          <Link href="/blog"><a className="back-link">← All Articles</a></Link>
+          </Link>
+          <Link href="/blog" className="back-link">← All Articles</Link>
         </header>
 
         <article className="article-shell">
@@ -33,7 +33,7 @@ export default function BlogPost({ frontmatter, content }) {
         </article>
       </div>
     </>
-  )
+  );
 }
 
 export async function getStaticPaths() {

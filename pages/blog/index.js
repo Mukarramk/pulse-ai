@@ -13,11 +13,11 @@ export default function BlogIndex({ posts }) {
       </Head>
       <div className="container">
         <header className="header">
-          <Link href="/"><a className="logo">
+          <Link href="/" className="logo">
             <span className="logo-mark">P</span>
             <span className="logo-text">PulseAI</span>
-          </a></Link>
-          <Link href="/"><a className="back-link">← Home</a></Link>
+          </Link>
+          <Link href="/" className="back-link">← Home</Link>
         </header>
 
         <section className="intro">
@@ -30,19 +30,19 @@ export default function BlogIndex({ posts }) {
             <article className="card" key={post.slug}>
               <div className="category-badge">Article</div>
               <h3 className="card-title">
-                <Link href={`/blog/${post.slug}`}><a>{post.title}</a></Link>
+                <Link href={`/blog/${post.slug}`}>{post.title}</Link>
               </h3>
               <p className="meta">{post.date}</p>
               <p className="summary">{post.excerpt}</p>
               <div className="card-footer">
-                <Link href={`/blog/${post.slug}`}><a className="read-more">Read →</a></Link>
+                <Link href={`/blog/${post.slug}`} className="read-more">Read →</Link>
               </div>
             </article>
           ))}
         </div>
       </div>
     </>
-  )
+  );
 }
 
 export async function getStaticProps() {

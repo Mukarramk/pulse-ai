@@ -9,23 +9,23 @@ export default function Privacy() {
       </Head>
       <div className="container">
         <header className="header">
-          <Link href="/"><a className="logo">
+          <Link href="/" className="logo">
             <span className="logo-mark">P</span>
             <span className="logo-text">PulseAI</span>
-          </a></Link>
-          <Link href="/"><a className="back-link">← Back to home</a></Link>
+          </Link>
+          <Link href="/" className="back-link">← Back to home</Link>
         </header>
 
         <article className="article-shell">
           <h1 className="article-title">Privacy Policy</h1>
-          <p className="meta">Last updated: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+          <p className="meta">Last updated: December 10, 2026</p>
 
           <div className="article-body">
             <h2>1. What We Collect</h2>
             <p>We collect the following information when you use PulseAI:</p>
             <ul>
               <li><strong>Email address</strong> — when you subscribe to our newsletter.</li>
-              <li><strong>Payment information</strong> — handled entirely by Razorpay (for Indian users) or Stripe (for international users). We do not store card numbers.</li>
+              <li><strong>Payment information</strong> — handled entirely by Razorpay. We do not store card numbers.</li>
               <li><strong>Usage data</strong> — via Google Analytics (page views, referrers, device type). This data is anonymized.</li>
             </ul>
 
@@ -37,12 +37,12 @@ export default function Privacy() {
             </ul>
 
             <h2>3. How We Store Your Data</h2>
-            <p>Your email is stored securely in Supabase (a PostgreSQL database hosted on AWS). Payment data is stored by Razorpay and Stripe, both of which are PCI-DSS compliant.</p>
+            <p>Your email is stored securely in Supabase (a PostgreSQL database hosted on AWS). Payment data is stored by Razorpay, which is PCI-DSS compliant.</p>
 
             <h2>4. Sharing Your Information</h2>
             <p>We do not sell your data. We share it only with:</p>
             <ul>
-              <li><strong>Razorpay / Stripe</strong> — to process payments.</li>
+              <li><strong>Razorpay</strong> — to process payments.</li>
               <li><strong>Resend</strong> — to send emails.</li>
               <li><strong>Google Analytics</strong> — for anonymized usage metrics.</li>
             </ul>
@@ -62,5 +62,5 @@ export default function Privacy() {
         </article>
       </div>
     </>
-  )
+  );
 }

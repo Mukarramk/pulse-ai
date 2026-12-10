@@ -1,11 +1,20 @@
-export const dynamic = 'force-dynamic'
+import { requireCron } from '../../../lib/auth'
+import { sendDailyNewsletter } from '../../../lib/newsletter'
+import { alertOwner } from '../../../lib/alert'
+
+export const config = { maxDuration: 60 }
 
 export default async function handler(req, res) {
+  if (!requireCron(req, res)) return
+
   try {
-    const response = await fetch('https://pulse-ai-tawny-psi.vercel.app/api/send-newsletter')
-    const data = await response.json()
-    return res.status(200).json({ success: true, newsletter: data })
+    const result = await sendDailyNewsletter()
+    if (result.status === 'partial' || (result.status === 'skipped' && /stale/.test(result.reason || ''))) {
+      await alertOwner('Daily newsletter problem', result)
+    }
+    return res.status(200).json(result)
   } catch (err) {
-    return res.status(500).json({ error: err.message })
+    await alertOwner('Daily newsletter crashed', err?.message || String(err))
+    return res.status(500).json({ error: 'Newsletter send failed. Check server logs.' })
   }
 }
