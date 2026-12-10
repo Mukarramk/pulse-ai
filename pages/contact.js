@@ -10,6 +10,8 @@ export default function Contact() {
       <Head>
         <title>Contact PulseAI</title>
         <meta name="description" content="Contact PulseAI with reader feedback, corrections, story tips and general enquiries." />
+        <meta property="og:title" content="Contact PulseAI" />
+        <meta property="og:description" content="Contact PulseAI with reader feedback, corrections, story tips and general enquiries." />
       </Head>
       <section className="page-hero">
         <p className="eyebrow">Get in touch</p>
