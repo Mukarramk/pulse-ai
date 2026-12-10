@@ -5,6 +5,7 @@ const primaryLinks = [
   { href: '/deep-dives', label: 'Deep Dives' },
   { href: '/editorial', label: 'Editorial' },
   { href: '/blog', label: 'Guest Blog' },
+  { href: '/topics', label: 'Topics' },
   { href: '/about', label: 'About' },
   { href: '/#pricing', label: 'Pro' },
 ]
