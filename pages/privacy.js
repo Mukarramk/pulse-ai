@@ -1,20 +1,14 @@
 import Head from 'next/head'
-import Link from 'next/link'
+import SiteChrome from '../components/SiteChrome'
 
 export default function Privacy() {
   return (
     <>
       <Head>
         <title>Privacy Policy — PulseAI</title>
+        <meta name="description" content="How PulseAI collects, uses, stores and protects subscriber and reader information." />
       </Head>
-      <div className="container">
-        <header className="header">
-          <Link href="/" className="logo">
-            <span className="logo-mark">P</span>
-            <span className="logo-text">PulseAI</span>
-          </Link>
-          <Link href="/" className="back-link">← Back to home</Link>
-        </header>
+      <SiteChrome>
 
         <article className="article-shell">
           <h1 className="article-title">Privacy Policy</h1>
@@ -60,7 +54,7 @@ export default function Privacy() {
             <p>For privacy questions, contact <a href="mailto:consultancymukarram@gmail.com">consultancymukarram@gmail.com</a>.</p>
           </div>
         </article>
-      </div>
+      </SiteChrome>
     </>
   );
 }
