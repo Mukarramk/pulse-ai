@@ -3,67 +3,57 @@ import Link from 'next/link'
 import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
+import SiteChrome from '../../components/SiteChrome'
 
 export default function BlogIndex({ posts }) {
   return (
-    <>
+    <SiteChrome active="/blog">
       <Head>
-        <title>Blog — PulseAI</title>
-        <meta name="description" content="Original analysis on AI and Tech for Indian professionals." />
+        <title>Guest Blog — PulseAI</title>
+        <meta name="description" content="Perspectives and original contributions from writers exploring AI, technology and their impact." />
       </Head>
-      <div className="container">
-        <header className="header">
-          <Link href="/" className="logo">
-            <span className="logo-mark">P</span>
-            <span className="logo-text">PulseAI</span>
-          </Link>
-          <Link href="/" className="back-link">← Home</Link>
-        </header>
-
-        <section className="intro">
-          <h1 className="intro-title">The PulseAI Blog</h1>
-          <p className="intro-sub">Original analysis on AI, tech, and the Indian market.</p>
+      <section className="page-hero">
+        <p className="eyebrow">Guest contributions</p>
+        <h1 className="page-title">Ideas from across the AI community.</h1>
+        <p className="page-lede">Guest Blog is PulseAI’s space for outside contributors to share informed perspectives, practical experience and original analysis.</p>
+      </section>
+      {posts.length ? (
+        <section className="daily-list-section" aria-label="Guest articles">
+          <div className="grid">
+            {posts.map(post => (
+              <article className="card" key={post.slug}>
+                <div className="category-badge">Guest Blog</div>
+                <h2 className="card-title"><Link href={`/blog/${post.slug}`}>{post.title}</Link></h2>
+                <p className="meta">{post.date}{post.author ? ` · By ${post.author}` : ''}</p>
+                {post.excerpt ? <p className="summary">{post.excerpt}</p> : null}
+                <div className="card-footer"><Link href={`/blog/${post.slug}`} className="read-more">Read article →</Link></div>
+              </article>
+            ))}
+          </div>
         </section>
-
-        <div className="grid">
-          {posts.map(post => (
-            <article className="card" key={post.slug}>
-              <div className="category-badge">Article</div>
-              <h3 className="card-title">
-                <Link href={`/blog/${post.slug}`}>{post.title}</Link>
-              </h3>
-              <p className="meta">{post.date}</p>
-              <p className="summary">{post.excerpt}</p>
-              <div className="card-footer">
-                <Link href={`/blog/${post.slug}`} className="read-more">Read →</Link>
-              </div>
-            </article>
-          ))}
-        </div>
-      </div>
-    </>
-  );
+      ) : (
+        <section className="empty-publication">
+          <span className="eyebrow">Guest Blog archive</span>
+          <h2>New perspectives are on the way.</h2>
+          <p>There are no guest articles published yet. Visit again soon, or contact us if you would like to propose a contribution.</p>
+          <Link href="/contact" className="page-button">Contact the team</Link>
+        </section>
+      )}
+    </SiteChrome>
+  )
 }
 
 export async function getStaticProps() {
   const postsDir = path.join(process.cwd(), 'posts')
   const filenames = fs.readdirSync(postsDir)
-  
-  // Only process files ending in .md (ignore the deep-dives folder)
   const posts = filenames
     .filter(filename => filename.endsWith('.md'))
     .map(filename => {
       const filePath = path.join(postsDir, filename)
       const fileContents = fs.readFileSync(filePath, 'utf8')
       const { data } = matter(fileContents)
-      return {
-        slug: filename.replace('.md', ''),
-        ...data
-      }
+      return { slug: filename.replace('.md', ''), ...data }
     })
-
-  // Sort by date, newest first
   posts.sort((a, b) => new Date(b.date) - new Date(a.date))
-
   return { props: { posts } }
 }
