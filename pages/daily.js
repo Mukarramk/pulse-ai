@@ -17,11 +17,11 @@ export default function DailyPulse({ articles }) {
         <p className="daily-note">This page shows the current feed. A permanent dated edition archive will be introduced separately; older feed items are not represented as a complete archive.</p>
       </section>
       <section className="daily-feature">
-        <div><span className="eyebrow">Today’s Pulse</span><h2>Four lenses on a fast-moving industry</h2><p>Explore developments across Models, Tools, Money and Policy on the PulseAI homepage.</p></div>
-        <Link className="page-button" href="/#pulse-heading">View today’s briefing</Link>
+        <div><span className="eyebrow">A focused daily read</span><h2>Start with the stories. Follow the subject that matters.</h2><p>These links take you to original publishers. For a subject-led view, explore our topic hubs across models, tools, business and policy.</p></div>
+        <Link className="page-button" href="/topics">Explore topic hubs</Link>
       </section>
-      <section className="daily-list-section">
-        <div className="section-header"><h2 className="section-label">Latest selected stories</h2><span className="section-meta">{articles.length} stories</span></div>
+      <section className="daily-list-section" id="latest-selected-stories" aria-labelledby="latest-selected-stories-heading">
+        <div className="section-header"><h2 className="section-label" id="latest-selected-stories-heading">Latest selected stories</h2><span className="section-meta">{articles.length} stories</span></div>
         {articles.length ? <div className="grid">{articles.map(article => (
           <article className="card" key={article.id}>
             <div className="category-badge">{article.category}</div>
