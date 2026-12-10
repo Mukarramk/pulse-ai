@@ -8,6 +8,12 @@ function xmlEscape(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;')
 }
 
+function safeLastmod(value) {
+  if (!value) return null
+  const date = new Date(value)
+  return Number.isFinite(date.getTime()) ? date.toISOString().slice(0, 10) : null
+}
+
 function postEntries(subdirs, urlPrefix) {
   const full = path.join(/*turbopackIgnore: true*/ process.cwd(), 'posts', ...subdirs)
   if (!fs.existsSync(full)) return []
@@ -16,7 +22,7 @@ function postEntries(subdirs, urlPrefix) {
     .filter(f => f.endsWith('.md'))
     .map(f => {
       const { data } = matter(fs.readFileSync(path.join(full, f), 'utf8'))
-      const lastmod = data.date ? new Date(data.date).toISOString().slice(0, 10) : null
+      const lastmod = safeLastmod(data.date)
       return { loc: `${SITE_URL}${urlPrefix}/${f.replace(/\.md$/, '')}`, lastmod, changefreq: 'monthly', priority: '0.7' }
     })
 }
@@ -41,7 +47,7 @@ function generateSiteMap(articles) {
     ...postEntries(['editorials'], '/editorial'),
     ...articles.map(a => ({
       loc: `${SITE_URL}/article/${a.id}`,
-      lastmod: a.pubDate ? new Date(a.pubDate).toISOString().slice(0, 10) : null,
+      lastmod: safeLastmod(a.pubDate),
       changefreq: 'daily',
       priority: '0.6',
     })),
