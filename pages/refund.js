@@ -1,20 +1,14 @@
 import Head from 'next/head'
-import Link from 'next/link'
+import SiteChrome from '../components/SiteChrome'
 
 export default function Refund() {
   return (
     <>
       <Head>
         <title>Refund Policy — PulseAI</title>
+        <meta name="description" content="PulseAI Pro free-trial, subscription cancellation and refund terms." />
       </Head>
-      <div className="container">
-        <header className="header">
-          <Link href="/" className="logo">
-            <span className="logo-mark">P</span>
-            <span className="logo-text">PulseAI</span>
-          </Link>
-          <Link href="/" className="back-link">← Back to home</Link>
-        </header>
+      <SiteChrome>
 
         <article className="article-shell">
           <h1 className="article-title">Refund Policy</h1>
@@ -50,7 +44,7 @@ export default function Refund() {
             <p>For refund questions, contact <a href="mailto:consultancymukarram@gmail.com">consultancymukarram@gmail.com</a>.</p>
           </div>
         </article>
-      </div>
+      </SiteChrome>
     </>
   );
 }
