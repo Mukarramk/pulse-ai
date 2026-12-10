@@ -47,5 +47,5 @@ export async function getStaticProps({ params }) {
   const filePath = path.join(process.cwd(), 'posts', 'editorials', `${params.slug}.md`)
   if (!fs.existsSync(filePath)) return { notFound: true }
   const { data, content } = matter(fs.readFileSync(filePath, 'utf8'))
-  return { props: { frontmatter: data, content } }
+  return { props: { frontmatter: JSON.parse(JSON.stringify(data)), content } }
 }
