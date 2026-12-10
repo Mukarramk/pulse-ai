@@ -7,6 +7,8 @@ export default function Terms() {
       <Head>
         <title>Terms of Service — PulseAI</title>
         <meta name="description" content="Terms governing access to PulseAI, its editorial content and PulseAI Pro subscriptions." />
+        <meta property="og:title" content="Terms of Service — PulseAI" />
+        <meta property="og:description" content="Terms governing access to PulseAI, its editorial content and PulseAI Pro subscriptions." />
       </Head>
       <SiteChrome>
 
