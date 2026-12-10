@@ -11,6 +11,8 @@ export default function DeepDivesIndex({ posts }) {
       <Head>
         <title>Deep Dives — PulseAI Pro</title>
         <meta name="description" content="In-depth analysis of important AI and technology developments for professionals." />
+        <meta property="og:title" content="Deep Dives — PulseAI Pro" />
+        <meta property="og:description" content="In-depth analysis of important AI and technology developments for professionals." />
       </Head>
       <section className="page-hero">
         <p className="eyebrow">For readers who want to go deeper</p>
