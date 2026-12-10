@@ -7,6 +7,8 @@ export default function About() {
       <Head>
         <title>About PulseAI</title>
         <meta name="description" content="Learn what PulseAI covers and how its daily AI and technology briefing is organised." />
+        <meta property="og:title" content="About PulseAI" />
+        <meta property="og:description" content="Learn what PulseAI covers and how its daily AI and technology briefing is organised." />
       </Head>
       <section className="page-hero">
         <p className="eyebrow">About PulseAI</p>
