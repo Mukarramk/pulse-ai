@@ -16,7 +16,7 @@ function plainText(value) {
 
 export default function TopicPage({ topic, articles }) {
   return (
-    <SiteChrome>
+    <SiteChrome active="/topics">
       <Head>
         <title>{topic.title} — PulseAI Topics</title>
         <meta name="description" content={topic.description} />
