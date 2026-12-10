@@ -3,7 +3,7 @@ import SiteChrome from '../components/SiteChrome'
 
 export default function EditorialPolicy() {
   return (
-    <SiteChrome>
+    <SiteChrome active="/editorial">
       <Head>
         <title>Editorial Policy — PulseAI</title>
         <meta name="description" content="How PulseAI approaches curation, original analysis, attribution, corrections and the use of AI tools." />
