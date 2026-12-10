@@ -24,10 +24,21 @@ function postEntries(subdirs, urlPrefix) {
 function generateSiteMap(articles) {
   const entries = [
     { loc: SITE_URL, changefreq: 'daily', priority: '1.0' },
+    { loc: `${SITE_URL}/daily`, changefreq: 'daily', priority: '0.9' },
+    { loc: `${SITE_URL}/topics`, changefreq: 'weekly', priority: '0.8' },
+    { loc: `${SITE_URL}/topics/models`, changefreq: 'daily', priority: '0.7' },
+    { loc: `${SITE_URL}/topics/tools`, changefreq: 'daily', priority: '0.7' },
+    { loc: `${SITE_URL}/topics/business`, changefreq: 'daily', priority: '0.7' },
+    { loc: `${SITE_URL}/topics/policy`, changefreq: 'daily', priority: '0.7' },
+    { loc: `${SITE_URL}/editorial`, changefreq: 'monthly', priority: '0.8' },
     { loc: `${SITE_URL}/blog`, changefreq: 'weekly', priority: '0.8' },
     { loc: `${SITE_URL}/deep-dives`, changefreq: 'weekly', priority: '0.7' },
+    { loc: `${SITE_URL}/about`, changefreq: 'monthly', priority: '0.5' },
+    { loc: `${SITE_URL}/contact`, changefreq: 'monthly', priority: '0.4' },
+    { loc: `${SITE_URL}/editorial-policy`, changefreq: 'monthly', priority: '0.4' },
     ...postEntries([], '/blog'),
     ...postEntries(['deep-dives'], '/deep-dives'),
+    ...postEntries(['editorials'], '/editorial'),
     ...articles.map(a => ({
       loc: `${SITE_URL}/article/${a.id}`,
       lastmod: a.pubDate ? new Date(a.pubDate).toISOString().slice(0, 10) : null,
