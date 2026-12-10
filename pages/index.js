@@ -300,7 +300,7 @@ export default function Home({ articles, pulse }) {
                       <div className="category-badge">{a.category}</div>
                       <h3 className="card-title"><Link href={`/article/${a.id}`}>{a.title}</Link></h3>
                       <p className="meta"><TimeLabel date={a.pubDate} mounted={mounted} /> · {a.source}</p>
-                      {snippet ? <p className="summary">{snippet}</p> : null}
+                      {snippet ? <div className="feed-excerpt"><span className="feed-excerpt-label">Publisher feed excerpt</span><p className="summary">{snippet}</p></div> : null}
                       <div className="card-footer">
                         <Link href={`/article/${a.id}`} className="read-more" aria-label={`Read: ${a.title}`}>Read →</Link>
                       </div>
