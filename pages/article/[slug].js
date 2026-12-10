@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { useState, useEffect } from 'react'
 import { getServerSupabase } from '../../lib/supabase'
 import { fetchAllFeeds } from '../../lib/rss'
+import SiteChrome from '../../components/SiteChrome'
 
 export default function ArticlePage({ article }) {
   const [isPremium, setIsPremium] = useState(false)
@@ -35,8 +36,17 @@ export default function ArticlePage({ article }) {
   const publishedAt = new Date(article.pubDate).getTime()
   const isArchived = Date.now() - publishedAt > 24 * 60 * 60 * 1000
 
-  const plainText = (article.content || '').replace(/(<([^>]+)>)/gi, '')
-  const excerpt = plainText.length > 600 ? plainText.slice(0, 600) + '…' : plainText
+  const plainText = (article.content || '')
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+  const excerpt = plainText.length > 600 ? plainText.slice(0, 600).trimEnd() + '…' : plainText
+  const publishedDate = new Date(article.pubDate)
+  const publishedDateLabel = Number.isFinite(publishedDate.getTime())
+    ? publishedDate.toLocaleDateString('en-IN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Kolkata' })
+    : 'Publication date unavailable'
 
   // If archived AND user is not premium AND we've finished checking → show paywall
   const showPaywall = isArchived && !isPremium && !checking
@@ -51,22 +61,15 @@ export default function ArticlePage({ article }) {
         <meta property="og:type" content="article" />
       </Head>
 
-      <div className="container">
-        <header className="header">
-          <Link href="/" className="logo">
-            <span className="logo-mark">P</span>
-            <span className="logo-text">PulseAI</span>
-          </Link>
-          <Link href="/" className="back-link">← All stories</Link>
-        </header>
-
+      <SiteChrome active="/daily">
+        <div className="article-page-back"><Link href="/daily" className="back-link">← Back to Daily Pulse</Link></div>
         <article className="article-shell">
           <div className="category-badge" style={{ marginBottom: '16px' }}>{article.category}</div>
           
           <h1 className="article-title">{article.title}</h1>
           
           <p className="meta" style={{ fontSize: '14px', marginBottom: '28px', color: 'var(--muted)' }}>
-            Published by {article.source} · {new Date(article.pubDate).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
+            Original publisher: {article.source} · {publishedDateLabel}
           </p>
 
           {article.imageUrl && (
@@ -123,8 +126,11 @@ export default function ArticlePage({ article }) {
             </div>
           ) : (
             <>
-              <div className="article-body" style={{ fontSize: '18px', lineHeight: '1.8', color: '#333' }}>
-                <p>{excerpt || 'Read the full story at the source link below.'}</p>
+              <div className="publisher-excerpt">
+                <p className="publisher-excerpt-label">Excerpt supplied by the original publisher</p>
+                <div className="article-body" style={{ fontSize: '18px', lineHeight: '1.8', color: '#333' }}>
+                  <p>{excerpt || 'No excerpt is available in the publisher feed. Read the full story at the original source.'}</p>
+                </div>
               </div>
 
               <div style={{ 
@@ -134,7 +140,7 @@ export default function ArticlePage({ article }) {
                 textAlign: 'center'
               }}>
                 <p style={{ fontSize: '14px', color: 'var(--muted)', marginBottom: '16px' }}>
-                  PulseAI curates and summarizes. Read the full article at the original source.
+                  PulseAI links to this publisher-provided excerpt. The full reporting and original article are available from the publisher.
                 </p>
                 <a
                   className="source-link"
@@ -149,11 +155,7 @@ export default function ArticlePage({ article }) {
             </>
           )}
         </article>
-
-        <div style={{ marginTop: '32px', textAlign: 'center' }}>
-          <Link href="/" className="back-link">← Back to all stories</Link>
-        </div>
-      </div>
+      </SiteChrome>
     </>
   );
 }
