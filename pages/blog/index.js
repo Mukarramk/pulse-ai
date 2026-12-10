@@ -55,5 +55,5 @@ export async function getStaticProps() {
       return { slug: filename.replace('.md', ''), ...data }
     })
   posts.sort((a, b) => new Date(b.date) - new Date(a.date))
-  return { props: { posts } }
+  return { props: { posts: JSON.parse(JSON.stringify(posts)) } }
 }
