@@ -7,6 +7,8 @@ export default function Privacy() {
       <Head>
         <title>Privacy Policy — PulseAI</title>
         <meta name="description" content="How PulseAI collects, uses, stores and protects subscriber and reader information." />
+        <meta property="og:title" content="Privacy Policy — PulseAI" />
+        <meta property="og:description" content="How PulseAI collects, uses, stores and protects subscriber and reader information." />
       </Head>
       <SiteChrome>
 
