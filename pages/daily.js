@@ -27,7 +27,7 @@ export default function DailyPulse({ articles }) {
             <div className="category-badge">{article.category}</div>
             <h3 className="card-title"><a href={article.link} target="_blank" rel="noopener noreferrer">{article.title}</a></h3>
             <p className="meta">{article.source}{article.pubDate ? ` · ${article.pubDate}` : ''}</p>
-            {article.snippet ? <p className="summary">{article.snippet}</p> : null}
+            {article.snippet ? <div className="feed-excerpt"><span className="feed-excerpt-label">Publisher feed excerpt</span><p className="summary">{article.snippet}</p></div> : null}
             <div className="card-footer"><a className="read-more" href={article.link} target="_blank" rel="noopener noreferrer">Read original source ↗</a></div>
           </article>
         ))}</div> : <p className="empty-state">The latest stories are temporarily unavailable. Please return to the homepage and try again.</p>}
