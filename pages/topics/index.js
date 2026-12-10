@@ -1,6 +1,6 @@
 import Head from 'next/head'
 import Link from 'next/link'
-import SiteChrome from '../components/SiteChrome'
+import SiteChrome from '../../components/SiteChrome'
 
 const topics = [
   { slug: 'models', title: 'AI Models & Research', category: 'Models', description: 'The systems, research breakthroughs and capabilities shaping what AI can do—from frontier models to open weights, training and evaluation.', questions: ['What can the newest models reliably do?', 'How are capability, cost and access changing?', 'What does the research actually demonstrate?'] },
