@@ -10,13 +10,8 @@ export default function ArticlePage({ article }) {
 
   useEffect(() => {
     async function checkPremium() {
-      const email = localStorage.getItem('pulse_email')
-      if (!email) {
-        setChecking(false)
-        return
-      }
       try {
-        const res = await fetch(`/api/check-premium?email=${encodeURIComponent(email)}`)
+        const res = await fetch('/api/check-premium')
         const data = await res.json()
         setIsPremium(data.isPremium || false)
       } catch (e) {

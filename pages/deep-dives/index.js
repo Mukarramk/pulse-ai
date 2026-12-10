@@ -1,31 +1,10 @@
 import Head from 'next/head'
 import Link from 'next/link'
-import { useState, useEffect } from 'react'
 import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
 
 export default function DeepDivesIndex({ posts }) {
-  const [isPremium, setIsPremium] = useState(false)
-  const [checking, setChecking] = useState(true)
-
-  useEffect(() => {
-    async function checkPremium() {
-      const email = localStorage.getItem('pulse_email')
-      if (!email) {
-        setChecking(false)
-        return
-      }
-      try {
-        const res = await fetch(`/api/check-premium?email=${encodeURIComponent(email)}`)
-        const data = await res.json()
-        setIsPremium(data.isPremium || false)
-      } catch (e) {}
-      setChecking(false)
-    }
-    checkPremium()
-  }, [])
-
   return (
     <>
       <Head>
@@ -38,7 +17,10 @@ export default function DeepDivesIndex({ posts }) {
             <span className="logo-mark">P</span>
             <span className="logo-text">PulseAI</span>
           </Link>
-          <Link href="/" className="back-link">← Home</Link>
+          <nav style={{ display: 'flex', gap: '16px', alignItems: 'center' }} aria-label="Account">
+            <Link href="/signin" className="back-link">Member sign in</Link>
+            <Link href="/" className="back-link">← Home</Link>
+          </nav>
         </header>
 
         <section className="intro">

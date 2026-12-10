@@ -28,6 +28,7 @@ curl -H "Authorization: Bearer $CRON_SECRET" "https://YOUR-DOMAIN/api/send-newsl
 
 ## Known gaps
 
-- Pro access still keys off the subscriber's email (soft paywall). Deep Dive text is only hidden in the browser until
-  real sign-in (magic link + session cookie) and server-side gating are added.
+- Sign-in is passwordless: members get an emailed 15-minute link, then a 30-day `HttpOnly` cookie. Deep Dive text is
+  rendered on the server only for active members. Archive stories on `/article/...` come from public RSS, so their
+  paywall is a soft one.
 - `Content-Security-Policy` ships in report-only mode; enforce it after a clean week (see `next.config.js`).

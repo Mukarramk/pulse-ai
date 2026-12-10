@@ -68,7 +68,7 @@ export default function PremiumButton({ planType = 'monthly', userEmail }) {
         handler: function () {
           setMessage({
             type: 'success',
-            text: 'Your 30-day free trial is starting. Pro access can take a minute to switch on — refresh this page if it has not.',
+            text: 'Your 30-day free trial is starting. We are emailing you a sign-in link — open it to unlock Deep Dives. Nothing after a few minutes? Use Sign in at the top of the page.',
           })
           setLoading(false)
         },

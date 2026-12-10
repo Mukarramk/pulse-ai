@@ -187,6 +187,7 @@ export default function Home({ articles, pulse }) {
             <Link href="/deep-dives" className="read-more">Deep Dives</Link>
             <Link href="/blog" className="read-more">Blog</Link>
             <a href="#pricing" className="read-more">Pro</a>
+            <Link href="/signin" className="read-more">Sign in</Link>
             <span className="header-meta">Updated through the day</span>
           </nav>
         </header>

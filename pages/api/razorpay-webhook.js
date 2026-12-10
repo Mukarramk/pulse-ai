@@ -1,6 +1,7 @@
 import crypto from 'crypto'
 import { getServerSupabase } from '../../lib/supabase'
 import { normalizeEmail, safeEqualHex } from '../../lib/email-utils'
+import { sendLoginLink } from '../../lib/login-email'
 
 // Razorpay signs the RAW request body, so Next must not parse it.
 export const config = { api: { bodyParser: false } }
@@ -62,6 +63,14 @@ export default async function handler(req, res) {
         { onConflict: 'email' }
       )
     if (error) throw error
+
+    // Trial just started: send the sign-in link so the member can unlock Deep Dives straight away.
+    // A mail failure must not make Razorpay retry the webhook, so it is only logged.
+    if (type === 'subscription.authenticated') {
+      try { await sendLoginLink(email, { welcome: true }) } catch (mailErr) {
+        console.error('welcome sign-in email failed:', mailErr?.message || mailErr)
+      }
+    }
     return res.status(200).json({ received: true })
   } catch (err) {
     // A non-2xx response makes Razorpay retry later.
