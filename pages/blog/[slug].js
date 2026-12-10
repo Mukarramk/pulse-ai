@@ -46,5 +46,5 @@ export async function getStaticProps({ params }) {
   const filePath = path.join(process.cwd(), 'posts', `${params.slug}.md`)
   const fileContents = fs.readFileSync(filePath, 'utf8')
   const { data, content } = matter(fileContents)
-  return { props: { frontmatter: data, content } }
+  return { props: { frontmatter: JSON.parse(JSON.stringify(data)), content } }
 }
