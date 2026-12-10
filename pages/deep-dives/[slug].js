@@ -82,7 +82,7 @@ export default function DeepDive({ frontmatter, content, isPremium }) {
                 Already a member? <Link href="/signin" style={{ color: '#2563eb', fontWeight: 700 }}>Sign in</Link>
               </p>
               <p style={{ fontSize: '13px', color: '#999', margin: '8px 0 0 0' }}>
-                Ad-free newsletter · Full archive · Weekly Deep Dives
+                Ad-free newsletter · Story archive · Deep Dives
               </p>
             </div>
           )}

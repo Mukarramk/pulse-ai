@@ -51,7 +51,7 @@ export default function Privacy() {
             <p>You may request deletion of your data at any time by emailing <a href="mailto:consultancymukarram@gmail.com">consultancymukarram@gmail.com</a>. You can also unsubscribe from the newsletter using the link at the bottom of every email.</p>
 
             <h2>6. Cookies</h2>
-            <p>We use cookies only through Google Analytics for anonymized traffic measurement. We do not use tracking cookies for advertising.</p>
+            <p>We use cookies only through Google Analytics for anonymized traffic measurement, and only if you accept them in the cookie banner. You can decline and still use PulseAI in full. We do not use tracking cookies for advertising. Newsletter signups are confirmed by email (double opt-in) before we send you anything.</p>
 
             <h2>7. Changes</h2>
             <p>We may update this Privacy Policy from time to time. Continued use of the Service after changes constitutes acceptance.</p>

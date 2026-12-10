@@ -100,7 +100,7 @@ export default function ArticlePage({ article }) {
                 This story is part of the PulseAI archive
               </h2>
               <p style={{ fontSize: '16px', lineHeight: 1.6, color: '#666', margin: '0 0 24px 0' }}>
-                Free users get today's stories. Upgrade to <strong>PulseAI Pro</strong> to unlock the full archive, ad-free newsletters, and weekly Deep Dives.
+                Free users get today's stories. Upgrade to <strong>PulseAI Pro</strong> to unlock older stories, ad-free newsletters, and Deep Dives.
               </p>
               <a 
                 href="/#pricing"

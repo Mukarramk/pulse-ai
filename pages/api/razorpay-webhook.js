@@ -63,6 +63,8 @@ export default async function handler(req, res) {
         { onConflict: 'email' }
       )
     if (error) throw error
+    // A paying member asked for the product (which includes the newsletter), so mark them confirmed.
+    await supabase.from('subscribers').update({ confirmed_at: new Date().toISOString() }).eq('email', email).is('confirmed_at', null)
 
     // Trial just started: send the sign-in link so the member can unlock Deep Dives straight away.
     // A mail failure must not make Razorpay retry the webhook, so it is only logged.

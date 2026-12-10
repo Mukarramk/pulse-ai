@@ -4,6 +4,8 @@
 -- 1. Columns the app relies on --------------------------------------------------------------
 alter table public.subscribers add column if not exists is_premium boolean not null default false;
 alter table public.subscribers add column if not exists razorpay_subscription_id text;
+-- Double opt-in: only rows with confirmed_at set receive the newsletter. (Already applied on the live project; existing subscribers were backfilled.)
+alter table public.subscribers add column if not exists confirmed_at timestamptz;
 
 -- The webhook upserts on email, which needs a unique constraint (the app already treats
 -- duplicate emails as error code 23505, so this usually exists already).

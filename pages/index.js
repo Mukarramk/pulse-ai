@@ -125,7 +125,7 @@ export default function Home({ articles, pulse }) {
       const data = await res.json().catch(() => ({}))
 
       if (res.ok) {
-        setSubStatus({ type: 'success', message: 'Success! Check your inbox for a welcome email.' })
+        setSubStatus({ type: 'success', message: 'Almost done! Check your inbox and click the link to confirm your subscription.' })
         setUserEmail(email)
         try { localStorage.setItem('pulse_email', email) } catch {}
         form.reset()
@@ -326,7 +326,7 @@ export default function Home({ articles, pulse }) {
         <section id="pricing" className="pricing-section" aria-labelledby="pricing-heading">
           <h2 id="pricing-heading" className="pricing-title">Go Premium with PulseAI Pro</h2>
           <p className="pricing-sub">
-            Ad-free newsletter, full archive access, and weekly deep dives. Start with a <strong>1-month free trial</strong> — cancel anytime.
+            Ad-free newsletter, story archive access, and Deep Dives. Start with a <strong>1-month free trial</strong> — cancel anytime.
           </p>
 
           {country === 'IN' ? (
