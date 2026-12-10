@@ -1011,3 +1011,39 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     gap: 10px 18px;
   }
 }
+
+
+/* Publisher excerpt provenance */
+.feed-excerpt {
+  margin: 0 0 16px;
+  padding: 12px 14px 2px;
+  border-left: 2px solid var(--border);
+  background: #fafbfc;
+  border-radius: 0 8px 8px 0;
+}
+.feed-excerpt-label,
+.publisher-excerpt-label {
+  display: block;
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+}
+.feed-excerpt .summary {
+  margin-bottom: 10px;
+}
+.publisher-excerpt {
+  margin-top: 24px;
+  padding: 20px 22px 4px;
+  border-left: 3px solid var(--primary);
+  border-radius: 0 12px 12px 0;
+  background: #f8fafc;
+}
+.publisher-excerpt .article-body {
+  margin-top: 8px;
+}
+.article-page-back {
+  padding-top: 24px;
+}
