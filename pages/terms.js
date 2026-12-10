@@ -1,20 +1,14 @@
 import Head from 'next/head'
-import Link from 'next/link'
+import SiteChrome from '../components/SiteChrome'
 
 export default function Terms() {
   return (
     <>
       <Head>
         <title>Terms of Service — PulseAI</title>
+        <meta name="description" content="Terms governing access to PulseAI, its editorial content and PulseAI Pro subscriptions." />
       </Head>
-      <div className="container">
-        <header className="header">
-          <Link href="/" className="logo">
-            <span className="logo-mark">P</span>
-            <span className="logo-text">PulseAI</span>
-          </Link>
-          <Link href="/" className="back-link">← Back to home</Link>
-        </header>
+      <SiteChrome>
 
         <article className="article-shell">
           <h1 className="article-title">Terms of Service</h1>
@@ -51,7 +45,7 @@ export default function Terms() {
             <p>For questions about these Terms, contact us at <a href="mailto:consultancymukarram@gmail.com">consultancymukarram@gmail.com</a>.</p>
           </div>
         </article>
-      </div>
+      </SiteChrome>
     </>
   );
 }
