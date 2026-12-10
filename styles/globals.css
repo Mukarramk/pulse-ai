@@ -984,3 +984,30 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     padding-left: 16px;
   }
 }
+
+
+/* Homepage navigation: prevent the full link set from squeezing the brand or overflowing */
+.header {
+  min-width: 0;
+}
+
+.header-nav {
+  min-width: 0;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  row-gap: 10px;
+}
+
+@media (max-width: 900px) {
+  .header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 14px 20px;
+  }
+
+  .header-nav {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 10px 18px;
+  }
+}
