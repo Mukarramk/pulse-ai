@@ -184,11 +184,13 @@ export default function Home({ articles, pulse }) {
             <span className="logo-text">PulseAI</span>
           </Link>
           <nav className="header-nav" aria-label="Main">
+            <Link href="/daily" className="read-more">Daily Pulse</Link>
             <Link href="/deep-dives" className="read-more">Deep Dives</Link>
-            <Link href="/blog" className="read-more">Blog</Link>
+            <Link href="/editorial" className="read-more">Editorial</Link>
+            <Link href="/blog" className="read-more">Guest Blog</Link>
+            <Link href="/about" className="read-more">About</Link>
             <a href="#pricing" className="read-more">Pro</a>
             <Link href="/signin" className="read-more">Sign in</Link>
-            <span className="header-meta">Updated through the day</span>
           </nav>
         </header>
 
@@ -351,6 +353,10 @@ export default function Home({ articles, pulse }) {
         <footer className="footer">
           <p style={{ margin: '0 0 8px' }}>PulseAI aggregates headlines from public RSS feeds. All content belongs to the original publishers.</p>
           <p style={{ margin: '0 0 8px', fontSize: '13px', color: 'var(--muted)' }}>
+            <Link href="/contact" style={{ color: 'var(--muted)', textDecoration: 'underline' }}>Contact</Link>
+            <span style={{ margin: '0 10px' }}>·</span>
+            <Link href="/editorial-policy" style={{ color: 'var(--muted)', textDecoration: 'underline' }}>Editorial Policy</Link>
+            <span style={{ margin: '0 10px' }}>·</span>
             <Link href="/terms" style={{ color: 'var(--muted)', textDecoration: 'underline' }}>Terms</Link>
             <span style={{ margin: '0 10px' }}>·</span>
             <Link href="/privacy" style={{ color: 'var(--muted)', textDecoration: 'underline' }}>Privacy</Link>
