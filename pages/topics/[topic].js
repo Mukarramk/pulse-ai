@@ -1,7 +1,8 @@
 import Head from 'next/head'
 import Link from 'next/link'
 import SiteChrome from '../../components/SiteChrome'
-import { fetchAllFeeds } from '../../lib/rss'
+import { getServerSupabase } from '../../lib/supabase'
+import { getPremiumSession } from '../../lib/session'
 
 const topics = {
   models: { title: 'AI Models & Research', category: 'Models', description: 'The systems, research breakthroughs and capabilities shaping what AI can do—from frontier models to open weights, training and evaluation.', context: 'Look beyond model announcements. Compare demonstrated capability, independent evaluation, access, reliability and the trade-offs between performance and cost.' },
@@ -10,11 +11,7 @@ const topics = {
   policy: { title: 'AI Policy, Safety & Society', category: 'Policy', description: 'The laws, governance choices, safety debates and public-interest questions influencing how AI is developed and deployed.', context: 'Separate proposals from enacted rules, stated intentions from enforceable obligations, and evidence-backed risks from speculation.' },
 }
 
-function plainText(value) {
-  return (value || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 190)
-}
-
-export default function TopicPage({ topic, articles }) {
+export default function TopicPage({ topic, articles, isPremium }) {
   return (
     <SiteChrome active="/topics">
       <Head>
@@ -35,25 +32,25 @@ export default function TopicPage({ topic, articles }) {
       </section>
       <section className="daily-list-section" aria-labelledby="topic-stories-heading">
         <div className="section-header">
-          <h2 className="section-label" id="topic-stories-heading">Latest selected stories</h2>
-          <span className="section-meta">{articles.length} stories in the current feed</span>
+          <h2 className="section-label" id="topic-stories-heading">Latest curated news</h2>
+          <span className="section-meta">{articles.length} stories · {isPremium ? 'Full archive' : 'Latest 24 hours'}</span>
         </div>
         {articles.length ? (
           <div className="grid">
             {articles.map(article => (
               <article className="card" key={article.id}>
                 <div className="category-badge">{topic.category}</div>
-                <h3 className="card-title"><a href={article.link} target="_blank" rel="noopener noreferrer">{article.title}</a></h3>
-                <p className="meta">{article.source}{article.pubDate ? ` · ${article.pubDate}` : ''}</p>
-                {article.snippet ? <div className="feed-excerpt"><span className="feed-excerpt-label">From the publisher</span><p className="summary">{article.snippet}</p></div> : null}
-                <div className="card-footer"><a className="read-more" href={article.link} target="_blank" rel="noopener noreferrer">Read original source ↗</a></div>
+                <h3 className="card-title"><Link href={'/article/' + encodeURIComponent(article.id)}>{article.title}</Link></h3>
+                <p className="meta">PulseAI News{article.source ? ' · Source: ' + article.source : ''}{article.date ? ' · ' + article.date : ''}</p>
+                {article.summary ? <p className="summary">{article.summary}</p> : null}
+                <div className="card-footer"><Link className="read-more" href={'/article/' + encodeURIComponent(article.id)}>Read full story on PulseAI →</Link></div>
               </article>
             ))}
           </div>
         ) : (
           <div className="empty-publication">
-            <h2>No matching stories in the current feed.</h2>
-            <p>There are no selected stories in this topic right now. Check the other topics or return later.</p>
+            <h2>No curated stories in this topic just yet.</h2>
+            <p>New stories appear here after editorial generation and review. Please check back soon.</p>
             <Link href="/topics" className="page-button">Explore all topics</Link>
           </div>
         )}
@@ -62,21 +59,38 @@ export default function TopicPage({ topic, articles }) {
   )
 }
 
-export async function getStaticPaths() {
-  return { paths: Object.keys(topics).map(slug => ({ params: { topic: slug } })), fallback: false }
-}
-
-export async function getStaticProps({ params }) {
+export async function getServerSideProps({ params, req, res }) {
+  res.setHeader('Cache-Control', 'private, no-store')
   const topic = topics[params.topic]
   if (!topic) return { notFound: true }
-  const feed = await fetchAllFeeds().catch(() => [])
-  const articles = feed.filter(item => item.category === topic.category).slice(0, 24).map(item => ({
-    id: String(item.id),
-    title: item.title || 'Untitled story',
-    source: item.source || 'Original publisher',
-    link: /^https?:\/\//i.test(item.link || '') ? item.link : null,
-    pubDate: item.pubDate ? new Date(item.pubDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' }) : '',
-    snippet: plainText(item.content),
-  })).filter(item => item.link)
-  return { props: { topic, articles }, revalidate: 1800 }
+
+  try {
+    const { isPremium } = await getPremiumSession(req)
+    const supabase = getServerSupabase()
+    let query = supabase.from('pulse_articles')
+      .select('article_id, article_title, source, category, take_email, published_at, generated_at')
+      .eq('category', topic.category)
+      .order('published_at', { ascending: false })
+      .limit(24)
+
+    if (!isPremium) {
+      query = query.gte('published_at', new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString())
+    }
+
+    const { data, error } = await query
+    if (error) throw error
+    const articles = (data || []).map(item => ({
+      id: item.article_id,
+      title: item.article_title,
+      source: item.source || '',
+      summary: item.take_email || '',
+      date: new Date(item.published_at || item.generated_at).toLocaleDateString('en-IN', {
+        day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata'
+      }),
+    }))
+    return { props: { topic, articles, isPremium } }
+  } catch (err) {
+    console.error('topic archive lookup failed:', err && err.message ? err.message : err)
+    return { props: { topic, articles: [], isPremium: false } }
+  }
 }
