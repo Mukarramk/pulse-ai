@@ -32,9 +32,9 @@ There is no universal winner. The best AI website builder is the one that fits t
 
 ## 1. Wix: the practical all-in-one website builder
 
-![Wix website builder editor shown on the official Wix product page](https://www.wix.com/website-builder/_media/bb826b_f3697db4d3224f88b9f94ace2811a419~mv2.png/v1/fill/w_444%2Ch_529%2Cal_c%2Cq_85%2Cenc_avif%2Cquality_auto/create-a-website-landscape-mountains.png)
+![Wix Harmony Editor showing an AI-generated website section beside the Aria AI assistant conversation](https://d2x3xhvgiqkx42.cloudfront.net/12345678-1234-1234-1234-1234567890ab/8696077d-830a-4b1e-bd86-9df98f89994a/2026/01/12/3f8c613e-3624-43e9-a9ed-cedfd244dd1a/614a9d55-150c-4a16-a86b-3eb49b6b1bab.png)
 
-*Wix product image: website creation and visual editing. Source: Wix.*
+*Wix Harmony Editor: an AI-generated section shown alongside the Aria assistant conversation. Source: Wix Help Center.*
 
 Wix is designed for people who want to build and operate a business website without assembling a separate stack of services. Its AI website builder can create a starting site from a prompt, after which users can refine the result with the visual editor. Wix also offers a large template library and business features such as online stores, bookings, forms, blogging and marketing tools.
 
