@@ -20,7 +20,7 @@ PulseAI Reviews evaluates AI products, models, software, platforms, devices and 
 - Record product version, test environment and date where relevant.
 - Disclose free access, review units, sponsorships, affiliate relationships or other material conflicts.
 - Payment must never buy a favourable rating or editorial approval.
-- Update or correct reviews when material product changes or errors are confirmed.
+- Update or correct reviews when material product changes or errors are confirmed. Preserve the original `date`; set `dateModified` to the date of the substantive update. Do not change the original publication date to make an old review appear new.
 
 ## Suggested frontmatter
 ```yaml
