@@ -1047,3 +1047,14 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .article-page-back {
   padding-top: 24px;
 }
+
+/* Mobile menu toggle for the shared header */
+.site-menu-button { display: none; min-height: 40px; padding: 8px 16px; border: 1px solid #d8e1f2; border-radius: 9px; background: #fff; color: var(--primary); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+@media (max-width: 768px) {
+  .site-header { flex-direction: row !important; flex-wrap: wrap; align-items: center !important; gap: 10px 12px; padding: 14px 0; }
+  .site-menu-button { display: inline-flex; align-items: center; margin-left: auto; }
+  .site-nav { display: none; flex-basis: 100%; flex-direction: column; align-items: stretch; gap: 0; padding: 4px 0 8px; }
+  .site-nav.is-open { display: flex; }
+  .site-nav .site-nav-link { min-height: 44px; padding: 0 2px; border-top: 1px solid var(--border); font-size: 15px; }
+  .site-nav .site-signin { margin-top: 10px; min-height: 44px; font-size: 15px; }
+}

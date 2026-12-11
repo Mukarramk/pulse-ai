@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { useState } from 'react'
 
 const primaryLinks = [
   { href: '/daily', label: 'Daily Pulse' },
@@ -11,13 +12,23 @@ const primaryLinks = [
 ]
 
 export function SiteHeader({ active = '' }) {
+  const [open, setOpen] = useState(false)
   return (
     <header className="site-header">
       <Link href="/" className="site-brand" aria-label="PulseAI home">
         <span className="logo-mark" aria-hidden="true">P</span>
         <span>PulseAI</span>
       </Link>
-      <nav className="site-nav" aria-label="Main navigation">
+      <button
+        type="button"
+        className="site-menu-button"
+        aria-expanded={open}
+        aria-controls="site-nav"
+        onClick={() => setOpen(o => !o)}
+      >
+        {open ? 'Close' : 'Menu'}
+      </button>
+      <nav id="site-nav" className={open ? 'site-nav is-open' : 'site-nav'} aria-label="Main navigation" onClick={() => setOpen(false)}>
         {primaryLinks.map(item => (
           <Link key={item.href} href={item.href} aria-current={active === item.href ? 'page' : undefined} className={active === item.href ? 'site-nav-link is-active' : 'site-nav-link'}>
             {item.label}
