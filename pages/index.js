@@ -4,6 +4,7 @@ import { useState, useMemo, useEffect } from 'react'
 import { fetchAllFeeds } from '../lib/rss'
 import { getServerSupabase } from '../lib/supabase'
 import PremiumButton from '../components/PremiumButton'
+import { SiteHeader, SiteFooter } from '../components/SiteChrome'
 
 const CATEGORIES = ['All', 'Models', 'Tools', 'Money', 'Policy']
 const PULSE_CATEGORIES = ['Models', 'Tools', 'Money', 'Policy']
@@ -178,22 +179,7 @@ export default function Home({ articles, pulse }) {
       <a href="#main" className="skip-link">Skip to stories</a>
 
       <div className="container">
-        <header className="header">
-          <Link href="/" className="logo">
-            <span className="logo-mark">P</span>
-            <span className="logo-text">PulseAI</span>
-          </Link>
-          <nav className="header-nav" aria-label="Main">
-            <Link href="/daily" className="read-more">Daily Pulse</Link>
-            <Link href="/deep-dives" className="read-more">Deep Dives</Link>
-            <Link href="/editorial" className="read-more">Editorial</Link>
-            <Link href="/blog" className="read-more">Guest Blog</Link>
-            <Link href="/topics" className="read-more">Topics</Link>
-            <Link href="/about" className="read-more">About</Link>
-            <a href="#pricing" className="read-more">Pro</a>
-            <Link href="/signin" className="read-more">Sign in</Link>
-          </nav>
-        </header>
+        <SiteHeader />
 
         <section className="intro" id="subscribe">
           <h1 className="intro-title">
@@ -351,21 +337,7 @@ export default function Home({ articles, pulse }) {
           )}
         </section>
 
-        <footer className="footer">
-          <p style={{ margin: '0 0 8px' }}>PulseAI aggregates headlines from public RSS feeds. All content belongs to the original publishers.</p>
-          <p style={{ margin: '0 0 8px', fontSize: '13px', color: 'var(--muted)' }}>
-            <Link href="/contact" style={{ color: 'var(--muted)', textDecoration: 'underline' }}>Contact</Link>
-            <span style={{ margin: '0 10px' }}>·</span>
-            <Link href="/editorial-policy" style={{ color: 'var(--muted)', textDecoration: 'underline' }}>Editorial Policy</Link>
-            <span style={{ margin: '0 10px' }}>·</span>
-            <Link href="/terms" style={{ color: 'var(--muted)', textDecoration: 'underline' }}>Terms</Link>
-            <span style={{ margin: '0 10px' }}>·</span>
-            <Link href="/privacy" style={{ color: 'var(--muted)', textDecoration: 'underline' }}>Privacy</Link>
-            <span style={{ margin: '0 10px' }}>·</span>
-            <Link href="/refund" style={{ color: 'var(--muted)', textDecoration: 'underline' }}>Refunds</Link>
-          </p>
-          <p style={{ margin: 0, fontSize: '12px', color: 'var(--muted)' }}>© 2026 PulseAI. All rights reserved.</p>
-        </footer>
+        <SiteFooter />
       </div>
     </>
   )
