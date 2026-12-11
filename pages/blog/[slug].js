@@ -11,15 +11,15 @@ export default function BlogPost({ frontmatter, content }) {
   return (
     <SiteChrome active="/blog">
       <Head>
-        <title>{frontmatter.title} — PulseAI Guest Blog</title>
-        <meta name="description" content={frontmatter.excerpt || 'A guest contribution published by PulseAI.'} />
+        <title>{frontmatter.title} — PulseAI Blog</title>
+        <meta name="description" content={frontmatter.excerpt || 'An original article published on the PulseAI Blog.'} />
         <meta property="og:type" content="article" />
         <meta property="og:title" content={frontmatter.title} />
         {frontmatter.excerpt ? <meta property="og:description" content={frontmatter.excerpt} /> : null}
       </Head>
       <article className="article-shell">
-        <Link href="/blog" className="back-link">← Back to Guest Blog</Link>
-        <div className="category-badge" style={{ marginTop: '22px' }}>Guest contribution</div>
+        <Link href="/blog" className="back-link">← Back to the Blog</Link>
+        <div className="category-badge" style={{ marginTop: '22px' }}>PulseAI Blog</div>
         <h1 className="article-title">{frontmatter.title}</h1>
         <p className="meta" style={{ fontSize: '14px', marginBottom: '24px' }}>
           {formatDate(frontmatter.date)}{frontmatter.author ? ` · By ${frontmatter.author}` : ''}
@@ -27,7 +27,7 @@ export default function BlogPost({ frontmatter, content }) {
         {frontmatter.excerpt ? <p className="page-lede">{frontmatter.excerpt}</p> : null}
         <div className="article-body"><ReactMarkdown>{content}</ReactMarkdown></div>
         <div className="card-footer" style={{ marginTop: '36px' }}>
-          <Link href="/blog" className="read-more">Explore more guest articles →</Link>
+          <Link href="/blog" className="read-more">Explore more from the PulseAI Blog →</Link>
         </div>
       </article>
     </SiteChrome>
