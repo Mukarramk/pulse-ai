@@ -6,16 +6,34 @@ import matter from 'gray-matter'
 import ReactMarkdown from 'react-markdown'
 import SiteChrome from '../../components/SiteChrome'
 import { formatDate } from '../../lib/format'
+import { SITE_URL } from '../../lib/site'
 
 export default function ReviewPage({ frontmatter, content }) {
   return (
     <SiteChrome active="/reviews">
       <Head>
-        <title>{frontmatter.title} — PulseAI Review</title>
-        <meta name="description" content={frontmatter.excerpt || 'An independent technology review from PulseAI.'} />
+        <title>{frontmatter.seoTitle || `${frontmatter.title} — PulseAI Review`}</title>
+        <meta name="description" content={frontmatter.seoDescription || frontmatter.excerpt || 'An independent technology review from PulseAI.'} />
         <meta property="og:type" content="article" />
-        <meta property="og:title" content={frontmatter.title} />
-        {frontmatter.excerpt ? <meta property="og:description" content={frontmatter.excerpt} /> : null}
+        <meta property="og:title" content={frontmatter.seoTitle || frontmatter.title} />
+        <meta property="og:description" content={frontmatter.seoDescription || frontmatter.excerpt || 'An independent technology review from PulseAI.'} />
+        <meta property="og:url" content={`${SITE_URL}/reviews/${frontmatter.slug}`} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={frontmatter.seoTitle || frontmatter.title} />
+        <meta name="twitter:description" content={frontmatter.seoDescription || frontmatter.excerpt || 'An independent technology review from PulseAI.'} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'Review',
+          name: frontmatter.title,
+          headline: frontmatter.title,
+          description: frontmatter.seoDescription || frontmatter.excerpt || '',
+          datePublished: frontmatter.date,
+          dateModified: frontmatter.date,
+          author: { '@type': 'Organization', name: frontmatter.author || 'PulseAI Editorial Desk' },
+          publisher: { '@type': 'Organization', name: 'PulseAI', url: SITE_URL },
+          mainEntityOfPage: `${SITE_URL}/reviews/${frontmatter.slug}`,
+          reviewBody: content.slice(0, 500)
+        }) }} />
       </Head>
       <article className="article-shell">
         <Link href="/reviews" className="back-link">← Back to Reviews</Link>
@@ -50,5 +68,5 @@ export async function getStaticProps({ params }) {
   const filePath = path.join(process.cwd(), 'posts', 'reviews', `${params.slug}.md`)
   const fileContents = fs.readFileSync(filePath, 'utf8')
   const { data, content } = matter(fileContents)
-  return { props: { frontmatter: JSON.parse(JSON.stringify(data)), content } }
+  return { props: { frontmatter: JSON.parse(JSON.stringify({ ...data, slug: params.slug })), content } }
 }
