@@ -30,7 +30,7 @@ insert into public.pulse_articles (
 select
   article_id, article_title, coalesce(source, 'Original publisher'),
   article_link, category, coalesce(take_email, take),
-  image_url, generated_at, generated_at
+  image_url, coalesce(generated_at, now()), coalesce(generated_at, now())
 from public.pulse_takes
 where article_id is not null and article_link is not null
 on conflict (article_id) do nothing;
