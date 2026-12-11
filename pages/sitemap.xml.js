@@ -1,33 +1,74 @@
+import fs from 'fs'
+import path from 'path'
+import matter from 'gray-matter'
 import { fetchAllFeeds } from '../lib/rss'
+import { SITE_URL } from '../lib/site'
+
+function xmlEscape(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;')
+}
+
+function safeLastmod(value) {
+  if (!value) return null
+  const date = new Date(value)
+  return Number.isFinite(date.getTime()) ? date.toISOString().slice(0, 10) : null
+}
+
+function postEntries(subdirs, urlPrefix) {
+  const full = path.join(/*turbopackIgnore: true*/ process.cwd(), 'posts', ...subdirs)
+  if (!fs.existsSync(full)) return []
+  return fs
+    .readdirSync(full)
+    .filter(f => f.endsWith('.md'))
+    .map(f => {
+      const { data } = matter(fs.readFileSync(path.join(full, f), 'utf8'))
+      const lastmod = safeLastmod(data.date)
+      return { loc: `${SITE_URL}${urlPrefix}/${f.replace(/\.md$/, '')}`, lastmod, changefreq: 'monthly', priority: '0.7' }
+    })
+}
 
 function generateSiteMap(articles) {
-  const baseUrl = 'https://pulse-ai-tawny-psi.vercel.app'
-  
+  const entries = [
+    { loc: SITE_URL, changefreq: 'daily', priority: '1.0' },
+    { loc: `${SITE_URL}/daily`, changefreq: 'daily', priority: '0.9' },
+    { loc: `${SITE_URL}/topics`, changefreq: 'weekly', priority: '0.8' },
+    { loc: `${SITE_URL}/topics/models`, changefreq: 'daily', priority: '0.7' },
+    { loc: `${SITE_URL}/topics/tools`, changefreq: 'daily', priority: '0.7' },
+    { loc: `${SITE_URL}/topics/business`, changefreq: 'daily', priority: '0.7' },
+    { loc: `${SITE_URL}/topics/policy`, changefreq: 'daily', priority: '0.7' },
+    { loc: `${SITE_URL}/editorial`, changefreq: 'monthly', priority: '0.8' },
+    { loc: `${SITE_URL}/blog`, changefreq: 'weekly', priority: '0.8' },
+    { loc: `${SITE_URL}/deep-dives`, changefreq: 'weekly', priority: '0.7' },
+    { loc: `${SITE_URL}/about`, changefreq: 'monthly', priority: '0.5' },
+    { loc: `${SITE_URL}/contact`, changefreq: 'monthly', priority: '0.4' },
+    { loc: `${SITE_URL}/editorial-policy`, changefreq: 'monthly', priority: '0.4' },
+    { loc: `${SITE_URL}/privacy`, changefreq: 'yearly', priority: '0.2' },
+    { loc: `${SITE_URL}/terms`, changefreq: 'yearly', priority: '0.2' },
+    { loc: `${SITE_URL}/refund`, changefreq: 'yearly', priority: '0.2' },
+    ...postEntries([], '/blog'),
+    ...postEntries(['deep-dives'], '/deep-dives'),
+    ...postEntries(['editorials'], '/editorial'),
+    ...articles.map(a => ({
+      loc: `${SITE_URL}/article/${a.id}`,
+      lastmod: safeLastmod(a.pubDate),
+      changefreq: 'daily',
+      priority: '0.6',
+    })),
+  ]
+
+  const urls = entries
+    .map(e => `  <url>
+    <loc>${xmlEscape(e.loc)}</loc>${e.lastmod ? `\n    <lastmod>${e.lastmod}</lastmod>` : ''}
+    <changefreq>${e.changefreq}</changefreq>
+    <priority>${e.priority}</priority>
+  </url>`)
+    .join('\n')
+
   return `<?xml version="1.0" encoding="UTF-8"?>
-   <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-     <url>
-       <loc>${baseUrl}</loc>
-       <changefreq>hourly</changefreq>
-       <priority>1.0</priority>
-     </url>
-     <url>
-       <loc>${baseUrl}/blog</loc>
-       <changefreq>weekly</changefreq>
-       <priority>0.8</priority>
-     </url>
-     ${articles
-       .map((article) => {
-         return `
-       <url>
-           <loc>${baseUrl}/article/${article.id}</loc>
-           <changefreq>daily</changefreq>
-           <priority>0.6</priority>
-       </url>
-     `
-       })
-       .join('')}
-   </urlset>
- `
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls}
+</urlset>
+`
 }
 
 export default function SiteMap() {
@@ -36,13 +77,9 @@ export default function SiteMap() {
 
 export async function getServerSideProps({ res }) {
   const articles = await fetchAllFeeds().catch(() => [])
-  
-  const sitemap = generateSiteMap(articles.slice(0, 100))
-  
-  res.setHeader('Content-Type', 'text/xml')
+  res.setHeader('Content-Type', 'text/xml; charset=utf-8')
   res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=600')
-  res.write(sitemap)
+  res.write(generateSiteMap(articles.slice(0, 100)))
   res.end()
-  
   return { props: {} }
 }

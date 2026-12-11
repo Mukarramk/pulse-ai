@@ -1,32 +1,19 @@
-import { createClient } from '@supabase/supabase-js'
+import { rateLimit } from '../../lib/auth'
+import { getPremiumSession } from '../../lib/session'
 
+// Reports whether the signed-in visitor (session cookie) is an active PulseAI Pro member.
+// The email address is never accepted from the client, so it cannot be used to check or
+// borrow someone else's membership.
 export default async function handler(req, res) {
-  if (req.method !== 'GET') return res.status(405).end()
+  if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' })
+  if (!rateLimit(req, res, { key: 'check-premium', max: 60, windowMs: 60_000 })) return
 
-  const { email } = req.query
-
-  if (!email) {
-    return res.status(400).json({ error: 'Email required' })
-  }
-
+  res.setHeader('Cache-Control', 'private, no-store')
   try {
-    const supabase = createClient(
-      process.env.SUPABASE_URL,
-      process.env.SUPABASE_SERVICE_ROLE_KEY
-    )
-
-    const { data, error } = await supabase
-      .from('subscribers')
-      .select('is_premium')
-      .eq('email', email.toLowerCase().trim())
-      .single()
-
-    if (error || !data) {
-      return res.status(200).json({ isPremium: false })
-    }
-
-    return res.status(200).json({ isPremium: data.is_premium === true })
+    const { email, isPremium } = await getPremiumSession(req)
+    return res.status(200).json({ signedIn: !!email, isPremium, email: email || null })
   } catch (err) {
-    return res.status(500).json({ error: err.message })
+    console.error('check-premium failed:', err?.message || err)
+    return res.status(200).json({ signedIn: false, isPremium: false, email: null })
   }
 }

@@ -1,24 +1,20 @@
 import Head from 'next/head'
-import Link from 'next/link'
+import SiteChrome from '../components/SiteChrome'
 
 export default function Refund() {
   return (
     <>
       <Head>
         <title>Refund Policy — PulseAI</title>
+        <meta name="description" content="PulseAI Pro free-trial, subscription cancellation and refund terms." />
+        <meta property="og:title" content="Refund Policy — PulseAI" />
+        <meta property="og:description" content="PulseAI Pro free-trial, subscription cancellation and refund terms." />
       </Head>
-      <div className="container">
-        <header className="header">
-          <Link href="/"><a className="logo">
-            <span className="logo-mark">P</span>
-            <span className="logo-text">PulseAI</span>
-          </a></Link>
-          <Link href="/"><a className="back-link">← Back to home</a></Link>
-        </header>
+      <SiteChrome>
 
         <article className="article-shell">
           <h1 className="article-title">Refund Policy</h1>
-          <p className="meta">Last updated: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+          <p className="meta">Last updated: December 10, 2026</p>
 
           <div className="article-body">
             <h2>1. Free Trial</h2>
@@ -36,7 +32,7 @@ export default function Refund() {
             <p>Email <a href="mailto:consultancymukarram@gmail.com">consultancymukarram@gmail.com</a> with your subscription email and the reason for the request. Refunds are processed within 5–7 business days to your original payment method.</p>
 
             <h2>4. Cancellations</h2>
-            <p>You may cancel your subscription at any time from your Razorpay or Stripe dashboard, or by emailing us. Cancellation stops future billing but does not refund past charges except as described above.</p>
+            <p>You may cancel your subscription at any time through the cancellation link in your Razorpay subscription emails, or by emailing us. Cancellation stops future billing but does not refund past charges except as described above.</p>
 
             <h2>5. Exceptions</h2>
             <p>We do not issue refunds for:</p>
@@ -50,7 +46,7 @@ export default function Refund() {
             <p>For refund questions, contact <a href="mailto:consultancymukarram@gmail.com">consultancymukarram@gmail.com</a>.</p>
           </div>
         </article>
-      </div>
+      </SiteChrome>
     </>
-  )
+  );
 }
