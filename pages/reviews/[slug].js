@@ -28,7 +28,7 @@ export default function ReviewPage({ frontmatter, content }) {
           headline: frontmatter.title,
           description: frontmatter.seoDescription || frontmatter.excerpt || '',
           datePublished: frontmatter.date,
-          dateModified: frontmatter.date,
+          dateModified: frontmatter.dateModified || frontmatter.date,
           author: { '@type': 'Organization', name: frontmatter.author || 'PulseAI Editorial Desk' },
           publisher: { '@type': 'Organization', name: 'PulseAI', url: SITE_URL },
           articleSection: frontmatter.productType || 'Technology Reviews',
@@ -40,7 +40,7 @@ export default function ReviewPage({ frontmatter, content }) {
         <div className="category-badge" style={{ marginTop: '22px' }}>{frontmatter.productType || 'Technology review'}</div>
         <h1 className="article-title">{frontmatter.title}</h1>
         <p className="meta" style={{ fontSize: '14px', marginBottom: '24px' }}>
-          {formatDate(frontmatter.date)}{frontmatter.author ? ` · By ${frontmatter.author}` : ''}
+          {formatDate(frontmatter.date)}{frontmatter.author ? ` · By ${frontmatter.author}` : ''}{frontmatter.dateModified && frontmatter.dateModified !== frontmatter.date ? ` · Updated ${formatDate(frontmatter.dateModified)}` : ''}
         </p>
         {frontmatter.excerpt ? <p className="page-lede">{frontmatter.excerpt}</p> : null}
         {frontmatter.method ? <p className="daily-note"><strong>Review basis:</strong> {frontmatter.method}</p> : null}
