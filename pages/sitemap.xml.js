@@ -1,7 +1,7 @@
 import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
-import { fetchAllFeeds } from '../lib/rss'
+import { getServerSupabase } from '../lib/supabase'
 import { SITE_URL } from '../lib/site'
 
 function xmlEscape(s) {
@@ -51,8 +51,8 @@ function generateSiteMap(articles) {
     ...postEntries(['deep-dives'], '/deep-dives'),
     ...postEntries(['editorials'], '/editorial'),
     ...articles.map(a => ({
-      loc: `${SITE_URL}/article/${a.id}`,
-      lastmod: safeLastmod(a.pubDate),
+      loc: `${SITE_URL}/article/${a.article_id}`,
+      lastmod: safeLastmod(a.published_at || a.generated_at),
       changefreq: 'daily',
       priority: '0.6',
     })),
@@ -78,7 +78,18 @@ export default function SiteMap() {
 }
 
 export async function getServerSideProps({ res }) {
-  const articles = await fetchAllFeeds().catch(() => [])
+  let articles = []
+  try {
+    const supabase = getServerSupabase()
+    const { data, error } = await supabase.from('pulse_articles')
+      .select('article_id, published_at, generated_at')
+      .order('published_at', { ascending: false })
+      .limit(1000)
+    if (error) throw error
+    articles = data || []
+  } catch (err) {
+    console.error('sitemap archive lookup failed:', err && err.message ? err.message : err)
+  }
   res.setHeader('Content-Type', 'text/xml; charset=utf-8')
   res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=600')
   res.write(generateSiteMap(articles.slice(0, 100)))
