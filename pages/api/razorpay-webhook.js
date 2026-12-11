@@ -10,11 +10,20 @@ export const config = { api: { bodyParser: false } }
 const GRANT = new Set(['subscription.authenticated', 'subscription.activated', 'subscription.charged', 'subscription.resumed'])
 const REVOKE = new Set(['subscription.cancelled', 'subscription.halted', 'subscription.completed', 'subscription.paused', 'subscription.expired'])
 
+const MAX_BODY_BYTES = 256 * 1024
+
+// Reads the raw body, refusing anything over the limit so a huge request cannot exhaust memory.
 function readRawBody(req) {
   return new Promise((resolve, reject) => {
     const chunks = []
-    req.on('data', c => chunks.push(c))
-    req.on('end', () => resolve(Buffer.concat(chunks)))
+    let size = 0
+    let tooLarge = false
+    req.on('data', c => {
+      size += c.length
+      if (size > MAX_BODY_BYTES) { tooLarge = true; chunks.length = 0; return } // keep draining, store nothing
+      if (!tooLarge) chunks.push(c)
+    })
+    req.on('end', () => (tooLarge ? reject(Object.assign(new Error('Payload too large'), { code: 'TOO_LARGE' })) : resolve(Buffer.concat(chunks))))
     req.on('error', reject)
   })
 }
@@ -25,7 +34,13 @@ export default async function handler(req, res) {
   const secret = process.env.RAZORPAY_WEBHOOK_SECRET
   if (!secret) return res.status(500).json({ error: 'Webhook not configured' })
 
-  const raw = await readRawBody(req)
+  let raw
+  try {
+    raw = await readRawBody(req)
+  } catch (err) {
+    if (err.code === 'TOO_LARGE') return res.status(413).json({ error: 'Payload too large' })
+    return res.status(400).json({ error: 'Could not read request' })
+  }
   const signature = req.headers['x-razorpay-signature']
   const expected = crypto.createHmac('sha256', secret).update(raw).digest('hex')
 
@@ -54,12 +69,36 @@ export default async function handler(req, res) {
     return res.status(200).json({ received: true })
   }
 
+  const eventId = typeof req.headers['x-razorpay-event-id'] === 'string' ? req.headers['x-razorpay-event-id'] : null
+  const eventTime = Number.isFinite(event.created_at) ? new Date(event.created_at * 1000).toISOString() : new Date().toISOString()
+  const supabase = getServerSupabase()
+  let recorded = false
+
   try {
-    const supabase = getServerSupabase()
+    // Idempotency: Razorpay retries and can deliver the same event twice. The first delivery records the id;
+    // repeats are acknowledged without acting. If processing fails below, the id is released so a retry can run.
+    if (eventId) {
+      const { error: dupError } = await supabase.from('razorpay_events').insert({ event_id: eventId })
+      if (dupError) {
+        if (dupError.code === '23505') return res.status(200).json({ received: true, duplicate: true })
+        throw dupError
+      }
+      recorded = true
+    }
+
+    // Ordering: events can arrive out of order (e.g. "cancelled" before a late "charged"). Ignore any event
+    // older than the last one that changed this member's access.
+    const { data: current, error: readError } = await supabase
+      .from('subscribers').select('premium_event_at').eq('email', email).maybeSingle()
+    if (readError) throw readError
+    if (current && current.premium_event_at && new Date(current.premium_event_at) > new Date(eventTime)) {
+      return res.status(200).json({ received: true, stale: true })
+    }
+
     const { error } = await supabase
       .from('subscribers')
       .upsert(
-        { email, is_premium: grant, razorpay_subscription_id: subscription.id },
+        { email, is_premium: grant, razorpay_subscription_id: subscription.id, premium_event_at: eventTime },
         { onConflict: 'email' }
       )
     if (error) throw error
@@ -75,7 +114,8 @@ export default async function handler(req, res) {
     }
     return res.status(200).json({ received: true })
   } catch (err) {
-    // A non-2xx response makes Razorpay retry later.
+    // A non-2xx response makes Razorpay retry later, so release the id and let the retry run.
+    if (recorded && eventId) { try { await supabase.from('razorpay_events').delete().eq('event_id', eventId) } catch {} }
     console.error('razorpay-webhook db write failed:', err?.message || err)
     return res.status(500).json({ error: 'Temporary failure' })
   }
