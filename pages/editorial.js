@@ -28,6 +28,23 @@ export default function Editorial({ editions }) {
           <p className="meta">Monthly publication · Editor-in-Chief</p>
         </div>
       </section>
+      <section className="daily-feature" aria-labelledby="editor-in-chief-heading">
+        <img
+          src="/vanita-ghumnani-editor-in-chief.webp"
+          alt="Portrait of Vanita Ghumnani, Editor-in-Chief of PulseAI"
+          width="240"
+          height="320"
+          loading="eager"
+          decoding="async"
+          style={{ width: 'min(240px, 100%)', height: '320px', objectFit: 'cover', objectPosition: 'center 25%', borderRadius: '12px', flexShrink: 0 }}
+        />
+        <div>
+          <p className="eyebrow">Meet the Editor-in-Chief</p>
+          <h2 id="editor-in-chief-heading">Vanita Ghumnani</h2>
+          <p className="meta">Editor-in-Chief, PulseAI</p>
+          <p>Vanita leads PulseAI’s monthly editorial perspective, bringing a considered voice to the developments shaping artificial intelligence and technology. Her editorials look beyond the daily headlines to examine the ideas, implications and questions that matter.</p>
+        </div>
+      </section>
       <section className="daily-list-section" style={{ marginTop: '42px' }} aria-labelledby="editorial-archive-heading">
         <div className="section-header">
           <h2 className="section-label" id="editorial-archive-heading">Editorial archive</h2>
