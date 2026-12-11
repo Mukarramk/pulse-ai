@@ -4,6 +4,7 @@ import { useState } from 'react'
 const primaryLinks = [
   { href: '/daily', label: 'Daily Pulse' },
   { href: '/deep-dives', label: 'Deep Dives' },
+  { href: '/reviews', label: 'Reviews' },
   { href: '/editorial', label: 'Editorial' },
   { href: '/blog', label: 'Blog' },
   { href: '/guest-post', label: 'Guest Post' },
