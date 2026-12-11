@@ -4,6 +4,7 @@ import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
 import SiteChrome from '../components/SiteChrome'
+import { formatDate } from '../lib/format'
 
 export default function Editorial({ editions }) {
   return (
@@ -38,7 +39,7 @@ export default function Editorial({ editions }) {
               <article className="card" key={edition.slug}>
                 <div className="category-badge">Editor’s Editorial</div>
                 <h3 className="card-title"><Link href={`/editorial/${edition.slug}`}>{edition.title}</Link></h3>
-                <p className="meta">{edition.date}{edition.author ? ` · By ${edition.author}` : ''}</p>
+                <p className="meta">{formatDate(edition.date)}{edition.author ? ` · By ${edition.author}` : ''}</p>
                 {edition.excerpt ? <p className="summary">{edition.excerpt}</p> : null}
                 <div className="card-footer"><Link href={`/editorial/${edition.slug}`} className="read-more">Read the editorial →</Link></div>
               </article>

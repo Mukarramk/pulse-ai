@@ -13,15 +13,11 @@ export default function DailyPulse({ articles }) {
         <meta property="og:description" content="A concise, curated view of important AI and technology stories for busy professionals." />
       </Head>
       <section className="page-hero">
-        <p className="eyebrow">The daily briefing</p>
         <h1 className="page-title">The signal in the noise.</h1>
         <p className="page-lede">Selected AI and technology stories, with concise context to help you decide what deserves your attention.</p>
-        <p className="daily-note">This page shows the current feed. A permanent dated edition archive will be introduced separately; older feed items are not represented as a complete archive.</p>
+        <p className="daily-note">Updated through the day. Every story links to the original publisher.</p>
       </section>
-      <section className="daily-feature">
-        <div><span className="eyebrow">A focused daily read</span><h2>Start with the stories. Follow the subject that matters.</h2><p>These links take you to original publishers. For a subject-led view, explore our topic hubs across models, tools, business and policy.</p></div>
-        <Link className="page-button" href="/topics">Explore topic hubs</Link>
-      </section>
+      <p className="daily-hubs">Prefer to follow a subject? <Link href="/topics">Browse the topic hubs</Link> for models, tools, business and policy.</p>
       <section className="daily-list-section" id="latest-selected-stories" aria-labelledby="latest-selected-stories-heading">
         <div className="section-header"><h2 className="section-label" id="latest-selected-stories-heading">Latest selected stories</h2><span className="section-meta">{articles.length} stories</span></div>
         {articles.length ? <div className="grid">{articles.map(article => (
@@ -29,7 +25,7 @@ export default function DailyPulse({ articles }) {
             <div className="category-badge">{article.category}</div>
             <h3 className="card-title"><a href={article.link} target="_blank" rel="noopener noreferrer">{article.title}</a></h3>
             <p className="meta">{article.source}{article.pubDate ? ` · ${article.pubDate}` : ''}</p>
-            {article.snippet ? <div className="feed-excerpt"><span className="feed-excerpt-label">Publisher feed excerpt</span><p className="summary">{article.snippet}</p></div> : null}
+            {article.snippet ? <div className="feed-excerpt"><span className="feed-excerpt-label">From the publisher</span><p className="summary">{article.snippet}</p></div> : null}
             <div className="card-footer"><a className="read-more" href={article.link} target="_blank" rel="noopener noreferrer">Read original source ↗</a></div>
           </article>
         ))}</div> : <p className="empty-state">The latest stories are temporarily unavailable. Please return to the homepage and try again.</p>}
