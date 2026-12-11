@@ -1,207 +1,123 @@
 import Head from 'next/head'
 import Link from 'next/link'
-import { useState, useEffect } from 'react'
 import { getServerSupabase } from '../../lib/supabase'
-import { fetchAllFeeds } from '../../lib/rss'
+import { getPremiumSession } from '../../lib/session'
+import { safeUrl } from '../../lib/email-utils'
 import SiteChrome from '../../components/SiteChrome'
 
 export default function ArticlePage({ article }) {
-  const [isPremium, setIsPremium] = useState(false)
-  const [checking, setChecking] = useState(true)
-
-  useEffect(() => {
-    async function checkPremium() {
-      try {
-        const res = await fetch('/api/check-premium')
-        const data = await res.json()
-        setIsPremium(data.isPremium || false)
-      } catch (e) {
-        console.error('Premium check failed:', e)
-      }
-      setChecking(false)
-    }
-    checkPremium()
-  }, [])
-
   if (!article) {
     return (
-      <div className="container">
-        <p>Article not found.</p>
-        <p><Link href="/" className="back-link">← Back to PulseAI</Link></p>
-      </div>
-    );
+      <SiteChrome active="/daily">
+        <div className="container">
+          <h1 className="article-title">Story not found</h1>
+          <p>This PulseAI story is not available in the archive.</p>
+          <p><Link href="/daily" className="back-link">← Back to Daily Pulse</Link></p>
+        </div>
+      </SiteChrome>
+    )
   }
 
-  // Article is "archived" if it's older than 24 hours
-  const publishedAt = new Date(article.pubDate).getTime()
-  const isArchived = Date.now() - publishedAt > 24 * 60 * 60 * 1000
-
-  const plainText = (article.content || '')
-    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ')
-    .replace(/<[^>]*>/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim()
-  const excerpt = plainText.length > 600 ? plainText.slice(0, 600).trimEnd() + '…' : plainText
-  const publishedDate = new Date(article.pubDate)
-  const publishedDateLabel = Number.isFinite(publishedDate.getTime())
-    ? publishedDate.toLocaleDateString('en-IN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Kolkata' })
-    : 'Publication date unavailable'
-
-  // If archived AND user is not premium AND we've finished checking → show paywall
-  const showPaywall = isArchived && !isPremium && !checking
-
+  const paragraphs = (article.story || '').split(/\n\s*\n/).filter(Boolean)
   return (
     <>
       <Head>
         <title>{article.title} — PulseAI</title>
-        <meta name="description" content={excerpt ? excerpt.slice(0, 160) : article.title} />
+        <meta name="description" content={article.description || article.title} />
         <meta property="og:title" content={article.title} />
-        <meta property="og:description" content={excerpt ? excerpt.slice(0, 200) : 'Read the story on PulseAI'} />
+        <meta property="og:description" content={article.description || 'Read the curated story on PulseAI'} />
         <meta property="og:type" content="article" />
       </Head>
-
       <SiteChrome active="/daily">
         <div className="article-page-back"><Link href="/daily" className="back-link">← Back to Daily Pulse</Link></div>
         <article className="article-shell">
           <div className="category-badge" style={{ marginBottom: '16px' }}>{article.category}</div>
-          
           <h1 className="article-title">{article.title}</h1>
-          
           <p className="meta" style={{ fontSize: '14px', marginBottom: '28px', color: 'var(--muted)' }}>
-            Original publisher: {article.source} · {publishedDateLabel}
+            PulseAI News · {article.dateLabel}{article.source ? ' · Source: ' + article.source : ''}
           </p>
 
-          {article.imageUrl && (
-            <div style={{ 
-              width: '100%', 
-              maxHeight: '400px', 
-              overflow: 'hidden', 
-              borderRadius: '12px', 
-              marginBottom: '32px',
-              background: '#f1f5f9'
-            }}>
-              <img 
-                src={article.imageUrl} 
-                alt=""
-                style={{ width: '100%', height: 'auto', display: 'block', objectFit: 'cover' }}
-              />
+          {article.imageUrl ? (
+            <div style={{ width: '100%', maxHeight: '400px', overflow: 'hidden', borderRadius: '12px', marginBottom: '32px', background: '#f1f5f9' }}>
+              <img src={article.imageUrl} alt="" style={{ width: '100%', height: 'auto', display: 'block', objectFit: 'cover' }} />
             </div>
-          )}
+          ) : null}
 
-          {showPaywall ? (
-            <div style={{
-              background: 'linear-gradient(135deg, #f0f4ff, #faf5ff)',
-              border: '2px solid #2563eb',
-              borderRadius: '16px',
-              padding: '40px 32px',
-              textAlign: 'center',
-              marginTop: '24px'
-            }}>
-              <div style={{ fontSize: '40px', marginBottom: '16px' }}>🔒</div>
-              <h2 style={{ fontSize: '22px', fontWeight: 800, margin: '0 0 12px 0', color: '#0a0a0a' }}>
-                This story is part of the PulseAI archive
-              </h2>
-              <p style={{ fontSize: '16px', lineHeight: 1.6, color: '#666', margin: '0 0 24px 0' }}>
-                Free users get today's stories. Upgrade to <strong>PulseAI Pro</strong> to unlock older stories, ad-free newsletters, and Deep Dives.
-              </p>
-              <a 
-                href="/#pricing"
-                style={{
-                  display: 'inline-block',
-                  background: '#2563eb',
-                  color: 'white',
-                  padding: '14px 28px',
-                  borderRadius: '10px',
-                  textDecoration: 'none',
-                  fontWeight: 700,
-                  fontSize: '16px'
-                }}
-              >
-                Start 1-Month Free Trial →
-              </a>
-              <p style={{ fontSize: '13px', color: '#999', margin: '16px 0 0 0' }}>
-                Or <a href={article.link} target="_blank" rel="noopener noreferrer" style={{ color: '#2563eb' }}>read the original on {article.source} ↗</a>
-              </p>
+          {article.isLocked ? (
+            <section className="deep-dive-gate" aria-labelledby="archive-heading">
+              <h2 id="archive-heading">This story is in the PulseAI archive</h2>
+              <p>Today’s curated news is free to read. PulseAI Pro members can access the complete story archive.</p>
+              <a href="/#pricing" className="page-button">Explore PulseAI Pro</a>
+              <p className="meta" style={{ marginTop: '16px' }}>Already a member? <Link href="/signin" className="read-more">Sign in</Link></p>
+            </section>
+          ) : article.story ? (
+            <div className="article-body" style={{ fontSize: '18px', lineHeight: '1.85', color: 'var(--text, #333)' }}>
+              {paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
             </div>
           ) : (
-            <>
-              <div className="publisher-excerpt">
-                <p className="publisher-excerpt-label">Excerpt supplied by the original publisher</p>
-                <div className="article-body" style={{ fontSize: '18px', lineHeight: '1.8', color: '#333' }}>
-                  <p>{excerpt || 'No excerpt is available in the publisher feed. Read the full story at the original source.'}</p>
-                </div>
-              </div>
-
-              <div style={{ 
-                marginTop: '48px', 
-                paddingTop: '24px', 
-                borderTop: '1px solid var(--border)',
-                textAlign: 'center'
-              }}>
-                <p style={{ fontSize: '14px', color: 'var(--muted)', marginBottom: '16px' }}>
-                  PulseAI links to this publisher-provided excerpt. The full reporting and original article are available from the publisher.
-                </p>
-                <a
-                  className="source-link"
-                  href={article.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{ padding: '14px 28px', fontSize: '16px' }}
-                >
-                  Read Full Article on {article.source} →
-                </a>
-              </div>
-            </>
+            <section className="empty-publication">
+              <h2>This earlier story is being added to the new PulseAI format.</h2>
+              {article.legacySummary ? <p>{article.legacySummary}</p> : <p>The original story details are being reviewed for the permanent archive.</p>}
+            </section>
           )}
+
+          {article.sourceUrl ? (
+            <section style={{ marginTop: '48px', paddingTop: '24px', borderTop: '1px solid var(--border)' }}>
+              <p className="eyebrow">Source &amp; Further Reading</p>
+              <p className="meta">This is the publisher’s original reporting. PulseAI’s curated coverage is written independently.</p>
+              <a className="source-link" href={article.sourceUrl} target="_blank" rel="noopener noreferrer" style={{ padding: '12px 20px', display: 'inline-block' }}>
+                Visit {article.source || 'original publisher'} ↗
+              </a>
+            </section>
+          ) : null}
         </article>
       </SiteChrome>
     </>
-  );
+  )
 }
 
-export async function getStaticPaths() {
-  const articles = await fetchAllFeeds().catch(() => [])
-  const paths = (articles.slice(0, 20) || []).map(a => ({ params: { slug: a.id } }))
-  return { paths, fallback: 'blocking' }
-}
-
-export async function getStaticProps({ params }) {
-  const slug = params.slug
-  const articles = await fetchAllFeeds().catch(() => [])
-  const article = (articles || []).find(a => a.id === slug) || null
-
-  if (article) {
-    return { props: { article }, revalidate: 1800 }
-  }
+export async function getServerSideProps({ params, req, res }) {
+  res.setHeader('Cache-Control', 'private, no-store')
+  const slug = typeof params.slug === 'string' ? params.slug : ''
+  if (!slug || slug.length > 2048 || !/^[A-Za-z0-9_-]+$/.test(slug)) return { notFound: true }
 
   try {
+    const { isPremium } = await getPremiumSession(req)
     const supabase = getServerSupabase()
     const { data, error } = await supabase
-      .from('pulse_takes')
-      .select('*')
+      .from('pulse_articles')
+      .select('article_id, article_title, source, source_url, category, story, take_email, image_url, published_at, generated_at')
       .eq('article_id', slug)
-      .single()
+      .maybeSingle()
 
-    if (data && !error) {
-      return {
-        props: {
-          article: {
-            title: data.article_title,
-            link: data.article_link,
-            content: 'This story is from a previous day\'s pulse. Click the link below to read the full article.',
-            source: data.source,
-            category: data.category,
-            pubDate: data.generated_at,
-            imageUrl: data.image_url || null,
-          }
-        },
-        revalidate: 1800
+    if (error) throw error
+    if (!data) return { notFound: true }
+
+    const publishedAt = new Date(data.published_at || data.generated_at).getTime()
+    const isArchived = !Number.isFinite(publishedAt) || Date.now() - publishedAt > 24 * 60 * 60 * 1000
+    const isLocked = isArchived && !isPremium
+    const visibleStory = isLocked ? null : data.story
+
+    return {
+      props: {
+        article: {
+          title: data.article_title,
+          source: data.source || '',
+          sourceUrl: safeUrl(data.source_url),
+          category: data.category,
+          story: visibleStory || null,
+          legacySummary: !isLocked && !data.story ? (data.take_email || null) : null,
+          description: visibleStory ? visibleStory.slice(0, 180) : 'A curated PulseAI news story.',
+          imageUrl: data.image_url || null,
+          dateLabel: new Date(data.published_at || data.generated_at).toLocaleDateString('en-IN', {
+            weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Kolkata'
+          }),
+          isLocked,
+        }
       }
     }
   } catch (err) {
-    console.warn('Supabase lookup failed:', err.message)
+    console.error('article archive lookup failed:', err && err.message ? err.message : err)
+    return { notFound: true }
   }
-
-  return { notFound: true, revalidate: 1800 }
 }
