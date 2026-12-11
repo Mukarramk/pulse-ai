@@ -183,7 +183,7 @@ export default function Home({ articles, pulse }) {
 
         <section className="intro" id="subscribe">
           <h1 className="intro-title">
-            AI & Tech, <span className="gradient-text">curated for busy professionals</span>
+            AI and tech, curated for busy professionals
           </h1>
           <p className="intro-sub">
             The most important stories for engineers, product managers, and founders — in 5 minutes.
@@ -286,7 +286,7 @@ export default function Home({ articles, pulse }) {
                       <div className="category-badge">{a.category}</div>
                       <h3 className="card-title"><Link href={`/article/${a.id}`}>{a.title}</Link></h3>
                       <p className="meta"><TimeLabel date={a.pubDate} mounted={mounted} /> · {a.source}</p>
-                      {snippet ? <div className="feed-excerpt"><span className="feed-excerpt-label">Publisher feed excerpt</span><p className="summary">{snippet}</p></div> : null}
+                      {snippet ? <div className="feed-excerpt"><span className="feed-excerpt-label">From the publisher</span><p className="summary">{snippet}</p></div> : null}
                       <div className="card-footer">
                         <Link href={`/article/${a.id}`} className="read-more" aria-label={`Read: ${a.title}`}>Read →</Link>
                       </div>

@@ -5,6 +5,7 @@ import path from 'path'
 import matter from 'gray-matter'
 import ReactMarkdown from 'react-markdown'
 import SiteChrome from '../../components/SiteChrome'
+import { formatDate } from '../../lib/format'
 
 export default function EditorialArticle({ frontmatter, content }) {
   return (
@@ -21,7 +22,7 @@ export default function EditorialArticle({ frontmatter, content }) {
         <div className="category-badge" style={{ marginTop: '22px' }}>Editor’s Editorial</div>
         <h1 className="article-title">{frontmatter.title}</h1>
         <p className="meta" style={{ fontSize: '14px', marginBottom: '24px' }}>
-          {frontmatter.date}{frontmatter.author ? ` · By ${frontmatter.author}` : ''}
+          {formatDate(frontmatter.date)}{frontmatter.author ? ` · By ${frontmatter.author}` : ''}
         </p>
         {frontmatter.excerpt ? <p className="page-lede">{frontmatter.excerpt}</p> : null}
         <div className="article-body"><ReactMarkdown>{content}</ReactMarkdown></div>

@@ -6,8 +6,9 @@ import matter from 'gray-matter'
 import ReactMarkdown from 'react-markdown'
 import SiteChrome from '../../components/SiteChrome'
 import { getPremiumSession } from '../../lib/session'
+import { formatDate, readingMinutes, outline } from '../../lib/format'
 
-export default function DeepDive({ frontmatter, content, isPremium }) {
+export default function DeepDive({ frontmatter, content, isPremium, minutes, headings }) {
   return (
     <SiteChrome active="/deep-dives">
       <Head>
@@ -24,18 +25,27 @@ export default function DeepDive({ frontmatter, content, isPremium }) {
         </div>
         <h1 className="article-title">{frontmatter.title}</h1>
         <p className="meta" style={{ fontSize: '14px', marginBottom: '24px' }}>
-          {frontmatter.date}{frontmatter.author ? ` · By ${frontmatter.author}` : ''}
+          {formatDate(frontmatter.date)}{frontmatter.author ? ` · By ${frontmatter.author}` : ''} · {minutes} min read
         </p>
         {frontmatter.excerpt ? <p className="page-lede">{frontmatter.excerpt}</p> : null}
         {isPremium ? (
           <div className="article-body"><ReactMarkdown>{content}</ReactMarkdown></div>
         ) : (
-          <section className="empty-publication" aria-labelledby="member-heading">
-            <div style={{ fontSize: '40px', marginBottom: '12px' }} aria-hidden="true">🔒</div>
-            <h2 id="member-heading">This is a PulseAI Pro Deep Dive.</h2>
-            <p>Members get access to our in-depth analysis, alongside the daily briefing and story archive.</p>
-            <a href="/#pricing" className="page-button">Explore PulseAI Pro</a>
-            <p className="meta" style={{ marginTop: '18px' }}>Already a member? <Link href="/signin" className="read-more">Sign in</Link></p>
+          <section className="deep-dive-gate" aria-labelledby="member-heading">
+            {headings.length > 0 && (
+              <>
+                <h2 className="gate-outline-title">In this Deep Dive</h2>
+                <ol className="gate-outline">
+                  {headings.map(h => <li key={h}>{h}</li>)}
+                </ol>
+              </>
+            )}
+            <div className="gate-cta">
+              <h2 id="member-heading">Read the full analysis with PulseAI Pro</h2>
+              <p>Pro members read every Deep Dive, get the ad-free daily brief and can browse the story archive. The first month is free.</p>
+              <a href="/#pricing" className="page-button">See PulseAI Pro</a>
+              <p className="meta gate-signin">Already a member? <Link href="/signin" className="read-more">Sign in</Link></p>
+            </div>
           </section>
         )}
       </article>
@@ -56,6 +66,9 @@ export async function getServerSideProps({ params, req, res }) {
       frontmatter: JSON.parse(JSON.stringify(data)),
       content: isPremium ? content : null,
       isPremium,
+      minutes: readingMinutes(content),
+      // Section titles only, never body text, so non-members see what the piece covers.
+      headings: isPremium ? [] : outline(content),
     },
   }
 }

@@ -4,6 +4,7 @@ import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
 import SiteChrome from '../../components/SiteChrome'
+import { formatDate } from '../../lib/format'
 
 export default function BlogIndex({ posts }) {
   return (
@@ -26,7 +27,7 @@ export default function BlogIndex({ posts }) {
               <article className="card" key={post.slug}>
                 <div className="category-badge">Guest Blog</div>
                 <h2 className="card-title"><Link href={`/blog/${post.slug}`}>{post.title}</Link></h2>
-                <p className="meta">{post.date}{post.author ? ` · By ${post.author}` : ''}</p>
+                <p className="meta">{formatDate(post.date)}{post.author ? ` · By ${post.author}` : ''}</p>
                 {post.excerpt ? <p className="summary">{post.excerpt}</p> : null}
                 <div className="card-footer"><Link href={`/blog/${post.slug}`} className="read-more">Read article →</Link></div>
               </article>

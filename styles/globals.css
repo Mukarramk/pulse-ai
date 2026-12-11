@@ -1058,3 +1058,56 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .site-nav .site-nav-link { min-height: 44px; padding: 0 2px; border-top: 1px solid var(--border); font-size: 15px; }
   .site-nav .site-signin { margin-top: 10px; min-height: 44px; font-size: 15px; }
 }
+
+/* ===== Editorial design pass =====
+   One serif voice for headlines and long reading, the sans stays for navigation and controls. */
+:root { --serif: Charter, 'Iowa Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif; }
+
+.intro-title,
+.page-title,
+.article-title,
+.card-title,
+.section-label,
+.page-copy h2, .page-aside h2, .contact-panel h2, .editorial-intro h2,
+.empty-publication h2, .gate-cta h2, .gate-outline-title,
+.article-body h2, .article-body h3 {
+  font-family: var(--serif);
+}
+.intro-title { font-size: clamp(34px, 5vw, 56px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.08; max-width: 18ch; }
+.page-title { font-weight: 700; letter-spacing: -0.025em; line-height: 1.06; }
+.article-title { font-weight: 700; letter-spacing: -0.02em; line-height: 1.12; }
+.card-title { font-weight: 700; letter-spacing: -0.01em; line-height: 1.22; font-size: 20px; }
+.section-label { letter-spacing: 0; text-transform: none; font-size: 24px; }
+.article-body { font-family: var(--serif); font-size: 19px; line-height: 1.75; color: #232a36; }
+.article-body h2, .article-body h3 { font-weight: 700; letter-spacing: -0.01em; }
+.article-shell > .page-lede, .page-lede { font-family: var(--serif); font-weight: 400; line-height: 1.55; }
+
+/* Quieter labels: sentence case, no tracking */
+.eyebrow { text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 700; }
+.feed-excerpt-label, .publisher-excerpt-label { text-transform: none; letter-spacing: 0; font-size: 12px; font-weight: 600; font-style: italic; }
+.feed-excerpt { background: transparent; padding: 0 0 0 12px; border-left: 2px solid var(--border); }
+
+/* A lead story: the first card on a grid runs wide, so the page has a point of entry */
+@media (min-width: 640px) {
+  .grid > .card:first-child { grid-column: 1 / -1; padding: 28px 30px; }
+  .grid > .card:first-child .card-title { font-size: clamp(26px, 3.4vw, 36px); line-height: 1.15; max-width: 28ch; }
+  .grid > .card:first-child .summary { font-size: 17px; max-width: 62ch; }
+}
+
+/* Daily Pulse: one quiet line instead of a promotional panel */
+.daily-note { margin: 12px 0 0; font-size: 14px; }
+.daily-hubs { margin: 0 0 36px; font-size: 15px; color: var(--muted); }
+.daily-hubs a { color: var(--primary); font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Deep Dive gate: show what is inside, then ask */
+.deep-dive-gate { margin: 36px 0 60px; }
+.gate-outline-title { font-size: 22px; margin: 0 0 14px; }
+.gate-outline { margin: 0 0 32px; padding-left: 1.3em; color: #303846; font-family: var(--serif); font-size: 18px; line-height: 1.6; }
+.gate-outline li { padding: 6px 0 6px 4px; border-bottom: 1px solid var(--border); }
+.gate-cta { padding: 28px; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
+.gate-cta h2 { font-size: 24px; margin: 0 0 10px; line-height: 1.2; }
+.gate-cta p { color: var(--muted); line-height: 1.7; margin: 0 0 18px; }
+.gate-signin { margin: 16px 0 0 !important; }
+
+/* Category labels hug their text instead of spanning the card */
+.card .category-badge, .article-shell .category-badge { display: inline-block; width: fit-content; max-width: 100%; align-self: flex-start; }
