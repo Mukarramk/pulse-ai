@@ -1,9 +1,11 @@
 ---
 title: "ChatGPT vs Claude vs Gemini: Which AI Assistant Deserves a Place in Your Daily Workflow?"
+seoTitle: "ChatGPT vs Claude vs Gemini: Best AI in 2026 | PulseAI"
+seoDescription: "Compare ChatGPT, Claude and Gemini on features, India pricing, benchmarks and everyday workflows. An evidence-led, research-based 2026 guide."
 date: "2026-12-11"
 author: "PulseAI Editorial Desk"
 productType: "AI Assistant Comparison"
-excerpt: "The three leading AI assistants are becoming full work platforms. We compare their latest capabilities, plans, trade-offs and value for users in India—and explain why there is no universal winner."
+excerpt: "The leading AI assistants are becoming full work platforms. Compare their capabilities, plans, trade-offs and value in India—and find the right fit for your workflow."
 method: "Research-based comparative review. Based on official product documentation, published plan information and independent model evaluations checked 11 December 2026. This is not a hands-on product test."
 ---
 
