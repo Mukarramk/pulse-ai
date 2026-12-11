@@ -10,22 +10,22 @@ export default function BlogIndex({ posts }) {
   return (
     <SiteChrome active="/blog">
       <Head>
-        <title>Guest Blog — PulseAI</title>
-        <meta name="description" content="Perspectives and original contributions from writers exploring AI, technology and their impact." />
-        <meta property="og:title" content="Guest Blog — PulseAI" />
-        <meta property="og:description" content="Perspectives and original contributions from writers exploring AI, technology and their impact." />
+        <title>Blog — PulseAI</title>
+        <meta name="description" content="Original articles, explainers and practical analysis from the PulseAI editorial team." />
+        <meta property="og:title" content="Blog — PulseAI" />
+        <meta property="og:description" content="Original articles, explainers and practical analysis from the PulseAI editorial team." />
       </Head>
       <section className="page-hero">
-        <p className="eyebrow">Guest contributions</p>
-        <h1 className="page-title">Ideas from across the AI community.</h1>
-        <p className="page-lede">Guest Blog is PulseAI’s space for outside contributors to share informed perspectives, practical experience and original analysis.</p>
+        <p className="eyebrow">The PulseAI blog</p>
+        <h1 className="page-title">Ideas, explained with clarity.</h1>
+        <p className="page-lede">Original articles, explainers and practical analysis from PulseAI. We look beyond the daily news cycle to explore the technology, decisions and developments shaping the way we work and live.</p>
       </section>
       {posts.length ? (
-        <section className="daily-list-section" aria-label="Guest articles">
+        <section className="daily-list-section" aria-label="PulseAI articles">
           <div className="grid">
             {posts.map(post => (
               <article className="card" key={post.slug}>
-                <div className="category-badge">Guest Blog</div>
+                <div className="category-badge">PulseAI Blog</div>
                 <h2 className="card-title"><Link href={`/blog/${post.slug}`}>{post.title}</Link></h2>
                 <p className="meta">{formatDate(post.date)}{post.author ? ` · By ${post.author}` : ''}</p>
                 {post.excerpt ? <p className="summary">{post.excerpt}</p> : null}
@@ -36,12 +36,19 @@ export default function BlogIndex({ posts }) {
         </section>
       ) : (
         <section className="empty-publication">
-          <span className="eyebrow">Guest Blog archive</span>
-          <h2>New perspectives are on the way.</h2>
-          <p>There are no guest articles published yet. Visit again soon, or contact us if you would like to propose a contribution.</p>
-          <Link href="/contact" className="page-button">Contact the team</Link>
+          <span className="eyebrow">Blog archive</span>
+          <h2>Fresh perspectives are in the works.</h2>
+          <p>Our original articles and explainers will appear here. For contributions from independent writers and industry voices, visit Guest Post.</p>
+          <Link href="/guest-post" className="page-button">Explore Guest Post</Link>
         </section>
       )}
+      <section className="editorial-intro" style={{ marginTop: '42px' }}>
+        <div>
+          <h2>Have a perspective to share?</h2>
+          <p>PulseAI also welcomes considered submissions from external writers. Guest contributions are reviewed separately and are not part of the PulseAI staff blog.</p>
+          <Link href="/guest-post" className="read-more">Guest Post guidelines →</Link>
+        </div>
+      </section>
     </SiteChrome>
   )
 }
