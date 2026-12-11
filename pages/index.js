@@ -2,7 +2,7 @@ import Head from 'next/head'
 import Link from 'next/link'
 import { useState, useMemo, useEffect } from 'react'
 import { getServerSupabase } from '../lib/supabase'
-import PremiumButton from '../components/PremiumButton'
+import PricingPlans from '../components/PricingPlans'
 import { SiteHeader, SiteFooter } from '../components/SiteChrome'
 
 const CATEGORIES = ['All', 'Models', 'Tools', 'Money', 'Policy']
@@ -59,18 +59,6 @@ function SubscribeForm({ idPrefix, status, onSubmit, style }) {
   )
 }
 
-function PlanCard({ label, price, unit, note, planType, userEmail, highlight }) {
-  return (
-    <div className={`plan-card${highlight ? ' plan-card-best' : ''}`}>
-      {highlight && <div className="plan-badge">BEST VALUE</div>}
-      <div className="plan-label">{label}</div>
-      <div className="plan-price">{price}<span>{unit}</span></div>
-      <p className="plan-note">{note}</p>
-      <PremiumButton planType={planType} userEmail={userEmail} />
-    </div>
-  )
-}
-
 export default function Home({ articles, pulse }) {
   const [tab, setTab] = useState('All')
   const [visible, setVisible] = useState(PAGE_SIZE)
@@ -78,7 +66,6 @@ export default function Home({ articles, pulse }) {
   const [role, setRole] = useState('engineer')
   const [userEmail, setUserEmail] = useState('')
   const [mounted, setMounted] = useState(false)
-  const [country, setCountry] = useState('IN')
 
   useEffect(() => {
     setMounted(true)
@@ -88,11 +75,6 @@ export default function Home({ articles, pulse }) {
       const savedEmail = localStorage.getItem('pulse_email')
       if (savedEmail) setUserEmail(savedEmail)
     } catch {}
-    // Country decides pricing. Fetched on the client so the page itself can be cached.
-    fetch('/api/geo')
-      .then(r => r.json())
-      .then(d => d && d.country && setCountry(d.country))
-      .catch(() => {})
   }, [])
 
   const handleRoleChange = (newRole) => {
@@ -239,7 +221,7 @@ export default function Home({ articles, pulse }) {
                       <Link href={`/article/${item.articleId}`}>{item.articleTitle}</Link>
                     </h3>
                     <div className="pulse-content">
-                      <span className="pulse-label">Why it matters ({roleInfo.short}):</span>
+                      <span className="pulse-label">Why it matters to a {roleInfo.long.toLowerCase()}</span>
                       <p className="pulse-take">{activeTake}</p>
                     </div>
                     <div className="pulse-footer">
@@ -317,23 +299,7 @@ export default function Home({ articles, pulse }) {
             Ad-free newsletter, story archive access, and Deep Dives. Start with a <strong>1-month free trial</strong> — cancel anytime.
           </p>
 
-          {country === 'IN' ? (
-            <>
-              <p className="pricing-region">🇮🇳 Pricing in Indian rupees (₹)</p>
-              <div className="plan-grid">
-                <PlanCard label="Monthly" price="₹199" unit="/month" note="Billed monthly after 30-day trial" planType="monthly" userEmail={userEmail} />
-                <PlanCard label="Annual" price="₹1,999" unit="/year" note="2 months free · billed yearly after 30-day trial" planType="annual" userEmail={userEmail} highlight />
-              </div>
-            </>
-          ) : (
-            <div className="plan-card" style={{ maxWidth: '520px', margin: '0 auto', textAlign: 'center' }}>
-              <div className="plan-label">Coming soon outside India</div>
-              <p className="plan-note" style={{ margin: '8px 0 16px' }}>
-                PulseAI Pro is currently available to readers in India. Subscribe to the free daily brief and we will tell you when international plans open.
-              </p>
-              <a href="#subscribe" className="load-more" style={{ display: 'inline-block', textDecoration: 'none' }}>Subscribe to the free brief</a>
-            </div>
-          )}
+          <PricingPlans userEmail={userEmail} />
         </section>
 
         <SiteFooter />

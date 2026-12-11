@@ -10,7 +10,7 @@ const primaryLinks = [
   { href: '/guest-post', label: 'Guest Post' },
   { href: '/topics', label: 'Topics' },
   { href: '/about', label: 'About' },
-  { href: '/#pricing', label: 'Pro' },
+  { href: '/pricing', label: 'Pro' },
 ]
 
 export function SiteHeader({ active = '' }) {
