@@ -1,7 +1,6 @@
 import Head from 'next/head'
 import Link from 'next/link'
 import { useState, useMemo, useEffect } from 'react'
-import { fetchAllFeeds } from '../lib/rss'
 import { getServerSupabase } from '../lib/supabase'
 import PremiumButton from '../components/PremiumButton'
 import { SiteHeader, SiteFooter } from '../components/SiteChrome'
@@ -286,7 +285,7 @@ export default function Home({ articles, pulse }) {
                       <div className="category-badge">{a.category}</div>
                       <h3 className="card-title"><Link href={`/article/${a.id}`}>{a.title}</Link></h3>
                       <p className="meta"><TimeLabel date={a.pubDate} mounted={mounted} /> · {a.source}</p>
-                      {snippet ? <div className="feed-excerpt"><span className="feed-excerpt-label">From the publisher</span><p className="summary">{snippet}</p></div> : null}
+                      {snippet ? <div className="feed-excerpt"><span className="feed-excerpt-label">PulseAI brief</span><p className="summary">{snippet}</p></div> : null}
                       <div className="card-footer">
                         <Link href={`/article/${a.id}`} className="read-more" aria-label={`Read: ${a.title}`}>Read →</Link>
                       </div>
@@ -343,22 +342,31 @@ export default function Home({ articles, pulse }) {
   )
 }
 
-function toSnippet(html) {
-  const plain = (html || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
-  return plain.length > 180 ? plain.slice(0, 180) + '…' : plain
-}
 
 // Static page, rebuilt in the background at most every 30 minutes. Only the fields the page
 // actually renders are sent to the browser.
 export async function getStaticProps() {
-  const articles = await fetchAllFeeds().catch((err) => {
-    console.warn('fetchAllFeeds failed:', err?.message || err)
-    return []
-  })
-
+  const articles = []
   const pulse = { Models: null, Tools: null, Money: null, Policy: null }
   try {
     const supabase = getServerSupabase()
+    const cutoff = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()
+    const { data: stories, error: storyError } = await supabase.from('pulse_articles')
+      .select('article_id, article_title, category, source, take_email, image_url, published_at, generated_at')
+      .gte('published_at', cutoff)
+      .order('published_at', { ascending: false })
+      .limit(120)
+    if (storyError) throw storyError
+    ;(stories || []).forEach(row => articles.push({
+      id: row.article_id,
+      title: row.article_title,
+      category: row.category,
+      pubDate: row.published_at || row.generated_at,
+      source: row.source,
+      imageUrl: row.image_url || null,
+      snippet: row.take_email || '',
+    }))
+
     const { data, error } = await supabase.from('pulse_takes').select('*')
     if (error) throw error
     ;(data || []).forEach(row => {
@@ -374,22 +382,11 @@ export async function getStaticProps() {
       }
     })
   } catch (err) {
-    console.warn('Supabase fetch failed:', err?.message || err)
+    console.warn('Supabase story fetch failed:', err && err.message ? err.message : err)
   }
 
   return {
-    props: {
-      articles: articles.slice(0, 120).map(a => ({
-        id: a.id,
-        title: a.title,
-        category: a.category,
-        pubDate: a.pubDate,
-        source: a.source,
-        imageUrl: a.imageUrl,
-        snippet: toSnippet(a.content),
-      })),
-      pulse,
-    },
+    props: { articles, pulse },
     revalidate: 1800,
   }
 }
