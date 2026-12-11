@@ -38,6 +38,7 @@ function generateSiteMap(articles) {
     { loc: `${SITE_URL}/topics/policy`, changefreq: 'daily', priority: '0.7' },
     { loc: `${SITE_URL}/editorial`, changefreq: 'monthly', priority: '0.8' },
     { loc: `${SITE_URL}/blog`, changefreq: 'weekly', priority: '0.8' },
+    { loc: `${SITE_URL}/guest-post`, changefreq: 'weekly', priority: '0.7' },
     { loc: `${SITE_URL}/deep-dives`, changefreq: 'weekly', priority: '0.7' },
     { loc: `${SITE_URL}/about`, changefreq: 'monthly', priority: '0.5' },
     { loc: `${SITE_URL}/contact`, changefreq: 'monthly', priority: '0.4' },
@@ -46,6 +47,7 @@ function generateSiteMap(articles) {
     { loc: `${SITE_URL}/terms`, changefreq: 'yearly', priority: '0.2' },
     { loc: `${SITE_URL}/refund`, changefreq: 'yearly', priority: '0.2' },
     ...postEntries([], '/blog'),
+    ...postEntries(['guest-posts'], '/guest-post'),
     ...postEntries(['deep-dives'], '/deep-dives'),
     ...postEntries(['editorials'], '/editorial'),
     ...articles.map(a => ({
