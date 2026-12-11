@@ -23,7 +23,7 @@ export default function ReviewPage({ frontmatter, content }) {
         <meta name="twitter:description" content={frontmatter.seoDescription || frontmatter.excerpt || 'An independent technology review from PulseAI.'} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
           '@context': 'https://schema.org',
-          '@type': 'Review',
+          '@type': 'Article',
           name: frontmatter.title,
           headline: frontmatter.title,
           description: frontmatter.seoDescription || frontmatter.excerpt || '',
@@ -31,8 +31,8 @@ export default function ReviewPage({ frontmatter, content }) {
           dateModified: frontmatter.date,
           author: { '@type': 'Organization', name: frontmatter.author || 'PulseAI Editorial Desk' },
           publisher: { '@type': 'Organization', name: 'PulseAI', url: SITE_URL },
+          articleSection: frontmatter.productType || 'Technology Reviews',
           mainEntityOfPage: `${SITE_URL}/reviews/${frontmatter.slug}`,
-          reviewBody: content.slice(0, 500)
         }) }} />
       </Head>
       <article className="article-shell">
