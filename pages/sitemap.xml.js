@@ -22,7 +22,7 @@ function postEntries(subdirs, urlPrefix) {
     .filter(f => f.endsWith('.md') && f !== 'README.md')
     .map(f => {
       const { data } = matter(fs.readFileSync(path.join(full, f), 'utf8'))
-      const lastmod = safeLastmod(data.date)
+      const lastmod = safeLastmod(data.dateModified || data.date)
       return { loc: `${SITE_URL}${urlPrefix}/${f.replace(/\.md$/, '')}`, lastmod, changefreq: 'monthly', priority: '0.7' }
     })
 }
