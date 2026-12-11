@@ -19,7 +19,7 @@ function postEntries(subdirs, urlPrefix) {
   if (!fs.existsSync(full)) return []
   return fs
     .readdirSync(full)
-    .filter(f => f.endsWith('.md'))
+    .filter(f => f.endsWith('.md') && f !== 'README.md')
     .map(f => {
       const { data } = matter(fs.readFileSync(path.join(full, f), 'utf8'))
       const lastmod = safeLastmod(data.date)
