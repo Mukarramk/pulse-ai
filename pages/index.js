@@ -345,7 +345,8 @@ export default function Home({ articles, pulse }) {
 
 // Static page, rebuilt in the background at most every 30 minutes. Only the fields the page
 // actually renders are sent to the browser.
-export async function getStaticProps() {
+export async function getServerSideProps({ req, res }) {
+  res.setHeader('Cache-Control', 'private, no-store')
   const articles = []
   const pulse = { Models: null, Tools: null, Money: null, Policy: null }
   try {
@@ -385,8 +386,4 @@ export async function getStaticProps() {
     console.warn('Supabase story fetch failed:', err && err.message ? err.message : err)
   }
 
-  return {
-    props: { articles, pulse },
-    revalidate: 1800,
-  }
-}
+  return { props: { articles, pulse } }
