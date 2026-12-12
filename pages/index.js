@@ -1,6 +1,6 @@
 import Head from 'next/head'
 import Link from 'next/link'
-import { useState, useMemo, useEffect , Fragment} from 'react'
+import { useState, useMemo, useEffect, Fragment } from 'react'
 import AdSlot from '../components/AdSlot'
 import { getServerSupabase } from '../lib/supabase'
 import PricingPlans from '../components/PricingPlans'
@@ -27,12 +27,9 @@ function relativeTime(dateStr) {
 }
 
 function absoluteDate(dateStr) {
-  // Fixed locale and time zone so the server and browser render identical text.
   return new Date(dateStr).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' })
 }
 
-// Server render and first client render use the absolute date (no hydration mismatch);
-// after mount it switches to a relative time like "3h ago".
 function TimeLabel({ date, mounted }) {
   return <>{(mounted && relativeTime(date)) || absoluteDate(date)}</>
 }
@@ -51,7 +48,6 @@ function SubscribeForm({ idPrefix, status, onSubmit, style }) {
         className="subscribe-input"
         disabled={status.type === 'loading'}
       />
-      {/* Honeypot: hidden from people, filled in by bots */}
       <input name="website" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hp-field" />
       <button type="submit" className="subscribe-button" disabled={status.type === 'loading'}>
         {status.type === 'loading' ? 'Subscribing...' : 'Subscribe'}
@@ -79,80 +75,63 @@ export default function Home({ articles, pulse }) {
     } catch {}
   }, [])
 
-  const handleRoleChange = (newRole) => {
-    setRole(newRole)
-    try { localStorage.setItem('pulse_role', newRole) } catch {}
+  const filtered = useMemo(() => {
+    if (tab === 'All') return articles
+    return articles.filter(a => a.category === tab)
+  }, [tab, articles])
+
+  const shown = filtered.slice(0, visible)
+  const hasPulse = pulse && Object.values(pulse).some(Boolean)
+  const roleInfo = ROLES.find(r => r.id === role) || ROLES[0]
+
+  function handleRoleChange(id) {
+    setRole(id)
+    try { localStorage.setItem('pulse_role', id) } catch {}
   }
 
-  const handleTab = (c) => {
+  function handleTab(c) {
     setTab(c)
     setVisible(PAGE_SIZE)
   }
 
-  const filtered = useMemo(() => (tab === 'All' ? articles : articles.filter(a => a.category === tab)), [articles, tab])
-  const shown = filtered.slice(0, visible)
-  const hasPulse = PULSE_CATEGORIES.some(c => pulse && pulse[c])
-  const roleInfo = ROLES.find(r => r.id === role) || ROLES[0]
-
-  const handleSubscribe = async (e) => {
+  async function handleSubscribe(e) {
     e.preventDefault()
     const form = e.target
-    const email = form.email.value
-    setSubStatus({ type: 'loading', message: 'Subscribing...' })
-
+    const email = form.email.value.trim()
+    const website = form.website.value
+    if (!email) return
+    setSubStatus({ type: 'loading', message: '' })
     try {
       const res = await fetch('/api/subscribe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, website: form.website ? form.website.value : '' }),
+        body: JSON.stringify({ email, website }),
       })
-      const data = await res.json().catch(() => ({}))
-
-      if (res.ok) {
-        setSubStatus({ type: 'success', message: 'Almost done! Check your inbox and click the link to confirm your subscription.' })
-        setUserEmail(email)
-        try { localStorage.setItem('pulse_email', email) } catch {}
-        form.reset()
-      } else {
-        setSubStatus({ type: 'error', message: data.error || 'Something went wrong. Please try again.' })
-      }
-    } catch {
-      setSubStatus({ type: 'error', message: 'Network error. Please try again.' })
+      const data = await res.json()
+      if (!res.ok) throw new Error(data.error || 'Something went wrong')
+      setSubStatus({ type: 'success', message: 'Check your inbox to confirm your subscription.' })
+      try { localStorage.setItem('pulse_email', email) } catch {}
+    } catch (err) {
+      setSubStatus({ type: 'error', message: err.message })
     }
   }
 
-  const playAudioBrief = () => {
-    if (!('speechSynthesis' in window)) {
-      alert('Your browser does not support text-to-speech.')
-      return
+  function playAudioBrief() {
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      const utter = new SpeechSynthesisUtterance("Today's Pulse. The most important AI and tech stories, in five minutes.")
+      window.speechSynthesis.speak(utter)
     }
-    window.speechSynthesis.cancel()
-    const items = PULSE_CATEGORIES.map(cat => {
-      const item = pulse[cat]
-      if (!item) return null
-      const take = item[`take_${role}`] || item.take
-      return `In ${cat} news: ${item.articleTitle}. Why it matters for a ${roleInfo.long}: ${take}`
-    }).filter(Boolean)
-    const fullText = ['Here is your PulseAI brief for today.', ...items, "That's your brief for today. Have a productive day."].join(' ')
-    const utterance = new SpeechSynthesisUtterance(fullText)
-    utterance.rate = 1.0
-    utterance.pitch = 1.0
-    window.speechSynthesis.speak(utterance)
   }
 
-  const successBox = subStatus.type === 'success' && (
-    <div className="subscribe-success" role="status" style={{ margin: 0 }}>{subStatus.message}</div>
-  )
-  const errorBox = subStatus.type === 'error' && (
-    <p className="subscribe-error" role="alert">{subStatus.message}</p>
-  )
+  const successBox = subStatus.type === 'success' ? <div className="form-success">{subStatus.message}</div> : null
+  const errorBox = subStatus.type === 'error' ? <div className="form-error">{subStatus.message}</div> : null
 
   return (
     <>
       <Head>
-        <title>PulseAI — AI & Tech for Busy Professionals</title>
+        <title>PulseAI — AI &amp; Tech for Busy Professionals</title>
         <meta name="description" content="PulseAI curates the most important AI and tech stories every day, so busy professionals can stay informed in 5 minutes." />
-        <meta property="og:title" content="PulseAI — AI & Tech for Busy Professionals" />
+        <meta property="og:title" content="PulseAI — AI &amp; Tech for Busy Professionals" />
         <meta property="og:description" content="The most important AI and tech stories for engineers, product managers and founders — in 5 minutes." />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -165,12 +144,8 @@ export default function Home({ articles, pulse }) {
         <SiteHeader />
 
         <section className="intro" id="subscribe">
-          <h1 className="intro-title">
-            AI and tech, curated for busy professionals
-          </h1>
-          <p className="intro-sub">
-            The most important stories for engineers, product managers, and founders — in 5 minutes.
-          </p>
+          <h1 className="intro-title">AI and tech, curated for busy professionals</h1>
+          <p className="intro-sub">The most important stories for engineers, product managers, and founders — in 5 minutes.</p>
           <p style={{ fontSize: '13px', color: 'var(--muted)', marginTop: '6px' }}>Built in India. Read worldwide.</p>
 
           <div style={{ marginTop: '24px', maxWidth: '480px' }}>
@@ -197,45 +172,70 @@ export default function Home({ articles, pulse }) {
           </div>
         </section>
 
-        {hasPulse && (
-          <section className="pulse-section" aria-labelledby="pulse-heading">
-            <div className="section-header">
-              <h2 className="section-label" id="pulse-heading">Today's Pulse</h2>
-              <div className="section-actions">
-                <button type="button" onClick={playAudioBrief} className="listen-btn">🔊 Listen to Brief</button>
-                <span className="section-meta" style={{ margin: 0 }}>Curated for Busy Professionals</span>
-              </div>
-            </div>
-            <div className="pulse-grid">
-              {PULSE_CATEGORIES.map(cat => {
-                const item = pulse[cat]
-                if (!item) return null
-                const activeTake = item[`take_${role}`] || item.take
-                return (
-                  <div className="pulse-card" key={cat}>
-                    {item.imageUrl && (
-                      <div className="card-image-wrapper">
-                        <img src={item.imageUrl} alt="" loading="lazy" className="card-image" />
-                      </div>
-                    )}
-                    <div className="pulse-card-header"><div className="category-badge">{cat}</div></div>
-                    <h3 className="pulse-title">
-                      <Link href={`/article/${item.articleId}`}>{item.articleTitle}</Link>
-                    </h3>
-                    <div className="pulse-content">
-                      <span className="pulse-label">Why it matters to a {roleInfo.long.toLowerCase()}</span>
-                      <p className="pulse-take">{activeTake}</p>
-                    </div>
-                    <div className="pulse-footer">
-                      <span className="pulse-source">{item.source}</span>
-                      <Link href={`/article/${item.articleId}`} className="pulse-read-more">Read Story →</Link>
-                    </div>
+        <div className="broadsheet-3col">
+          <div className="broadsheet-pulse-col">
+            {hasPulse && (
+              <section className="pulse-section" aria-labelledby="pulse-heading">
+                <div className="section-header">
+                  <h2 className="section-label" id="pulse-heading">Today's Pulse</h2>
+                  <div className="section-actions">
+                    <button type="button" onClick={playAudioBrief} className="listen-btn">🔊 Listen to Brief</button>
+                    <span className="section-meta" style={{ margin: 0 }}>Curated for Busy Professionals</span>
                   </div>
-                )
-              })}
+                </div>
+                <div className="pulse-grid">
+                  {PULSE_CATEGORIES.map(cat => {
+                    const item = pulse[cat]
+                    if (!item) return null
+                    const activeTake = item[`take_${role}`] || item.take
+                    return (
+                      <div className="pulse-card" key={cat}>
+                        {item.imageUrl && (
+                          <div className="card-image-wrapper">
+                            <img src={item.imageUrl} alt="" loading="lazy" className="card-image" />
+                          </div>
+                        )}
+                        <div className="pulse-card-header"><div className="category-badge">{cat}</div></div>
+                        <h3 className="pulse-title">
+                          <Link href={`/article/${item.articleId}`}>{item.articleTitle}</Link>
+                        </h3>
+                        <div className="pulse-content">
+                          <span className="pulse-label">Why it matters to a {roleInfo.long.toLowerCase()}</span>
+                          <p className="pulse-take">{activeTake}</p>
+                        </div>
+                        <div className="pulse-footer">
+                          <span className="pulse-source">{item.source}</span>
+                          <Link href={`/article/${item.articleId}`} className="pulse-read-more">Read Story →</Link>
+                        </div>
+                      </div>
+                    )
+                  })}
+                </div>
+              </section>
+            )}
+          </div>
+
+          <div className="broadsheet-cover-col">
+            <div className="broadsheet-cover-placeholder">
+              <span className="broadsheet-cover-kicker">Cover Dispatch • Compute &amp; Infra</span>
+              <h2 className="broadsheet-cover-title">The Great Inference Split: Why Frontier Labs Are Separating Prefill GPUs from Memory-Bound Decode Silicon</h2>
+              <p className="broadsheet-cover-sub">As reasoning models stretch context windows past 200,000 tokens, monolithic GPU clusters are hitting a memory-bandwidth wall.</p>
+              <p className="broadsheet-cover-meta">By Mukarram K. • 13 Dec 2026 • 8 min read</p>
             </div>
-          </section>
-        )}
+          </div>
+
+          <div className="broadsheet-rail-col">
+            <div className="broadsheet-rail-head">
+              <h2 className="section-label">Pro Deep Dives</h2>
+              <span className="broadsheet-rail-badge">Member Research</span>
+            </div>
+            <ul className="broadsheet-rail-list">
+              <li><a href="/deep-dives">AI Vendor Economics: Gross Margin Reality Behind Coding &amp; Support Agents</a><span>Unit Economics • 2,400 words</span></li>
+              <li><a href="/deep-dives">Production Retrieval at 50M Documents: Hybrid Lexical-Dense Pipelines That Survive Audits</a><span>Architecture • 3,100 words</span></li>
+              <li><a href="/deep-dives">DPDP Act &amp; Cross-Border Inference: A CTO's Playbook for Zero-Retention API Contracts</a><span>Procurement • 1,950 words</span></li>
+            </ul>
+          </div>
+        </div>
 
         <nav className="tabs pulse-category-tabs" aria-label="Categories">
           {CATEGORIES.map(c => (
@@ -262,55 +262,34 @@ export default function Home({ articles, pulse }) {
                   return (
                     <Fragment key={a.id}>
                       <article className="card">
-                      {a.imageUrl && (
-                        <div className="card-image-wrapper">
-                          <img src={a.imageUrl} alt="" loading="lazy" className="card-image" />
+                        {a.imageUrl && (
+                          <div className="card-image-wrapper">
+                            <img src={a.imageUrl} alt="" loading="lazy" className="card-image" />
+                          </div>
+                        )}
+                        <div className="category-badge">{a.category}</div>
+                        <h3 className="card-title"><Link href={`/article/${a.id}`}>{a.title}</Link></h3>
+                        <p className="meta"><TimeLabel date={a.pubDate} mounted={mounted} /> · {a.source}</p>
+                        {snippet ? <div className="feed-excerpt"><span className="feed-excerpt-label">PulseAI brief</span><p className="summary">{snippet}</p></div> : null}
+                        <div className="card-footer">
+                          <Link href={`/article/${a.id}`} className="read-more" aria-label={`Read: ${a.title}`}>Read →</Link>
+                          {consentGranted && idx % 6 === 5 ? <AdSlot slot="in-feed" /> : null}
                         </div>
-                      )}
-                      <div className="category-badge">{a.category}</div>
-                      <h3 className="card-title"><Link href={`/article/${a.id}`}>{a.title}</Link></h3>
-                      <p className="meta"><TimeLabel date={a.pubDate} mounted={mounted} /> · {a.source}</p>
-                      {snippet ? <div className="feed-excerpt"><span className="feed-excerpt-label">PulseAI brief</span><p className="summary">{snippet}</p></div> : null}
-                      <div className="card-footer">
-                        <Link href={`/article/${a.id}`} className="read-more" aria-label={`Read: ${a.title}`}>Read →</Link>
-                      </div>
-                    </article>
-                      {(idx + 1) % 6 === 0 && (
-                        <AdSlot
-                          variant="inline"
-                          slotId={process.env.NEXT_PUBLIC_ADSENSE_INLINE_SLOT}
-                          isPremium={false}
-                          consentGranted={consentGranted}
-                        />
-                      )}
+                      </article>
                     </Fragment>
                   )
                 })}
               </div>
               {visible < filtered.length && (
-                <div style={{ textAlign: 'center', marginTop: '32px' }}>
-                  <button type="button" className="load-more" onClick={() => setVisible(v => v + PAGE_SIZE)}>
-                    Show more stories
-                  </button>
-                </div>
+                <button type="button" className="load-more" onClick={() => setVisible(v => v + PAGE_SIZE)}>Load more stories</button>
               )}
             </>
           )}
         </main>
 
-        <section className="subscribe-section">
-          <h2 className="subscribe-title">Get the daily AI pulse in your inbox</h2>
-          <p className="subscribe-sub">Join professionals. No spam.</p>
-          {successBox || <SubscribeForm idPrefix="footer" status={subStatus} onSubmit={handleSubscribe} />}
-          {errorBox}
-        </section>
-
         <section id="pricing" className="pricing-section" aria-labelledby="pricing-heading">
           <h2 id="pricing-heading" className="pricing-title">Go Premium with PulseAI Pro</h2>
-          <p className="pricing-sub">
-            Ad-free newsletter, story archive access, and Deep Dives. Start with a <strong>1-month free trial</strong> — cancel anytime.
-          </p>
-
+          <p className="pricing-sub">Ad-free newsletter, story archive access, and Deep Dives. Start with a <strong>1-month free trial</strong> — cancel anytime.</p>
           <PricingPlans userEmail={userEmail} />
         </section>
 
@@ -320,9 +299,6 @@ export default function Home({ articles, pulse }) {
   )
 }
 
-
-// Static page, rebuilt in the background at most every 30 minutes. Only the fields the page
-// actually renders are sent to the browser.
 export async function getStaticProps() {
   const articles = []
   const pulse = { Models: null, Tools: null, Money: null, Policy: null }
@@ -339,32 +315,13 @@ export async function getStaticProps() {
       id: row.article_id,
       title: row.article_title,
       category: row.category,
-      pubDate: row.published_at || row.generated_at,
       source: row.source,
-      imageUrl: row.image_url || null,
-      snippet: row.take_email || '',
+      snippet: row.take_email,
+      imageUrl: row.image_url,
+      pubDate: row.published_at,
     }))
-
-    const { data, error } = await supabase.from('pulse_takes').select('*')
-    if (error) throw error
-    ;(data || []).forEach(row => {
-      pulse[row.category] = {
-        articleId: row.article_id,
-        articleTitle: row.article_title,
-        source: row.source,
-        take: row.take,
-        take_engineer: row.take_engineer,
-        take_pm: row.take_pm,
-        take_founder: row.take_founder,
-        imageUrl: row.image_url || null,
-      }
-    })
   } catch (err) {
-    console.warn('Supabase story fetch failed:', err && err.message ? err.message : err)
+    console.error('Supabase story fetch failed:', err.message)
   }
-
-  return {
-    props: { articles, pulse },
-    revalidate: 60,
-  }
+  return { props: { articles, pulse }, revalidate: 60 }
 }
