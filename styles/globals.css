@@ -1204,3 +1204,27 @@ textarea:focus-visible {
     scroll-behavior: auto !important;
   }
 }
+
+/* ===== Premium Broadsheet Masthead (Dec 2026 redesign) ===== */
+.site-masthead { border-bottom: 1px solid #111; background: #FAF9F6; }
+.site-utility { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid #E2DFD7; font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: #52504A; }
+.site-dateline-loc { color: #78756E; }
+.site-masthead-inner { display: grid; grid-template-columns: 1fr 2fr 1fr; align-items: center; gap: 16px; padding: 20px 0; }
+.site-masthead-left { text-align: left; }
+.site-vol { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: #52504A; margin: 0; }
+.site-tagline { font-size: 12px; color: #78756E; margin: 2px 0 0; }
+.site-masthead-center { text-align: center; }
+.site-wordmark { font-family: Georgia, 'Times New Roman', serif; font-size: 48px; font-weight: 700; letter-spacing: -.02em; color: #111; text-decoration: none; line-height: 1; display: inline-block; }
+.site-wordmark-ai { color: #B91C1C; font-style: italic; }
+.site-wordmark-sub { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: .22em; color: #52504A; margin: 6px 0 0; }
+.site-masthead-right { text-align: right; display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+.site-signin { font-size: 13px; font-weight: 600; color: #111; text-decoration: none; white-space: nowrap; }
+.site-signin:hover { color: #B91C1C; }
+.site-subscribe-pro { background: #111; color: #FAF9F6; font-size: 12px; font-weight: 600; padding: 6px 14px; border-radius: 4px; text-decoration: none; white-space: nowrap; }
+.site-subscribe-pro:hover { background: #B91C1C; }
+@media (max-width: 768px) {
+  .site-masthead-inner { grid-template-columns: 1fr; text-align: center; gap: 10px; }
+  .site-masthead-left, .site-masthead-right { text-align: center; justify-content: center; }
+  .site-wordmark { font-size: 34px; }
+  .site-menu-button { display: block; }
+}
