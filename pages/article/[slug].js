@@ -108,7 +108,7 @@ export async function getServerSideProps({ params, req, res }) {
           story: visibleStory || null,
           legacySummary: !isLocked && !data.story ? (data.take_email || null) : null,
           description: visibleStory ? visibleStory.slice(0, 180) : 'A curated PulseAI news story.',
-          imageUrl: data.image_url || null,
+          imageUrl: safeUrl(data.image_url) || null,
           dateLabel: new Date(data.published_at || data.generated_at).toLocaleDateString('en-IN', {
             weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Kolkata'
           }),

@@ -1,6 +1,6 @@
 import Razorpay from 'razorpay'
 import { normalizeEmail } from '../../lib/email-utils'
-import { rateLimit } from '../../lib/auth'
+import { rateLimitShared } from '../../lib/auth'
 
 // Plan IDs differ between Razorpay test mode and live mode. Set these in Vercel for each environment;
 // the values below are the existing plans and remain the fallback.
@@ -11,7 +11,7 @@ const PLAN_IDS = {
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' })
-  if (!rateLimit(req, res, { key: 'checkout', max: 6, windowMs: 60_000 })) return
+  if (!(await rateLimitShared(req, res, { key: 'checkout', max: 6, windowMs: 60_000 }))) return
 
   const { email: rawEmail, planType, gateway } = req.body || {}
   const email = normalizeEmail(rawEmail)
