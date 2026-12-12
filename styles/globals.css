@@ -1228,3 +1228,27 @@ textarea:focus-visible {
   .site-wordmark { font-size: 34px; }
   .site-menu-button { display: block; }
 }
+
+/* ===== Broadsheet hero + pulse section (Dec 2026 redesign) ===== */
+.intro { padding: 48px 0 36px; border-bottom: 1px solid #E2DFD7; }
+.intro-title { font-family: Georgia, 'Times New Roman', serif; font-size: clamp(40px, 6vw, 64px); font-weight: 700; line-height: 1.05; letter-spacing: -.02em; color: #111; margin: 0 0 16px; max-width: 900px; }
+.intro-sub { font-size: 17px; line-height: 1.6; color: #52504A; max-width: 640px; margin: 0; }
+.role-toggle { display: inline-flex; border: 1px solid #C8C3B8; border-radius: 8px; background: #F3F0E8; padding: 3px; gap: 2px; }
+.role-btn { font-size: 13px; font-weight: 600; padding: 6px 16px; border: none; border-radius: 6px; background: transparent; color: #52504A; cursor: pointer; transition: all .15s; }
+.role-btn.active { background: #111; color: #FAF9F6; }
+.pulse-section { padding: 40px 0 32px; border-bottom: 2px solid #111; }
+.section-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 14px; margin-bottom: 20px; border-bottom: 1px solid #111; }
+.section-label { font-family: Georgia, serif; font-size: 26px; font-weight: 700; color: #111; margin: 0; }
+.section-actions { display: flex; align-items: center; gap: 12px; }
+.listen-btn { font-size: 12px; font-weight: 600; padding: 6px 14px; border-radius: 999px; border: 1px solid #C8C3B8; background: #FAF9F6; color: #111; cursor: pointer; }
+.listen-btn:hover { border-color: #111; }
+.pulse-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.pulse-card { background: #F3F0E8; border: 1px solid #C8C3B8; border-radius: 10px; padding: 18px; display: flex; flex-direction: column; }
+.pulse-title { font-family: Georgia, serif; font-size: 19px; font-weight: 700; line-height: 1.25; margin: 8px 0 10px; }
+.pulse-title a { color: #111; text-decoration: none; }
+.pulse-title a:hover { color: #B91C1C; }
+.pulse-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: #B91C1C; font-weight: 600; }
+.pulse-take { font-size: 13px; line-height: 1.55; color: #52504A; margin: 4px 0 0; }
+.pulse-footer { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 12px; border-top: 1px solid #E2DFD7; font-size: 11px; color: #78756E; }
+.pulse-read-more { color: #111; font-weight: 600; text-decoration: none; }
+.pulse-read-more:hover { color: #B91C1C; }
