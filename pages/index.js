@@ -1,6 +1,7 @@
 import Head from 'next/head'
 import Link from 'next/link'
-import { useState, useMemo, useEffect } from 'react'
+import { useState, useMemo, useEffect , Fragment} from 'react'
+import AdSlot from '../components/AdSlot'
 import { getServerSupabase } from '../lib/supabase'
 import PricingPlans from '../components/PricingPlans'
 import { SiteHeader, SiteFooter } from '../components/SiteChrome'
@@ -66,6 +67,7 @@ export default function Home({ articles, pulse }) {
   const [role, setRole] = useState('engineer')
   const [userEmail, setUserEmail] = useState('')
   const [mounted, setMounted] = useState(false)
+  const consentGranted = mounted && typeof window !== 'undefined' && localStorage.getItem('pulse_consent') === 'granted'
 
   useEffect(() => {
     setMounted(true)
@@ -235,7 +237,7 @@ export default function Home({ articles, pulse }) {
           </section>
         )}
 
-        <nav className="tabs" aria-label="Categories">
+        <nav className="tabs pulse-category-tabs" aria-label="Categories">
           {CATEGORIES.map(c => (
             <button
               key={c}
@@ -255,10 +257,11 @@ export default function Home({ articles, pulse }) {
           ) : (
             <>
               <div className="grid">
-                {shown.map(a => {
+                {shown.map((a, idx) => {
                   const snippet = a.snippet && a.snippet.trim().toLowerCase() !== a.title.trim().toLowerCase() ? a.snippet : ''
                   return (
-                    <article className="card" key={a.id}>
+                    <Fragment key={a.id}>
+                      <article className="card">
                       {a.imageUrl && (
                         <div className="card-image-wrapper">
                           <img src={a.imageUrl} alt="" loading="lazy" className="card-image" />
@@ -272,6 +275,15 @@ export default function Home({ articles, pulse }) {
                         <Link href={`/article/${a.id}`} className="read-more" aria-label={`Read: ${a.title}`}>Read →</Link>
                       </div>
                     </article>
+                      {(idx + 1) % 6 === 0 && (
+                        <AdSlot
+                          variant="inline"
+                          slotId={process.env.NEXT_PUBLIC_ADSENSE_INLINE_SLOT}
+                          isPremium={false}
+                          consentGranted={consentGranted}
+                        />
+                      )}
+                    </Fragment>
                   )
                 })}
               </div>
