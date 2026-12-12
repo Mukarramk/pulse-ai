@@ -20,7 +20,13 @@ export default async function handler(req, res) {
 
   try {
     const supabase = getServerSupabase()
-    const { error } = await supabase.from('subscribers').delete().eq('email', email)
+    // A paying member who leaves the newsletter keeps their Pro access: we only switch the emails off.
+    // Everyone else is erased.
+    const { data: row, error: readError } = await supabase.from('subscribers').select('is_premium').eq('email', email).maybeSingle()
+    if (readError) throw readError
+    const { error } = row && row.is_premium === true
+      ? await supabase.from('subscribers').update({ confirmed_at: null }).eq('email', email)
+      : await supabase.from('subscribers').delete().eq('email', email)
     if (error) throw error
     return res.status(200).json({ success: true })
   } catch (err) {

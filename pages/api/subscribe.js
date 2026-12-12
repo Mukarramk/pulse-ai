@@ -1,7 +1,7 @@
 import { Resend } from 'resend'
 import { getServerSupabase } from '../../lib/supabase'
 import { normalizeEmail, confirmUrl } from '../../lib/email-utils'
-import { rateLimit } from '../../lib/auth'
+import { rateLimitShared } from '../../lib/auth'
 
 const FROM = process.env.NEWSLETTER_FROM || 'PulseAI <onboarding@resend.dev>'
 
@@ -9,7 +9,7 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' })
   }
-  if (!rateLimit(req, res, { key: 'subscribe', max: 8, windowMs: 60_000 })) return
+  if (!(await rateLimitShared(req, res, { key: 'subscribe', max: 8, windowMs: 60_000 }))) return
 
   const body = req.body || {}
 
@@ -24,7 +24,7 @@ export default async function handler(req, res) {
   }
 
   // Per-email throttle so nobody can use the form to spam one person's inbox.
-  if (!rateLimit(req, res, { key: `subscribe:${email}`, max: 2, windowMs: 10 * 60_000, perIp: false })) return
+  if (!(await rateLimitShared(req, res, { key: `subscribe:${email}`, max: 2, windowMs: 10 * 60_000, perIp: false }))) return
 
   const supabase = getServerSupabase()
   const { data: existing, error: lookupError } = await supabase

@@ -29,7 +29,12 @@ const nextConfig = {
       { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(self "https://checkout.razorpay.com" "https://api.razorpay.com")' },
       { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains' },
     ]
-    if (isProd) security.push({ key: 'Content-Security-Policy-Report-Only', value: csp })
+    if (isProd) {
+      // Enforced now: the directives that cannot break pages (no plugins, no <base> hijack, no framing).
+      security.push({ key: 'Content-Security-Policy', value: "object-src 'none'; base-uri 'self'; frame-ancestors 'none'" })
+      // Still report-only: the full script/style policy, until a week of real traffic shows it is clean.
+      security.push({ key: 'Content-Security-Policy-Report-Only', value: csp })
+    }
     return [{ source: '/:path*', headers: security }]
   },
 }
