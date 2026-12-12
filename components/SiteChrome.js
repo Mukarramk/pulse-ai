@@ -1,5 +1,5 @@
-import Link from 'next/link'
 import { useState } from 'react'
+import Link from 'next/link'
 
 const primaryLinks = [
   { href: '/daily', label: 'Daily Pulse' },
@@ -16,11 +16,32 @@ const primaryLinks = [
 export function SiteHeader({ active = '' }) {
   const [open, setOpen] = useState(false)
   return (
-    <header className="site-header">
-      <Link href="/" className="site-brand" aria-label="PulseAI home">
-        <span className="logo-mark" aria-hidden="true">P</span>
-        <span>PulseAI</span>
-      </Link>
+    <header className="site-masthead">
+      <div className="site-utility">
+        <span className="site-dateline">
+          {new Date().toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' })}
+          <span className="site-dateline-loc"> • Mumbai / IST</span>
+        </span>
+        <span className="site-edition">Daily Morning Edition</span>
+      </div>
+
+      <div className="site-masthead-inner">
+        <div className="site-masthead-left">
+          <p className="site-vol">Vol. IV • Issue 347</p>
+          <p className="site-tagline">Independent AI Systems Journalism</p>
+        </div>
+        <div className="site-masthead-center">
+          <Link href="/" className="site-wordmark" aria-label="PulseAI home">
+            Pulse<span className="site-wordmark-ai">AI</span>
+          </Link>
+          <p className="site-wordmark-sub">The Intelligence &amp; Systems Review</p>
+        </div>
+        <div className="site-masthead-right">
+          <Link href="/signin" className="site-signin">Member Sign In</Link>
+          <Link href="/pricing" className="site-subscribe-pro">Subscribe Pro</Link>
+        </div>
+      </div>
+
       <button
         type="button"
         className="site-menu-button"
@@ -36,7 +57,6 @@ export function SiteHeader({ active = '' }) {
             {item.label}
           </Link>
         ))}
-        <Link href="/signin" className="site-signin">Sign in</Link>
       </nav>
     </header>
   )
