@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseAI — The Intelligence & Systems Review</title>
+  <meta name="description" content="Daily executive dispatches, systems engineering analysis, and original reporting on frontier artificial intelligence." />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Newsreader (Editorial Optical Serif), Plus Jakarta Sans (UI/Body), JetBrains Mono (Metadata/Benchmarks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF9F6',
+            paperWarm: '#F3F0E8',
+            paperDeep: '#EAE5D9',
+            ink: '#111111',
+            inkMuted: '#52504A',
+            inkSubtle: '#78756E',
+            rule: '#E2DFD7',
+            ruleStrong: '#C8C3B8',
+            crimson: '#B91C1C',
+            crimsonDark: '#991B1B',
+            emeraldInk: '#15803D',
+            cobaltInk: '#1E3A8A'
+          },
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Editorial & Broadsheet Refinements */
+    body {
+      background-color: #FAF9F6;
+      color: #111111;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* Hide scrollbar for horizontal mobile category scroller (Fixes U5) */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Accessible high-contrast focus ring (Fixes U7) */
+    *:focus-visible {
+      outline: 2px solid #B91C1C;
+      outline-offset: 2px;
+    }
+
+    /* Subtle paper grain overlay for tactile print authenticity */
+    .paper-texture {
+      background-image: radial-gradient(rgba(17, 17, 17, 0.03) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* Audio waveform bars animation */
+    @keyframes eqPulse {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+    .eq-bar {
+      transform-origin: bottom;
+      animation: eqPulse 0.9s ease-in-out infinite;
+    }
+    .eq-paused .eq-bar {
+      animation-play-state: paused;
+      transform: scaleY(0.3);
+    }
+
+    /* Zero-CLS AdSense Reserved Slot Styling */
+    .adsense-slot {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        #F3F0E8,
+        #F3F0E8 10px,
+        #FAF9F6 10px,
+        #FAF9F6 20px
+      );
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-crimson selection:text-white">
+
+  <!-- Inline Notification Toast Banner (Replaces alert() per U7) -->
+  <div id="toast-container" aria-live="polite" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] pointer-events-none"></div>
+
+  <!-- Top Utility Bar: Edition Date, Live Audio Brief Toggle, and Monetization State Switcher -->
+  <div class="border-b border-rule bg-paperWarm/80 backdrop-blur-sm sticky top-0 z-40">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 h-11 flex items-center justify-between gap-2 text-xs">
+      
+      <!-- Left: Edition Dateline (IST / en-IN formatted per P2) -->
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="font-mono text-[11px] uppercase tracking-wider text-inkMuted whitespace-nowrap">
+          Sun, 13 Dec 2026 <span class="hidden sm:inline text-inkSubtle">• Mumbai / IST</span>
+        </span>
+        <span class="hidden md:inline-block h-3 w-[1px] bg-ruleStrong"></span>
+        <span class="hidden md:inline-flex items-center gap-1.5 font-mono text-[11px] text-inkMuted">
+          <span class="w-1.5 h-1.5 rounded-full bg-emeraldInk"></span>
+          Daily Morning Edition
+        </span>
+      </div>
+
+      <!-- Right: Audio Brief Trigger & Reader Mode Switcher (Free + AdSense vs. Pro Ad-Free) -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <!-- Audio Brief Button -->
+        <button 
+          id="audio-toggle-btn"
+          type="button"
+          onclick="toggleAudioPlayer()"
+          aria-expanded="false"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-ruleStrong bg-paper hover:border-ink text-ink font-medium transition-colors whitespace-nowrap"
+        >
+          <svg id="audio-icon-play" class="w-3.5 h-3.5 text-crimson" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+          <span class="text-[11px] sm:text-xs font-semibold">Listen <span class="hidden sm:inline">to Brief (3m)</span></span>
+        </button>
+
+        <!-- Reader State Switcher (Demonstrates AdSense vs Pro Ad-Free live) -->
+        <div class="inline-flex items-center rounded-full border border-ruleStrong bg-paper p-0.5" role="group" aria-label="Reader Subscription Preview Mode">
+          <button
+            id="mode-free-btn"
+            type="button"
+            onclick="setReaderMode('free')"
+            aria-pressed="true"
+            class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium transition-colors bg-ink text-paper whitespace-nowrap"
+          >
+            Free + Ads
+          </button>
+          <button
+            id="mode-pro-btn"
+            type="button"
+            onclick="setReaderMode('pro')"
+            aria-pressed="false"
+            class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium transition-colors text-inkMuted hover:text-ink whitespace-nowrap"
+          >
+            Pro (Ad-Free)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Collapsible Audio Brief Player Drawer -->
+    <div id="audio-player-bar" class="hidden border-t border-rule bg-ink text-paper">
+      <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="flex items-center gap-3 w-full sm:w-auto">
+          <button 
+            type="button" 
+            onclick="togglePlayPauseAudio()" 
+            aria-label="Play or pause daily audio brief"
+            class="w-8 h-8 rounded-full bg-crimson hover:bg-crimsonDark text-white flex items-center justify-center shrink-0 transition"
+          >
+            <svg id="drawer-play-icon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            <svg id="drawer-pause-icon" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+          </button>
+          <div id="eq-visualizer" class="flex items-end gap-0.5 h-4 shrink-0">
+            <span class="eq-bar w-0.5 h-full bg-crimson" style="animation-delay: 0.0s"></span>
+            <span class="eq-bar w-0.5 h-full bg-crimson" style="animation-delay: 0.2s"></span>
+            <span class="eq-bar w-0.5 h-full bg-crimson" style="animation-delay: 0.4s"></span>
+            <span class="eq-bar w-0.5 h-full bg-crimson" style="animation-delay: 0.1s"></span>
+            <span class="eq-bar w-0.5 h-full bg-crimson" style="animation-delay: 0.3s"></span>
+          </div>
+          <div class="min-w-0">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-stone-400">Executive Audio Dispatch • 13 Dec 2026</p>
+            <p class="text-xs sm:text-sm font-serif truncate">Inference economics shift as custom ASICs challenge H200 clusters</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 w-full sm:w-72">
+          <span id="audio-time-current" class="font-mono text-[11px] text-stone-400">00:42</span>
+          <div class="flex-1 h-1.5 bg-stone-700 rounded-full overflow-hidden cursor-pointer" onclick="scrubAudio(event)">
+            <div id="audio-progress-fill" class="h-full bg-crimson w-[24%] transition-all duration-300"></div>
+          </div>
+          <span class="font-mono text-[11px] text-stone-400">03:15</span>
+          <button type="button" onclick="toggleAudioPlayer()" aria-label="Close audio player" class="text-stone-400 hover:text-white p-1">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Flagship Masthead Header (Mobile-safe at 390px, Zero Wrapping Collisions - Fixes U5) -->
+  <header class="border-b border-ink bg-paper">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-4 sm:pt-7 sm:pb-6">
+      <div class="grid grid-cols-1 md:grid-cols-12 items-center gap-4">
+        
+        <!-- Left Masthead Meta (Desktop only to prevent 390px clutter) -->
+        <div class="hidden md:block md:col-span-3 text-left">
+          <p class="font-mono text-[11px] uppercase tracking-widest text-inkMuted">Vol. IV • Issue 347</p>
+          <p class="text-xs text-inkSubtle mt-0.5">Independent AI Systems Journalism</p>
+        </div>
+
+        <!-- Center Flagship Wordmark -->
+        <div class="md:col-span-6 text-center">
+          <a href="#top" class="inline-block group">
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-[54px] font-bold tracking-tight text-ink leading-none">
+              Pulse<span class="text-crimson italic font-semibold">AI</span>
+            </h1>
+            <p class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-inkMuted mt-2">
+              The Intelligence &amp; Systems Review
+            </p>
+          </a>
+        </div>
+
+        <!-- Right Actions: Sign In & Subscribe Pro (Clean, nowrap on mobile) -->
+        <div class="md:col-span-3 flex items-center justify-center md:justify-end gap-2.5">
+          <button 
+            type="button"
+            onclick="openSignInModal()"
+            class="px-3 py-1.5 text-xs font-semibold text-ink hover:text-crimson transition-colors whitespace-nowrap"
+          >
+            Member Sign In
+          </button>
+          <a 
+            href="#pricing"
+            class="px-3.5 py-1.5 rounded bg-ink hover:bg-crimson text-paper text-xs font-semibold tracking-wide transition-colors whitespace-nowrap shadow-sm"
+          >
+            Subscribe Pro
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Horizontal Scrollable Category Navigation Bar (Fixes U5 mobile wrap + ARIA selected) -->
+    <nav aria-label="Primary Editorial Sections" class="border-t border-rule bg-paper">
+      <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+        <div id="category-tabs" role="tablist" class="flex items-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar py-2 w-full">
+          <button role="tab" aria-selected="true" data-cat="All" onclick="selectCategory('All', this)" class="cat-tab px-3 py-1.5 rounded text-xs font-semibold bg-ink text-paper whitespace-nowrap transition-colors">All Dispatches</button>
+          <button role="tab" aria-selected="false" data-cat="Models" onclick="selectCategory('Models', this)" class="cat-tab px-3 py-1.5 rounded text-xs font-medium text-inkMuted hover:text-ink hover:bg-paperWarm whitespace-nowrap transition-colors">Frontier Models</button>
+          <button role="tab" aria-selected="false" data-cat="Agents" onclick="selectCategory('Agents', this)" class="cat-tab px-3 py-1.5 rounded text-xs font-medium text-inkMuted hover:text-ink hover:bg-paperWarm whitespace-nowrap transition-colors">Autonomous Agents</button>
+          <button role="tab" aria-selected="false" data-cat="Infra" onclick="selectCategory('Infra', this)" class="cat-tab px-3 py-1.5 rounded text-xs font-medium text-inkMuted hover:text-ink hover:bg-paperWarm whitespace-nowrap transition-colors">Compute &amp; Infra</button>
+          <button role="tab" aria-selected="false" data-cat="Policy" onclick="selectCategory('Policy', this)" class="cat-tab px-3 py-1.5 rounded text-xs font-medium text-inkMuted hover:text-ink hover:bg-paperWarm whitespace-nowrap transition-colors">Policy &amp; Markets</button>
+          <span class="h-4 w-[1px] bg-rule mx-1 shrink-0"></span>
+          <button role="tab" aria-selected="false" data-cat="Deep Dives" onclick="scrollToSection('deep-dives-rail')" class="px-3 py-1.5 rounded text-xs font-semibold text-crimson hover:bg-crimson/5 whitespace-nowrap transition-colors inline-flex items-center gap-1">
+            Deep Dives
+            <span class="font-mono text-[9px] uppercase px-1 py-0.2 bg-crimson text-white rounded-sm">PRO</span>
+          </button>
+          <button role="tab" aria-selected="false" data-cat="Editorial" onclick="scrollToSection('editorial-desk')" class="px-3 py-1.5 rounded text-xs font-medium text-inkMuted hover:text-ink hover:bg-paperWarm whitespace-nowrap transition-colors">Monthly Editorial</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Google AdSense Slot #1: Top Leaderboard (Zero-CLS Reserved Container, Hidden for Pro Users) -->
+  <section id="ad-slot-leaderboard" aria-label="Advertisement" class="border-b border-rule bg-paperWarm/40 py-3 px-4 transition-all">
+    <div class="max-w-[970px] mx-auto flex flex-col items-center">
+      <span class="font-mono text-[9px] uppercase tracking-[0.2em] text-inkSubtle mb-1.5">Advertisement • Google AdSense Slot (728×90 / 320×50)</span>
+      <!-- Reserved min-height prevents Cumulative Layout Shift (CLS = 0) -->
+      <div class="adsense-slot w-full max-w-[728px] min-h-[60px] sm:min-h-[90px] border border-ruleStrong/70 rounded flex items-center justify-between px-4 sm:px-6 py-2">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 sm:w-10 sm:h-10 rounded bg-ink text-paper font-serif font-bold flex items-center justify-center text-sm shrink-0">V</div>
+          <div>
+            <p class="font-mono text-[10px] uppercase tracking-wider text-crimson font-semibold">Sponsor • Enterprise GPU Cloud</p>
+            <p class="text-xs sm:text-sm font-semibold text-ink">Dedicated H200 &amp; B200 Clusters with Zero Egress Fees</p>
+          </div>
+        </div>
+        <span class="hidden sm:inline-block px-3 py-1.5 rounded border border-ink text-[11px] font-mono font-semibold text-ink shrink-0">
+          Benchmark →
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Broadsheet Content Wrapper -->
+  <main id="top" class="flex-1 max-w-[1360px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- Perspective Role Switcher Bar + Inline Morning Briefing Subscribe (Fixes U7) -->
+    <section aria-label="Reader Perspective and Newsletter" class="mb-8 pb-6 border-b border-rule flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      
+      <!-- Perspective Lens Selector -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class="font-mono text-[11px] uppercase tracking-wider text-inkMuted font-semibold">Briefing Lens:</span>
+        <div role="group" aria-label="Select your professional role perspective" class="inline-flex rounded-lg border border-ruleStrong bg-paperWarm p-1">
+          <button 
+            type="button" 
+            data-role="engineer" 
+            aria-pressed="true"
+            onclick="setRolePerspective('engineer', this)"
+            class="role-btn px-3 py-1 rounded-md text-xs font-semibold bg-ink text-paper shadow-xs transition-all"
+          >
+            Engineer
+          </button>
+          <button 
+            type="button" 
+            data-role="pm" 
+            aria-pressed="false"
+            onclick="setRolePerspective('pm', this)"
+            class="role-btn px-3 py-1 rounded-md text-xs font-medium text-inkMuted hover:text-ink transition-all"
+          >
+            Product Manager
+          </button>
+          <button 
+            type="button" 
+            data-role="founder" 
+            aria-pressed="false"
+            onclick="setRolePerspective('founder', this)"
+            class="role-btn px-3 py-1 rounded-md text-xs font-medium text-inkMuted hover:text-ink transition-all"
+          >
+            Founder
+          </button>
+        </div>
+        <span class="text-xs text-inkSubtle hidden sm:inline">Adapts "Why It Matters" analysis below</span>
+      </div>
+
+      <!-- Accessible Inline Daily Brief Signup (Fixes U7 missing input labels) -->
+      <form onsubmit="handleSubscribeSubmit(event)" class="flex items-center gap-2 w-full lg:w-auto max-w-md">
+        <label for="hero-subscribe-email" class="sr-only">Work email for daily morning briefing</label>
+        <input 
+          id="hero-subscribe-email"
+          type="email" 
+          required
+          placeholder="you@company.com — Get the 7:30 AM IST Brief"
+          class="flex-1 min-w-0 px-3.5 py-2 rounded border border-ruleStrong bg-white text-xs sm:text-sm text-ink placeholder:text-inkSubtle"
+        />
+        <button 
+          type="submit"
+          class="px-4 py-2 rounded bg-crimson hover:bg-crimsonDark text-white text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors"
+        >
+          Join Free
+        </button>
+      </form>
+    </section>
+
+    <!-- ASYMMETRIC 3-COLUMN BROADSHEET LEAD GRID -->
+    <section aria-label="Today's Lead Stories and Pulse Takes" class="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-10 border-b-2 border-ink">
+      
+      <!-- COLUMN 1 (Left 3 cols / 25%): TODAY'S PULSE — Executive Dispatches (Fixes Review Item C1) -->
+      <div class="lg:col-span-3 lg:border-r lg:border-rule lg:pr-6 order-2 lg:order-1">
+        <div class="flex items-center justify-between pb-3 mb-4 border-b border-ink">
+          <div>
+            <span class="font-mono text-[10px] uppercase tracking-widest text-crimson font-semibold block">Curated Synthesis</span>
+            <h2 class="font-serif text-xl font-bold text-ink">Today’s Pulse</h2>
+          </div>
+          <span id="active-role-badge" class="font-mono text-[10px] uppercase px-2 py-0.5 rounded bg-paperDeep text-ink font-medium">
+            Engineer
+          </span>
+        </div>
+
+        <!-- Elevated Warm-Tinted Pulse Take Cards -->
+        <div id="pulse-takes-container" class="space-y-4">
+          <!-- Populated dynamically by JS based on active role perspective -->
+        </div>
+      </div>
+
+      <!-- COLUMN 2 (Center 6 cols / 50%): COVER STORY & SECONDARY LEAD -->
+      <div class="lg:col-span-6 lg:border-r lg:border-rule lg:pr-6 order-1 lg:order-2">
+        <article class="group">
+          <!-- 16:9 Bespoke Architectural Cover Illustration (Zero missing-image gap) -->
+          <div class="relative aspect-[16/9] w-full rounded-lg overflow-hidden border border-ruleStrong bg-ink mb-4">
+            <svg viewBox="0 0 800 450" class="w-full h-full object-cover" role="img" aria-label="Editorial architectural diagram illustrating disaggregated AI inference clusters">
+              <defs>
+                <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#262626" stroke-width="1"/>
+                </pattern>
+                <linearGradient id="crimsonGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#B91C1C" stop-opacity="0.85"/>
+                  <stop offset="100%" stop-color="#7F1D1D" stop-opacity="0.2"/>
+                </linearGradient>
+              </defs>
+              <rect width="800" height="450" fill="#141413"/>
+              <rect width="800" height="450" fill="url(#gridPattern)"/>
+              <!-- Geometric Architectural Nodes -->
+              <circle cx="400" cy="225" r="145" fill="none" stroke="#40403E" stroke-width="1" stroke-dasharray="4 4"/>
+              <circle cx="400" cy="225" r="95" fill="url(#crimsonGlow)" stroke="#EF4444" stroke-width="1.5"/>
+              <rect x="130" y="110" width="130" height="75" rx="4" fill="#1F1F1D" stroke="#57534E" stroke-width="1.5"/>
+              <rect x="540" y="110" width="130" height="75" rx="4" fill="#1F1F1D" stroke="#57534E" stroke-width="1.5"/>
+              <rect x="130" y="265" width="130" height="75" rx="4" fill="#1F1F1D" stroke="#57534E" stroke-width="1.5"/>
+              <rect x="540" y="265" width="130" height="75" rx="4" fill="#1F1F1D" stroke="#57534E" stroke-width="1.5"/>
+              <!-- Connecting Buses -->
+              <line x1="260" y1="147" x2="320" y2="190" stroke="#A8A29E" stroke-width="1.5"/>
+              <line x1="540" y1="147" x2="480" y2="190" stroke="#A8A29E" stroke-width="1.5"/>
+              <line x1="260" y1="302" x2="320" y2="260" stroke="#A8A29E" stroke-width="1.5"/>
+              <line x1="540" y1="302" x2="480" y2="260" stroke="#A8A29E" stroke-width="1.5"/>
+              <!-- Technical Labels -->
+              <text x="150" y="143" fill="#E7E5E4" font-family="JetBrains Mono, monospace" font-size="11">PREFILL CLUSTER</text>
+              <text x="150" y="163" fill="#A8A29E" font-family="JetBrains Mono, monospace" font-size="10">FP8 • High Compute</text>
+              <text x="560" y="143" fill="#E7E5E4" font-family="JetBrains Mono, monospace" font-size="11">DECODE ASIC</text>
+              <text x="560" y="163" fill="#A8A29E" font-family="JetBrains Mono, monospace" font-size="10">SRAM • 14 TB/s BW</text>
+              <text x="400" y="222" text-anchor="middle" fill="#FAF9F6" font-family="Newsreader, serif" font-size="18" font-weight="600">KV-CACHE FABRIC</text>
+              <text x="400" y="242" text-anchor="middle" fill="#FCA5A5" font-family="JetBrains Mono, monospace" font-size="10">DISAGGREGATED ROUTING</text>
+              <text x="40" y="420" fill="#78716C" font-family="JetBrains Mono, monospace" font-size="10">FIG 1.0 — PULSEAI SYSTEMS ILLUSTRATION DESK</text>
+            </svg>
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-paper/95 text-ink font-mono text-[10px] uppercase tracking-wider font-semibold shadow-sm">
+              Cover Dispatch • Compute &amp; Infra
+            </span>
+          </div>
+
+          <div class="space-y-2.5">
+            <h2 class="font-serif text-2xl sm:text-3xl lg:text-[34px] font-bold leading-[1.15] text-ink group-hover:text-crimson transition-colors">
+              <button type="button" onclick="openArticlePreview('cover')" class="text-left">
+                The Great Inference Split: Why Frontier Labs Are Separating Prefill GPUs from Memory-Bound Decode Silicon
+              </button>
+            </h2>
+            <p class="text-sm sm:text-base text-inkMuted leading-relaxed">
+              As reasoning models stretch context windows past 200,000 tokens, monolithic GPU clusters are hitting a memory-bandwidth wall. Inside the architectural shift reshaping datacenter economics for 2027.
+            </p>
+            <div class="pt-1 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-inkSubtle">
+              <span class="text-ink font-semibold">By Mukarram K.</span>
+              <span>•</span>
+              <span>13 Dec 2026</span>
+              <span>•</span>
+              <span>8 min read</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Secondary Lead Pair beneath Cover Story -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-7 pt-6 border-t border-rule">
+          <article class="group">
+            <span class="font-mono text-[10px] uppercase tracking-wider text-crimson font-semibold">Agents &amp; Tooling</span>
+            <h3 class="font-serif text-lg font-bold leading-snug text-ink mt-1 group-hover:text-crimson transition-colors">
+              <button type="button" onclick="openArticlePreview('mcp')" class="text-left">
+                Model Context Protocol Hits Enterprise Production—and Exposes a New Class of Auth Vulnerabilities
+              </button>
+            </h3>
+            <p class="text-xs text-inkMuted mt-1.5 leading-relaxed">
+              Security teams auditing internal agentic workflows are discovering overly permissive OAuth scopes stitched across local tool servers.
+            </p>
+            <span class="block font-mono text-[10px] text-inkSubtle mt-2">5 min read • Systems Desk</span>
+          </article>
+
+          <article class="group sm:border-l sm:border-rule sm:pl-6">
+            <span class="font-mono text-[10px] uppercase tracking-wider text-crimson font-semibold">Policy &amp; Markets</span>
+            <h3 class="font-serif text-lg font-bold leading-snug text-ink mt-1 group-hover:text-crimson transition-colors">
+              <button type="button" onclick="openArticlePreview('india-ai')" class="text-left">
+                IndiaAI Mission Allocates Second Tranche of Sovereign Compute Credits to Domestic Foundation Startups
+              </button>
+            </h3>
+            <p class="text-xs text-inkMuted mt-1.5 leading-relaxed">
+              Indic multimodal speech and legal reasoning benchmarks take priority as subsidized H100 nodes come online in Mumbai and Bengaluru.
+            </p>
+            <span class="block font-mono text-[10px] text-inkSubtle mt-2">4 min read • Policy Bureau</span>
+          </article>
+        </div>
+      </div>
+
+      <!-- COLUMN 3 (Right 3 cols / 25%): MONTHLY EDITORIAL & PRO DEEP DIVES (Fixes Review Item B1, B2, U8) -->
+      <div id="deep-dives-rail" class="lg:col-span-3 order-3 flex flex-col justify-between">
+        <div>
+          <!-- Monthly Editorial Desk Box -->
+          <div id="editorial-desk" class="p-4 rounded-lg bg-paperWarm border border-ruleStrong mb-6">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-mono text-[10px] uppercase tracking-widest text-crimson font-semibold">December Editorial</span>
+              <span class="font-mono text-[10px] text-inkSubtle">Issue 01</span>
+            </div>
+            <h3 class="font-serif text-lg font-bold leading-snug text-ink">
+              Beyond the Wrapper: Measuring Real Enterprise AI Defensibility
+            </h3>
+            <p class="text-xs text-inkMuted mt-2 leading-relaxed">
+              Why proprietary workflow telemetry and deterministic verification loops matter far more than model weights in 2027.
+            </p>
+            <!-- Editor Attribution -->
+            <div class="mt-3 pt-3 border-t border-rule flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-ink text-paper font-serif font-semibold text-xs flex items-center justify-center shrink-0">
+                VG
+              </div>
+              <div class="min-w-0">
+                <p class="text-xs font-semibold text-ink truncate">Vanita Ghumnani</p>
+                <p class="font-mono text-[10px] text-inkSubtle truncate">Contributing Editor • Editorial Desk</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pro Deep Dives List (Transparent Preview before Paywall - Fixes Editor's Verdict) -->
+          <div class="pb-2 mb-3 border-b border-ink flex items-center justify-between">
+            <h2 class="font-serif text-lg font-bold text-ink">Pro Deep Dives</h2>
+            <span class="font-mono text-[10px] uppercase px-1.5 py-0.5 rounded bg-crimson text-white font-semibold">Member Research</span>
+          </div>
+
+          <div class="divide-y divide-rule">
+            <article class="py-3 first:pt-0">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="font-mono text-[10px] text-crimson font-semibold uppercase">Unit Economics</span>
+                <span class="font-mono text-[10px] text-inkSubtle">• 2,400 words</span>
+              </div>
+              <h3 class="font-serif text-base font-bold text-ink hover:text-crimson transition-colors">
+                <button type="button" onclick="openDeepDiveModal('vendor-economics')" class="text-left">
+                  AI Vendor Economics: Gross Margin Reality Behind Coding &amp; Support Agents
+                </button>
+              </h3>
+              <p class="text-xs text-inkMuted mt-1">
+                Includes full token-cost sensitivity sheet and enterprise seat-to-consumption conversion benchmarks.
+              </p>
+            </article>
+
+            <article class="py-3">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="font-mono text-[10px] text-crimson font-semibold uppercase">Architecture</span>
+                <span class="font-mono text-[10px] text-inkSubtle">• 3,100 words</span>
+              </div>
+              <h3 class="font-serif text-base font-bold text-ink hover:text-crimson transition-colors">
+                <button type="button" onclick="openDeepDiveModal('rag-evals')" class="text-left">
+                  Production Retrieval at 50M Documents: Hybrid Lexical-Dense Pipelines That Survive Audits
+                </button>
+              </h3>
+              <p class="text-xs text-inkMuted mt-1">
+                Benchmarking reranker latency, citation grounding accuracy, and RBAC permission filtering.
+              </p>
+            </article>
+
+            <article class="py-3">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="font-mono text-[10px] text-crimson font-semibold uppercase">Procurement</span>
+                <span class="font-mono text-[10px] text-inkSubtle">• 1,950 words</span>
+              </div>
+              <h3 class="font-serif text-base font-bold text-ink hover:text-crimson transition-colors">
+                <button type="button" onclick="openDeepDiveModal('india-compliance')" class="text-left">
+                  DPDP Act &amp; Cross-Border Inference: A CTO’s Playbook for Zero-Retention API Contracts
+                </button>
+              </h3>
+              <p class="text-xs text-inkMuted mt-1">
+                Clause-by-clause review of Bedrock, Vertex, and Azure OpenAI enterprise data agreements.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LATEST INTELLIGENCE STREAM + RIGHT RAIL STICKY ADSENSE SLOT -->
+    <section aria-label="Curated Intelligence Feed" class="py-10 border-b border-rule">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 mb-6 border-b border-ink">
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-widest text-inkSubtle">Verified Signal • Deduplicated Stream</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">Latest Intelligence Wire</h2>
+        </div>
+        <p id="feed-count-label" class="font-mono text-xs text-inkMuted">Showing 6 of 12 curated dispatches</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Feed Stream (Left 9 Cols) -->
+        <div class="lg:col-span-9">
+          <div id="intelligence-feed-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Populated by JS with deterministic 16:9 covers, deduplicated snippets, and in-feed AdSense unit -->
+          </div>
+
+          <!-- Load Earlier Dispatches Button (Fixes U6: replaces 200-card dump) -->
+          <div class="mt-8 text-center">
+            <button 
+              id="load-more-btn"
+              type="button"
+              onclick="loadMoreDispatches()"
+              class="px-6 py-2.5 rounded border border-ink bg-paper hover:bg-ink hover:text-paper text-xs font-mono uppercase tracking-wider font-semibold transition-colors"
+            >
+              Load Earlier Dispatches (+6)
+            </button>
+          </div>
+        </div>
+
+        <!-- Sticky Editorial Sidebar & Google AdSense Slot #2 (Right 3 Cols) -->
+        <aside class="lg:col-span-3 space-y-6">
+          <div class="lg:sticky lg:top-16 space-y-6">
+            
+            <!-- Google AdSense Slot #2: 300x250 Medium Rectangle (Hidden when Pro mode active) -->
+            <div id="ad-slot-sidebar" aria-label="Sidebar Advertisement" class="p-3 rounded-lg border border-rule bg-paperWarm/50">
+              <span class="block text-center font-mono text-[9px] uppercase tracking-[0.2em] text-inkSubtle mb-2">
+                Advertisement • 300×250
+              </span>
+              <div class="adsense-slot w-full min-h-[250px] border border-ruleStrong/70 rounded p-4 flex flex-col justify-between">
+                <div>
+                  <span class="inline-block px-2 py-0.5 rounded bg-cobaltInk/10 text-cobaltInk font-mono text-[10px] font-semibold">
+                    OBSERVABILITY
+                  </span>
+                  <h4 class="font-serif text-lg font-bold text-ink mt-2 leading-snug">
+                    Trace Every LLM Span, Hallucination &amp; Latency Spike in Real Time
+                  </h4>
+                  <p class="text-xs text-inkMuted mt-2 leading-relaxed">
+                    OpenTelemetry-native evaluation pipelines built for high-throughput production agents.
+                  </p>
+                </div>
+                <div class="pt-3 border-t border-rule flex items-center justify-between">
+                  <span class="font-mono text-[10px] text-inkSubtle">langtrace.dev</span>
+                  <span class="font-mono text-[11px] font-semibold text-crimson">Try Free →</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Editorial Standards & Transparency Card (Builds AdSense High-Value Publisher Trust) -->
+            <div class="p-4 rounded-lg border border-rule bg-paper">
+              <h3 class="font-serif text-base font-bold text-ink">Editorial Standards</h3>
+              <p class="text-xs text-inkMuted mt-1.5 leading-relaxed">
+                Every PulseAI dispatch is verified against primary engineering blogs, arXiv preprints, and regulatory filings. Duplicate syndication is stripped automatically.
+              </p>
+              <ul class="mt-3 pt-3 border-t border-rule space-y-1.5 font-mono text-[11px] text-inkMuted">
+                <li>• Human-edited Morning Brief</li>
+                <li>• Zero sponsored rankings</li>
+                <li>• Updated daily at 07:30 IST</li>
+              </ul>
+            </div>
+
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PULSEAI PRO MEMBERSHIP & PRICING SECTION (Fixes U2 #pricing anchor & U11 INR/USD switcher) -->
+    <section id="pricing" aria-label="PulseAI Pro Membership" class="py-12 scroll-mt-16">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-8">
+          <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-crimson font-semibold">PulseAI Pro Membership</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink mt-2">
+            Support Independent AI Systems Journalism
+          </h2>
+          <p class="text-sm sm:text-base text-inkMuted max-w-2xl mx-auto mt-2">
+            Unlock full Deep Dive research dossiers, architectural teardown spreadsheets, and a completely ad-free broadsheet experience.
+          </p>
+
+          <!-- Currency Switcher: India (INR via Razorpay) vs International (USD) - Fixes U11 & S5 -->
+          <div class="mt-5 inline-flex items-center gap-2 p-1 rounded-full border border-ruleStrong bg-paperWarm" role="group" aria-label="Select billing currency">
+            <button 
+              id="curr-inr-btn"
+              type="button" 
+              onclick="setCurrency('INR')" 
+              aria-pressed="true"
+              class="px-4 py-1.5 rounded-full text-xs font-mono font-semibold bg-ink text-paper transition-colors"
+            >
+              🇮🇳 India (INR ₹)
+            </button>
+            <button 
+              id="curr-usd-btn"
+              type="button" 
+              onclick="setCurrency('USD')" 
+              aria-pressed="false"
+              class="px-4 py-1.5 rounded-full text-xs font-mono font-semibold text-inkMuted hover:text-ink transition-colors"
+            >
+              🌐 Global (USD $)
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Free Reader Tier -->
+          <div class="p-6 sm:p-8 rounded-xl border border-ruleStrong bg-paper flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <h3 class="font-serif text-2xl font-bold text-ink">Daily Reader</h3>
+                <span class="font-mono text-xs uppercase px-2.5 py-0.5 rounded bg-paperDeep text-inkMuted">Free Forever</span>
+              </div>
+              <p class="font-serif text-3xl font-bold text-ink mt-4">
+                <span id="price-free">₹0</span> <span class="text-xs font-sans font-normal text-inkSubtle">/ month</span>
+              </p>
+              <p class="text-xs text-inkMuted mt-2">Supported by non-intrusive Google AdSense placements.</p>
+              <ul class="mt-6 space-y-3 text-xs sm:text-sm text-ink">
+                <li class="flex items-start gap-2">
+                  <span class="text-emeraldInk font-bold">✓</span>
+                  <span>Morning Daily Brief email at 7:30 AM IST</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-emeraldInk font-bold">✓</span>
+                  <span>Today’s Pulse with Engineer / PM / Founder lenses</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-emeraldInk font-bold">✓</span>
+                  <span>Full access to the deduplicated Intelligence Wire</span>
+                </li>
+              </ul>
+            </div>
+            <a href="#hero-subscribe-email" class="mt-8 block w-full py-2.5 px-4 rounded border border-ink text-center text-xs font-mono uppercase tracking-wider font-semibold text-ink hover:bg-paperWarm transition-colors">
+              Subscribe Free Above
+            </a>
+          </div>
+
+          <!-- Pro Member Tier -->
+          <div class="p-6 sm:p-8 rounded-xl border-2 border-ink bg-paperWarm relative flex flex-col justify-between shadow-sm">
+            <span class="absolute -top-3 right-6 px-3 py-0.5 rounded-full bg-crimson text-white font-mono text-[10px] uppercase tracking-wider font-semibold">
+              Ad-Free + Deep Dives
+            </span>
+            <div>
+              <div class="flex items-center justify-between">
+                <h3 class="font-serif text-2xl font-bold text-ink">PulseAI Pro</h3>
+                <span class="font-mono text-xs text-crimson font-semibold">Save 25% Annually</span>
+              </div>
+              <div class="mt-4 flex items-baseline gap-2">
+                <p id="price-pro-amount" class="font-serif text-4xl font-bold text-ink">₹499</p>
+                <span id="price-pro-period" class="text-xs text-inkMuted">/ month (or ₹4,499/year)</span>
+              </div>
+              <p id="billing-gateway-note" class="text-xs text-inkMuted mt-2">
+                Instant UPI, Card &amp; NetBanking checkout via Razorpay. Cancel anytime in one click.
+              </p>
+              <ul class="mt-6 space-y-3 text-xs sm:text-sm text-ink">
+                <li class="flex items-start gap-2">
+                  <span class="text-crimson font-bold">✓</span>
+                  <span><strong>100% Ad-Free Reading:</strong> All Google AdSense slots removed</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-crimson font-bold">✓</span>
+                  <span><strong>Full Deep Dives Library:</strong> Teardowns, cost models &amp; CTO playbooks</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-crimson font-bold">✓</span>
+                  <span><strong>Dated Brief Archive:</strong> Searchable historical editions</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-crimson font-bold">✓</span>
+                  <span>Passwordless Magic-Link sign-in across devices</span>
+                </li>
+              </ul>
+            </div>
+            <button 
+              id="pro-checkout-btn"
+              type="button" 
+              onclick="openCheckoutModal()"
+              class="mt-8 w-full py-3 px-4 rounded bg-crimson hover:bg-crimsonDark text-white text-xs font-mono uppercase tracking-wider font-semibold transition-colors shadow-sm"
+            >
+              Start PulseAI Pro Membership →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Publication Footer with Fixed Legal Dates & Compliance Links (Fixes L1) -->
+  <footer class="border-t-2 border-ink bg-paperWarm text-ink">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-rule">
+        <div class="md:col-span-5">
+          <span class="font-serif text-2xl font-bold text-ink">Pulse<span class="text-crimson italic">AI</span></span>
+          <p class="text-xs text-inkMuted mt-2 max-w-sm leading-relaxed">
+            The Intelligence &amp; Systems Review. Published daily from Mumbai for engineers, product leaders, and founders building production AI systems.
+          </p>
+          <p class="font-mono text-[11px] text-inkSubtle mt-3">
+            Editorial &amp; Advertising Inquiries: desk@pulseaibrief.com
+          </p>
+        </div>
+        <div class="md:col-span-3 space-y-2 text-xs">
+          <p class="font-mono text-[10px] uppercase tracking-widest text-inkSubtle font-semibold">Sections</p>
+          <ul class="space-y-1.5 text-inkMuted">
+            <li><a href="#top" class="hover:text-ink">Daily Morning Brief</a></li>
+            <li><a href="#deep-dives-rail" class="hover:text-ink">Pro Deep Dives</a></li>
+            <li><a href="#editorial-desk" class="hover:text-ink">Monthly Editorial</a></li>
+            <li><a href="#pricing" class="hover:text-ink">Membership &amp; Pricing</a></li>
+          </ul>
+        </div>
+        <div class="md:col-span-4 space-y-2 text-xs">
+          <p class="font-mono text-[10px] uppercase tracking-widest text-inkSubtle font-semibold">Governance &amp; Policies</p>
+          <ul class="space-y-1.5 text-inkMuted">
+            <li><button type="button" onclick="showToast('Editorial Policy: Updated 11 Dec 2026. All AI summaries undergo human verification.', 'info')" class="hover:text-ink">Editorial Policy &amp; AI Disclosure</button></li>
+            <li><button type="button" onclick="showToast('Privacy Policy (DPDP & Consent Mode v2): Effective 11 Dec 2026.', 'info')" class="hover:text-ink">Privacy Policy &amp; Cookie Preferences</button></li>
+            <li><button type="button" onclick="showToast('Terms & Refund Policy: Razorpay subscriptions can be cancelled anytime before renewal.', 'info')" class="hover:text-ink">Terms of Service &amp; Refund Policy</button></li>
+            <li class="font-mono text-[10px] text-inkSubtle pt-1">Policies Last Reviewed: 11 Dec 2026</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[11px] text-inkSubtle">
+        <span>© 2026 PulseAI Media. All rights reserved.</span>
+        <span>ads.txt verified • Consent Mode v2 Ready</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: Deep Dive Reader / Transparent Pro Gate (Fixes U8) -->
+  <div id="article-modal" role="dialog" aria-modal="true" aria-labelledby="modal-article-title" class="hidden fixed inset-0 z-50 bg-ink/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-paper border border-ink rounded-xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-rule">
+        <span id="modal-article-kicker" class="font-mono text-[11px] uppercase tracking-wider text-crimson font-semibold">Deep Dive Dossier</span>
+        <button type="button" onclick="closeModal('article-modal')" aria-label="Close modal" class="p-1.5 rounded hover:bg-paperWarm text-inkMuted hover:text-ink">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <h3 id="modal-article-title" class="font-serif text-2xl sm:text-3xl font-bold text-ink leading-tight"></h3>
+      <p id="modal-article-meta" class="font-mono text-xs text-inkSubtle mt-2"></p>
+      
+      <div id="modal-article-body" class="mt-5 space-y-4 text-sm sm:text-base text-ink leading-relaxed"></div>
+
+      <!-- Paywall Gate Box (Only shown if Deep Dive AND readerMode === 'free') -->
+      <div id="modal-paywall-gate" class="hidden mt-6 p-6 rounded-lg bg-paperWarm border border-ruleStrong text-center">
+        <span class="font-mono text-[10px] uppercase tracking-widest text-crimson font-semibold">Continue Reading with PulseAI Pro</span>
+        <h4 class="font-serif text-xl font-bold text-ink mt-1">Unlock the Complete 2,400-Word Analysis &amp; Data Sheet</h4>
+        <p class="text-xs text-inkMuted max-w-md mx-auto mt-2">
+          Includes full architectural benchmarks, vendor margin tables, and ad-free access across PulseAI.
+        </p>
+        <div class="mt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button type="button" onclick="closeModal('article-modal'); openCheckoutModal();" class="w-full sm:w-auto px-5 py-2.5 rounded bg-crimson hover:bg-crimsonDark text-white text-xs font-mono uppercase tracking-wider font-semibold">
+            Unlock Pro Now
+          </button>
+          <button type="button" onclick="setReaderMode('pro'); closeModal('article-modal'); showToast('Switched to Pro Preview Mode — Deep Dives unlocked!', 'success');" class="w-full sm:w-auto px-4 py-2.5 rounded border border-ink text-xs font-mono font-semibold text-ink hover:bg-paper">
+            Simulate Pro Session
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Magic Link Member Sign-In & Checkout Modal (Fixes S4, S12, U7 inline errors) -->
+  <div id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" class="hidden fixed inset-0 z-50 bg-ink/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-paper border border-ink rounded-xl max-w-md w-full p-6 sm:p-7 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-rule">
+        <span id="auth-modal-badge" class="font-mono text-[11px] uppercase tracking-wider text-crimson font-semibold">Member Access</span>
+        <button type="button" onclick="closeModal('auth-modal')" aria-label="Close modal" class="p-1.5 rounded hover:bg-paperWarm text-inkMuted hover:text-ink">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <h3 id="auth-modal-title" class="font-serif text-2xl font-bold text-ink">Sign In to PulseAI Pro</h3>
+      <p id="auth-modal-desc" class="text-xs sm:text-sm text-inkMuted mt-1.5">
+        Enter your subscriber email to receive a passwordless magic sign-in link.
+      </p>
+
+      <form onsubmit="handleAuthSubmit(event)" class="mt-5 space-y-4">
+        <div>
+          <label for="auth-email-input" class="block font-mono text-[11px] uppercase tracking-wider text-ink font-semibold mb-1.5">
+            Email Address
+          </label>
+          <input 
+            id="auth-email-input"
+            type="email" 
+            required
+            placeholder="name@company.com"
+            class="w-full px-3.5 py-2.5 rounded border border-ruleStrong bg-white text-sm text-ink"
+          />
+        </div>
+        <div id="auth-inline-feedback" class="hidden p-3 rounded text-xs font-medium"></div>
+        <button id="auth-submit-btn" type="submit" class="w-full py-2.5 px-4 rounded bg-ink hover:bg-crimson text-paper text-xs font-mono uppercase tracking-wider font-semibold transition-colors">
+          Send Magic Sign-In Link
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Interactive Application Logic -->
+  <script>
+    // 1. State Management
+    let currentRole = 'engineer';
+    let currentCategory = 'All';
+    let currentCurrency = 'INR';
+    let readerMode = 'free'; // 'free' (shows Google AdSense slots) | 'pro' (hides ads, unlocks Deep Dives)
+    let visibleDispatchCount = 6;
+    let isAudioPlaying = false;
+    let audioSeconds = 42;
+    let audioInterval = null;
+    let authMode = 'signin'; // 'signin' | 'checkout'
+
+    // 2. Role-Adaptive Pulse Takes Data (Fixes Review Item C1 & Perspective Toggle)
+    const pulseTakesData = [
+      {
+        num: '01',
+        tag: 'Models',
+        headline: 'Open-weights reasoning models cross 82% on SWE-bench Verified at 1/12th frontier API cost.',
+        perspectives: {
+          engineer: 'Why It Matters: Self-hosting quantized 32B reasoning checkpoints on 2×L40S nodes is now viable for async CI/CD code-review pipelines without sending repo context to external APIs.',
+          pm: 'Why It Matters: Background verification tasks that were previously too expensive per user action can now ship inside standard free tiers without eroding gross margin.',
+          founder: 'Why It Matters: Inference commoditization accelerates; defensibility shifts immediately from prompt orchestration to proprietary user feedback loops.'
+        }
+      },
+      {
+        num: '02',
+        tag: 'Infra',
+        headline: 'HBM3e supply tightness pushes hyperscalers toward custom optical interconnects for rack-scale KV caching.',
+        perspectives: {
+          engineer: 'Why It Matters: Expect longer context-window latency variance during peak US/EU hours unless your routing layer pins sessions to warm prefix-cache endpoints.',
+          pm: 'Why It Matters: Multi-turn document chat features need explicit cache-hit SLAs and progressive streaming UX to mask 2–4 second time-to-first-token spikes.',
+          founder: 'Why It Matters: Commit to flexible multi-cloud inference commitments rather than single-vendor reserved capacity ahead of Q2 hardware transitions.'
+        }
+      },
+      {
+        num: '03',
+        tag: 'Policy',
+        headline: 'RBI & MeitY signal harmonized audit trails for autonomous financial customer-support agents.',
+        perspectives: {
+          engineer: 'Why It Matters: Deterministic guardrail logging—storing exact tool-call inputs, policy checks, and model hashes—must be immutable before production rollout.',
+          pm: 'Why It Matters: Regulated BFSI enterprise buyers will require human-in-the-loop escalation thresholds as a mandatory procurement checkbox in 2027.',
+          founder: 'Why It Matters: Compliance-ready audit infrastructure is becoming the fastest wedge into Indian banking and insurance enterprise contracts.'
+        }
+      }
+    ];
+
+    // 3. Curated Intelligence Feed (Deduplicated snippets, zero missing image blanks - Fixes U6, U9)
+    const intelligenceDispatches = [
+      {
+        id: 'd1',
+        category: 'Models',
+        title: 'Anthropic Publishes Constitutional Classifier Red-Teaming Results Across 14,000 Jailbreak Attempts',
+        snippet: 'Universal jailbreak transfer rates dropped below 4.2% while adding less than 18ms of overhead on streaming token generation.',
+        source: 'Anthropic Research',
+        time: '2h ago',
+        accent: '#B91C1C',
+        pattern: 'circles'
+      },
+      {
+        id: 'd2',
+        category: 'Infra',
+        title: 'vLLM v0.7 Introduces Zero-Overhead Chunked Prefill and Disaggregated KV Transfer Over RDMA',
+        snippet: 'Throughput benchmarks on Llama-3.3-70B show a 1.8x gain in p99 inter-token latency under mixed batch workloads.',
+        source: 'vLLM Engineering',
+        time: '4h ago',
+        accent: '#1E3A8A',
+        pattern: 'grid'
+      },
+      {
+        id: 'd3',
+        category: 'Agents',
+        title: 'Browser-Use Sandboxes Adopt MicroVM Snapshots to Cut Cold-Start Agent Execution Under 120ms',
+        snippet: 'Firecracker-backed ephemeral environments isolate credential cookies while letting coding agents inspect live DOM state.',
+        source: 'Systems Weekly',
+        time: '5h ago',
+        accent: '#15803D',
+        pattern: 'waves'
+      },
+      {
+        id: 'd4',
+        category: 'Policy',
+        title: 'EU AI Office Releases Finalized General-Purpose AI Code of Practice Ahead of Enforcement Window',
+        snippet: 'Compute thresholds and systemic-risk evaluation disclosures clarify obligations for open-source fine-tuners.',
+        source: 'Brussels Brief',
+        time: '7h ago',
+        accent: '#7C2D12',
+        pattern: 'bars'
+      },
+      {
+        id: 'd5',
+        category: 'Models',
+        title: 'Structured Output Constrained Decoding Reaches Near-Native Speed via Compiled Finite-State Machines',
+        snippet: 'JSON Schema adherence no longer penalizes first-token latency when grammar masks are pre-compiled per endpoint.',
+        source: 'LMSYS Org',
+        time: '9h ago',
+        accent: '#B91C1C',
+        pattern: 'grid'
+      },
+      {
+        id: 'd6',
+        category: 'Infra',
+        title: 'Subsea Cable Capacity Between Mumbai and Singapore Expands to Support Regional AI Inference Hubs',
+        snippet: 'Lower round-trip latency enables APAC SaaS platforms to serve voice and multimodal agents from Indian datacenters.',
+        source: 'Infra Monitor',
+        time: '11h ago',
+        accent: '#1E3A8A',
+        pattern: 'waves'
+      },
+      {
+        id: 'd7',
+        category: 'Agents',
+        title: 'Evaluating Long-Horizon SQL & BI Agents: Why Schema Linking Matters More Than Base Model Size',
+        snippet: 'Semantic catalog pruning boosted execution accuracy by 23 percentage points across 400-table enterprise warehouses.',
+        source: 'Data Systems',
+        time: '14h ago',
+        accent: '#15803D',
+        pattern: 'circles'
+      },
+      {
+        id: 'd8',
+        category: 'Policy',
+        title: 'MeitY AI Governance Guidelines Emphasize Voluntary Red-Teaming Over Pre-Deployment Licensing',
+        snippet: 'Startup founders welcome risk-graded compliance tiers that exempt early-stage R&D checkpoints from heavy filing.',
+        source: 'New Delhi Desk',
+        time: '16h ago',
+        accent: '#7C2D12',
+        pattern: 'bars'
+      },
+      {
+        id: 'd9',
+        category: 'Models',
+        title: 'Synthetic Preference Data Scaling Laws Hit Diminishing Returns Without Verifiable Execution Rewards',
+        snippet: 'Compiler pass/fail and unit-test verification signals outperform LLM-as-a-judge rankings on multi-step math and code.',
+        source: 'arXiv:2612.0419',
+        time: '18h ago',
+        accent: '#B91C1C',
+        pattern: 'grid'
+      },
+      {
+        id: 'd10',
+        category: 'Infra',
+        title: 'FP4 Quantization Benchmarks on Blackwell Architecture Show Minimal Perplexity Loss on 70B Models',
+        snippet: 'Hardware-accelerated micro-scaling formats double effective memory capacity per rack without retraining.',
+        source: 'Silicon Review',
+        time: '20h ago',
+        accent: '#1E3A8A',
+        pattern: 'circles'
+      },
+      {
+        id: 'd11',
+        category: 'Agents',
+        title: 'Designing Idempotent Tool Calls for Financial & CRM Agents That Recover Gracefully From Timeouts',
+        snippet: 'Transaction keys and dry-run diff previews prevent duplicate ledger entries when agent loops retry.',
+        source: 'PulseAI Engineering',
+        time: '22h ago',
+        accent: '#15803D',
+        pattern: 'bars'
+      },
+      {
+        id: 'd12',
+        category: 'Policy',
+        title: 'Enterprise AI Procurement Trends Q4 2026: 68% of CIOs Require Zero-Data-Retention Contractual Riders',
+        snippet: 'Vendor security reviews increasingly reject standard cloud terms unless model weight training opt-outs are explicit.',
+        source: 'Enterprise Pulse',
+        time: '1d ago',
+        accent: '#7C2D12',
+        pattern: 'waves'
+      }
+    ];
+
+    // 4. Deep Dive & Article Content Store
+    const articleContentMap = {
+      'cover': {
+        kicker: 'Cover Dispatch • Compute & Infra',
+        title: 'The Great Inference Split: Why Frontier Labs Are Separating Prefill GPUs from Memory-Bound Decode Silicon',
+        meta: 'By Mukarram K. • 13 Dec 2026 • 8 min read',
+        isPro: false,
+        paragraphs: [
+          'For the past three years, AI infrastructure teams scaled inference simply by adding identical GPU nodes behind a round-robin load balancer. That architecture is now breaking under the weight of long-context reasoning models.',
+          'Prompt prefill is compute-bound—saturating tensor cores as thousands of input tokens are processed in parallel. Autoregressive token decode, by contrast, is severely memory-bandwidth bound, idling expensive FLOPs while waiting to stream KV-cache states from HBM.',
+          'By disaggregating prefill onto high-FLOP clusters and routing KV caches over high-speed fabrics to SRAM-dense decode silicon, labs are cutting cost-per-million-tokens by up to 42%.'
+        ]
+      },
+      'mcp': {
+        kicker: 'Agents & Tooling',
+        title: 'Model Context Protocol Hits Enterprise Production—and Exposes a New Class of Auth Vulnerabilities',
+        meta: 'Systems Desk • 13 Dec 2026 • 5 min read',
+        isPro: false,
+        paragraphs: [
+          'Standardized tool discovery via MCP has dramatically accelerated internal developer productivity, letting engineers connect IDEs and internal chat assistants to Jira, Postgres, and GitHub in minutes.',
+          'However, security audits reveal that many local MCP servers inherit broad developer personal access tokens without fine-grained scope attenuation or human confirmation gates on mutating actions.'
+        ]
+      },
+      'india-ai': {
+        kicker: 'Policy & Markets',
+        title: 'IndiaAI Mission Allocates Second Tranche of Sovereign Compute Credits to Domestic Foundation Startups',
+        meta: 'Policy Bureau • 13 Dec 2026 • 4 min read',
+        isPro: false,
+        paragraphs: [
+          'Startups building domain-specific foundation models across healthcare diagnostics, Indic speech translation, and agricultural advisory will receive subsidized GPU hours across empanelled Indian datacenter operators.',
+          'Evaluation committees prioritized teams demonstrating open benchmark contributions and edge-deployable distilled checkpoints.'
+        ]
+      },
+      'vendor-economics': {
+        kicker: 'Pro Deep Dive • Unit Economics',
+        title: 'AI Vendor Economics: Gross Margin Reality Behind Coding & Support Agents',
+        meta: 'PulseAI Research • 2,400 words • Includes Sensitivity Model',
+        isPro: true,
+        paragraphs: [
+          'Headline ARR growth across vertical AI startups masks a stark divergence in gross margins: top-quartile teams sustain 72%+ margins via aggressive prompt caching and model routing, while unoptimized wrappers hover near 38%.',
+          'In this teardown, we model token consumption across 10,000 enterprise support tickets and developer PR reviews to pinpoint exact breakeven seat pricing.'
+        ]
+      },
+      'rag-evals': {
+        kicker: 'Pro Deep Dive • Architecture',
+        title: 'Production Retrieval at 50M Documents: Hybrid Lexical-Dense Pipelines That Survive Audits',
+        meta: 'PulseAI Research • 3,100 words • Systems Blueprint',
+        isPro: true,
+        paragraphs: [
+          'Pure vector search routinely fails on exact SKU codes, statutory section numbers, and internal acronyms. Combining BM25 lexical indexes with late-interaction rerankers recovers 19% recall at p95 latencies under 140ms.',
+          'We detail document-level ACL enforcement patterns so retrieval pipelines never leak restricted records across departments.'
+        ]
+      },
+      'india-compliance': {
+        kicker: 'Pro Deep Dive • Procurement',
+        title: 'DPDP Act & Cross-Border Inference: A CTO’s Playbook for Zero-Retention API Contracts',
+        meta: 'PulseAI Research • 1,950 words • Legal & Infra Guide',
+        isPro: true,
+        paragraphs: [
+          'Enterprise legal teams are scrutinizing telemetry logs, abuse-monitoring retention windows, and regional inference endpoints before approving generative AI deployments.',
+          'This guide outlines exact contractual addenda and technical proxy patterns required to satisfy Indian and global enterprise infosec reviews.'
+        ]
+      }
+    };
+
+    // 5. Render Today's Pulse Cards
+    function renderPulseTakes() {
+      const container = document.getElementById('pulse-takes-container');
+      const badge = document.getElementById('active-role-badge');
+      const roleLabels = { engineer: 'Engineer', pm: 'Product Mgr', founder: 'Founder' };
+      badge.textContent = roleLabels[currentRole];
+
+      container.innerHTML = pulseTakesData.map(item => `
+        <article class="p-4 rounded-lg bg-paperWarm border border-ruleStrong/80 transition-all">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="font-mono text-[11px] font-bold text-crimson">${item.num} / ${item.tag.toUpperCase()}</span>
+          </div>
+          <h3 class="font-serif text-[17px] font-bold leading-snug text-ink">
+            ${item.headline}
+          </h3>
+          <div class="mt-2.5 pt-2.5 border-t border-rule text-xs text-inkMuted leading-relaxed">
+            ${item.perspectives[currentRole]}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // 6. Generate Deterministic Editorial SVG Cover Art (Fixes U9 missing images)
+    function generateEditorialSVG(item) {
+      const patterns = {
+        circles: `<circle cx="310" cy="112" r="78" fill="none" stroke="${item.accent}" stroke-width="2" opacity="0.7"/>
+                  <circle cx="310" cy="112" r="44" fill="${item.accent}" opacity="0.25"/>
+                  <circle cx="95" cy="112" r="32" fill="none" stroke="#57534E" stroke-width="1.5" stroke-dasharray="3 3"/>`,
+        grid:    `<rect x="220" y="42" width="140" height="140" rx="6" fill="none" stroke="${item.accent}" stroke-width="2" opacity="0.75"/>
+                  <line x1="220" y1="88" x2="360" y2="88" stroke="#57534E" stroke-width="1"/>
+                  <line x1="220" y1="134" x2="360" y2="134" stroke="#57534E" stroke-width="1"/>
+                  <circle cx="290" cy="112" r="18" fill="${item.accent}" opacity="0.6"/>`,
+        waves:   `<path d="M 30 140 Q 120 60, 210 140 T 390 140" fill="none" stroke="${item.accent}" stroke-width="2.5" opacity="0.8"/>
+                  <path d="M 30 165 Q 120 85, 210 165 T 390 165" fill="none" stroke="#78716C" stroke-width="1.5" opacity="0.6"/>`,
+        bars:    `<rect x="230" y="65" width="18" height="105" fill="${item.accent}" opacity="0.85"/>
+                  <rect x="260" y="95" width="18" height="75" fill="#78716C" opacity="0.6"/>
+                  <rect x="290" y="48" width="18" height="122" fill="${item.accent}" opacity="0.55"/>
+                  <rect x="320" y="80" width="18" height="90" fill="#A8A29E" opacity="0.5"/>`
+      };
+
+      return `
+        <svg viewBox="0 0 400 225" class="w-full h-full object-cover" role="img" aria-label="${item.category} editorial cover artwork">
+          <rect width="400" height="225" fill="#181817"/>
+          <path d="M0 45 H400 M0 90 H400 M0 135 H400 M0 180 H400" stroke="#262625" stroke-width="1"/>
+          ${patterns[item.pattern] || patterns.circles}
+          <text x="20" y="34" fill="#A8A29E" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.5">${item.category.toUpperCase()}</text>
+          <text x="20" y="204" fill="#78716C" font-family="JetBrains Mono, monospace" font-size="9">PULSEAI ARCHIVE // ${item.source.toUpperCase()}</text>
+        </svg>
+      `;
+    }
+
+    // 7. Render Curated Intelligence Feed + In-Feed Google AdSense Slot
+    function renderIntelligenceFeed() {
+      const grid = document.getElementById('intelligence-feed-grid');
+      const countLabel = document.getElementById('feed-count-label');
+      const loadMoreBtn = document.getElementById('load-more-btn');
+
+      const filtered = currentCategory === 'All' 
+        ? intelligenceDispatches 
+        : intelligenceDispatches.filter(d => d.category === currentCategory);
+
+      const slice = filtered.slice(0, visibleDispatchCount);
+      countLabel.textContent = `Showing ${slice.length} of ${filtered.length} curated dispatches`;
+
+      if (slice.length >= filtered.length) {
+        loadMoreBtn.classList.add('hidden');
+      } else {
+        loadMoreBtn.classList.remove('hidden');
+      }
+
+      let html = '';
+      slice.forEach((item, index) => {
+        // Deduplication safeguard: never render snippet if it matches title prefix (Fixes U9)
+        const showSnippet = item.snippet && !item.snippet.toLowerCase().startsWith(item.title.slice(0, 28).toLowerCase());
+
+        html += `
+          <article class="group flex flex-col justify-between p-4 rounded-lg border border-rule bg-paper hover:border-ruleStrong transition-colors">
+            <div>
+              <div class="aspect-[16/9] w-full rounded overflow-hidden border border-rule mb-3.5 bg-ink">
+                ${generateEditorialSVG(item)}
+              </div>
+              <div class="flex items-center justify-between font-mono text-[10px] text-inkSubtle mb-1.5">
+                <span class="text-crimson font-semibold uppercase tracking-wider">${item.category}</span>
+                <span>${item.time}</span>
+              </div>
+              <h3 class="font-serif text-lg font-bold leading-snug text-ink group-hover:text-crimson transition-colors">
+                ${item.title}
+              </h3>
+              ${showSnippet ? `<p class="text-xs text-inkMuted mt-2 leading-relaxed">${item.snippet}</p>` : ''}
+            </div>
+            <div class="mt-4 pt-2.5 border-t border-rule flex items-center justify-between font-mono text-[10px] text-inkSubtle">
+              <span>Source: ${item.source}</span>
+              <span class="text-ink font-medium group-hover:text-crimson">Read Brief →</span>
+            </div>
+          </article>
+        `;
+
+        // Inject In-Feed Native AdSense Unit after 4th card when in Free Reader mode
+        if (index === 3 && readerMode === 'free') {
+          html += `
+            <aside aria-label="In-Feed Advertisement" class="md:col-span-2 p-4 rounded-lg border border-ruleStrong bg-paperWarm/70">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-mono text-[9px] uppercase tracking-[0.2em] text-inkSubtle">Advertisement • Native In-Feed Unit</span>
+                <button type="button" onclick="setReaderMode('pro')" class="font-mono text-[10px] text-crimson hover:underline">Remove Ads with Pro</button>
+              </div>
+              <div class="adsense-slot min-h-[96px] rounded border border-ruleStrong/70 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <span class="font-mono text-[10px] uppercase text-emeraldInk font-semibold">Sponsored Developer Tool</span>
+                  <h4 class="font-serif text-lg font-bold text-ink mt-0.5">Ship Deterministic Vector &amp; Hybrid Search on Postgres</h4>
+                  <p class="text-xs text-inkMuted mt-1">pgvectorscale benchmarks: 28x lower p95 latency at 75% lower cloud cost.</p>
+                </div>
+                <span class="px-4 py-2 rounded bg-ink text-paper font-mono text-xs font-semibold whitespace-nowrap self-start sm:self-center">
+                  Read Benchmarks →
+                </span>
+              </div>
+            </aside>
+          `;
+        }
+      });
+
+      grid.innerHTML = html;
+    }
+
+    // 8. Interactive Controls
+    function setRolePerspective(role, btnEl) {
+      currentRole = role;
+      document.querySelectorAll('.role-btn').forEach(btn => {
+        btn.setAttribute('aria-pressed', 'false');
+        btn.classList.remove('bg-ink', 'text-paper', 'font-semibold', 'shadow-xs');
+        btn.classList.add('text-inkMuted', 'font-medium');
+      });
+      btnEl.setAttribute('aria-pressed', 'true');
+      btnEl.classList.add('bg-ink', 'text-paper', 'font-semibold', 'shadow-xs');
+      btnEl.classList.remove('text-inkMuted', 'font-medium');
+      renderPulseTakes();
+    }
+
+    function selectCategory(cat, tabEl) {
+      currentCategory = cat;
+      visibleDispatchCount = 6;
+      document.querySelectorAll('.cat-tab').forEach(tab => {
+        tab.setAttribute('aria-selected', 'false');
+        tab.classList.remove('bg-ink', 'text-paper', 'font-semibold');
+        tab.classList.add('text-inkMuted', 'font-medium');
+      });
+      tabEl.setAttribute('aria-selected', 'true');
+      tabEl.classList.add('bg-ink', 'text-paper', 'font-semibold');
+      tabEl.classList.remove('text-inkMuted', 'font-medium');
+      renderIntelligenceFeed();
+    }
+
+    function loadMoreDispatches() {
+      visibleDispatchCount += 6;
+      renderIntelligenceFeed();
+    }
+
+    function setReaderMode(mode) {
+      readerMode = mode;
+      const freeBtn = document.getElementById('mode-free-btn');
+      const proBtn = document.getElementById('mode-pro-btn');
+      const leaderboard = document.getElementById('ad-slot-leaderboard');
+      const sidebarAd = document.getElementById('ad-slot-sidebar');
+
+      if (mode === 'pro') {
+        proBtn.setAttribute('aria-pressed', 'true');
+        proBtn.classList.add('bg-crimson', 'text-white');
+        proBtn.classList.remove('text-inkMuted');
+        freeBtn.setAttribute('aria-pressed', 'false');
+        freeBtn.classList.remove('bg-ink', 'text-paper');
+        freeBtn.classList.add('text-inkMuted');
+
+        leaderboard.classList.add('hidden');
+        sidebarAd.classList.add('hidden');
+        showToast('PulseAI Pro Mode: AdSense slots hidden & Deep Dives unlocked.', 'success');
+      } else {
+        freeBtn.setAttribute('aria-pressed', 'true');
+        freeBtn.classList.add('bg-ink', 'text-paper');
+        freeBtn.classList.remove('text-inkMuted');
+        proBtn.setAttribute('aria-pressed', 'false');
+        proBtn.classList.remove('bg-crimson', 'text-white');
+        proBtn.classList.add('text-inkMuted');
+
+        leaderboard.classList.remove('hidden');
+        sidebarAd.classList.remove('hidden');
+        showToast('Free Reader Mode: Zero-CLS AdSense slots visible.', 'info');
+      }
+      renderIntelligenceFeed();
+    }
+
+    function setCurrency(curr) {
+      currentCurrency = curr;
+      const inrBtn = document.getElementById('curr-inr-btn');
+      const usdBtn = document.getElementById('curr-usd-btn');
+      const priceFree = document.getElementById('price-free');
+      const pricePro = document.getElementById('price-pro-amount');
+      const pricePeriod = document.getElementById('price-pro-period');
+      const note = document.getElementById('billing-gateway-note');
+
+      if (curr === 'INR') {
+        inrBtn.setAttribute('aria-pressed', 'true');
+        inrBtn.classList.add('bg-ink', 'text-paper');
+        inrBtn.classList.remove('text-inkMuted');
+        usdBtn.setAttribute('aria-pressed', 'false');
+        usdBtn.classList.remove('bg-ink', 'text-paper');
+        usdBtn.classList.add('text-inkMuted');
+
+        priceFree.textContent = '₹0';
+        pricePro.textContent = '₹499';
+        pricePeriod.textContent = '/ month (or ₹4,499/year)';
+        note.textContent = 'Instant UPI, Card & NetBanking checkout via Razorpay. Cancel anytime in one click.';
+      } else {
+        usdBtn.setAttribute('aria-pressed', 'true');
+        usdBtn.classList.add('bg-ink', 'text-paper');
+        usdBtn.classList.remove('text-inkMuted');
+        inrBtn.setAttribute('aria-pressed', 'false');
+        inrBtn.classList.remove('bg-ink', 'text-paper');
+        inrBtn.classList.add('text-inkMuted');
+
+        priceFree.textContent = '$0';
+        pricePro.textContent = '$9';
+        pricePeriod.textContent = '/ month (or $79/year)';
+        note.textContent = 'International card billing available; join priority global access with instant Magic-Link login.';
+      }
+    }
+
+    // 9. Audio Brief Player Simulation
+    function toggleAudioPlayer() {
+      const bar = document.getElementById('audio-player-bar');
+      const btn = document.getElementById('audio-toggle-btn');
+      const isHidden = bar.classList.contains('hidden');
+
+      if (isHidden) {
+        bar.classList.remove('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        startAudioTimer();
+      } else {
+        bar.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+        stopAudioTimer();
+      }
+    }
+
+    function togglePlayPauseAudio() {
+      if (isAudioPlaying) {
+        stopAudioTimer();
+      } else {
+        startAudioTimer();
+      }
+    }
+
+    function startAudioTimer() {
+      isAudioPlaying = true;
+      document.getElementById('drawer-play-icon').classList.add('hidden');
+      document.getElementById('drawer-pause-icon').classList.remove('hidden');
+      document.getElementById('eq-visualizer').classList.remove('eq-paused');
+
+      clearInterval(audioInterval);
+      audioInterval = setInterval(() => {
+        audioSeconds = (audioSeconds + 1) % 195;
+        const mins = String(Math.floor(audioSeconds / 60)).padStart(2, '0');
+        const secs = String(audioSeconds % 60).padStart(2, '0');
+        document.getElementById('audio-time-current').textContent = `${mins}:${secs}`;
+        document.getElementById('audio-progress-fill').style.width = `${(audioSeconds / 195) * 100}%`;
+      }, 1000);
+    }
+
+    function stopAudioTimer() {
+      isAudioPlaying = false;
+      document.getElementById('drawer-play-icon').classList.remove('hidden');
+      document.getElementById('drawer-pause-icon').classList.add('hidden');
+      document.getElementById('eq-visualizer').classList.add('eq-paused');
+      clearInterval(audioInterval);
+    }
+
+    function scrubAudio(e) {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      audioSeconds = Math.floor(ratio * 195);
+      const mins = String(Math.floor(audioSeconds / 60)).padStart(2, '0');
+      const secs = String(audioSeconds % 60).padStart(2, '0');
+      document.getElementById('audio-time-current').textContent = `${mins}:${secs}`;
+      document.getElementById('audio-progress-fill').style.width = `${ratio * 100}%`;
+    }
+
+    // 10. Modals & Inline Notifications (Zero alert() usage - Fixes U7)
+    function openArticlePreview(slug) {
+      const data = articleContentMap[slug];
+      if (!data) return;
+      document.getElementById('modal-article-kicker').textContent = data.kicker;
+      document.getElementById('modal-article-title').textContent = data.title;
+      document.getElementById('modal-article-meta').textContent = data.meta;
+      document.getElementById('modal-article-body').innerHTML = data.paragraphs.map(p => `<p>${p}</p>`).join('');
+
+      const gate = document.getElementById('modal-paywall-gate');
+      if (data.isPro && readerMode === 'free') {
+        gate.classList.remove('hidden');
+      } else {
+        gate.classList.add('hidden');
+      }
+      document.getElementById('article-modal').classList.remove('hidden');
+    }
+
+    function openDeepDiveModal(slug) {
+      openArticlePreview(slug);
+    }
+
+    function openSignInModal() {
+      authMode = 'signin';
+      document.getElementById('auth-modal-badge').textContent = 'Passwordless Member Login';
+      document.getElementById('auth-modal-title').textContent = 'Sign In to PulseAI Pro';
+      document.getElementById('auth-modal-desc').textContent = 'Enter your subscriber email to receive a one-click magic sign-in link (sets httpOnly session).';
+      document.getElementById('auth-submit-btn').textContent = 'Send Magic Sign-In Link';
+      document.getElementById('auth-inline-feedback').classList.add('hidden');
+      document.getElementById('auth-modal').classList.remove('hidden');
+    }
+
+    function openCheckoutModal() {
+      authMode = 'checkout';
+      const priceStr = currentCurrency === 'INR' ? '₹499/mo' : '$9/mo';
+      document.getElementById('auth-modal-badge').textContent = `PulseAI Pro • ${priceStr}`;
+      document.getElementById('auth-modal-title').textContent = 'Activate Pro Membership';
+      document.getElementById('auth-modal-desc').textContent = 'Your email is bound to your subscription notes so Razorpay webhook activation unlocks Pro immediately.';
+      document.getElementById('auth-submit-btn').textContent = `Proceed to Checkout (${priceStr})`;
+      document.getElementById('auth-inline-feedback').classList.add('hidden');
+      document.getElementById('auth-modal').classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function handleSubscribeSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('hero-subscribe-email');
+      const email = input.value.trim();
+      if (!email) return;
+      input.value = '';
+      showToast(`Double opt-in confirmation sent to ${email}. Check your inbox!`, 'success');
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('auth-email-input').value.trim();
+      const feedback = document.getElementById('auth-inline-feedback');
+      feedback.classList.remove('hidden', 'bg-red-50', 'text-crimson');
+      feedback.classList.add('bg-emerald-50', 'text-emeraldInk', 'border', 'border-emerald-200');
+
+      if (authMode === 'signin') {
+        feedback.textContent = `Magic link dispatched to ${email}. Valid for 15 minutes.`;
+      } else {
+        feedback.textContent = `Checkout session initialized for ${email}. Launching Razorpay subscription flow...`;
+        setTimeout(() => {
+          closeModal('auth-modal');
+          setReaderMode('pro');
+        }, 1200);
+      }
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const borderClass = type === 'success' ? 'border-emeraldInk' : 'border-ink';
+      toast.className = `pointer-events-auto p-3.5 rounded-lg bg-ink text-paper border-l-4 ${borderClass} shadow-xl text-xs font-medium flex items-center justify-between gap-3 transition-opacity duration-300`;
+      toast.innerHTML = `<span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 4000);
+    }
+
+    // Initialize Page
+    window.addEventListener('DOMContentLoaded', () => {
+      renderPulseTakes();
+      renderIntelligenceFeed();
+    });
+  </script>
+</body>
+</html>
