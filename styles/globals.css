@@ -1125,3 +1125,82 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .faq-item summary { cursor: pointer; padding: 14px 0; font-weight: 650; font-size: 17px; list-style-position: outside; min-height: 44px; }
 .faq-item summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 .faq-item p { margin: 0 0 16px; color: #4a5361; line-height: 1.75; font-size: 16px; }
+
+/* Zero-CLS AdSense Slot & Editorial Publication Polish */
+.pulse-ad-slot {
+  margin: 1.5rem 0;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid #e2dfd7;
+  border-bottom: 1px solid #e2dfd7;
+  background: #f6f4ef;
+  box-sizing: border-box;
+}
+
+.pulse-ad-kicker {
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #66625a;
+  margin-bottom: 0.4rem;
+}
+
+.pulse-ad-placeholder {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.5rem 0;
+  color: #4b4740;
+  font-size: 0.875rem;
+}
+
+.pulse-ad-placeholder small {
+  color: #6f6a61;
+  font-size: 0.75rem;
+}
+
+/* Mobile header & horizontal category tabs at 390px */
+@media (max-width: 639px) {
+  .pulse-update-note {
+    display: none;
+  }
+}
+
+.pulse-category-tabs {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.pulse-category-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.pulse-category-tabs > * {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+/* Accessible focus rings & reduced motion */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #111111;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
