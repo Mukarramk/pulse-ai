@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 const primaryLinks = [
   { href: '/daily', label: 'Daily Pulse' },
@@ -15,12 +15,34 @@ const primaryLinks = [
 
 export function SiteHeader({ active = '' }) {
   const [open, setOpen] = useState(false)
+  // Set after mount so cached pages never show a stale or mismatched date.
+  const [today, setToday] = useState('')
+  useEffect(() => {
+    setToday(new Date().toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' }))
+  }, [])
   return (
-    <header className="site-header">
-      <Link href="/" className="site-brand" aria-label="PulseAI home">
-        <span className="logo-mark" aria-hidden="true">P</span>
-        <span>PulseAI</span>
-      </Link>
+    <header className="site-masthead">
+      <div className="site-utility">
+        <span className="site-dateline">{today || '\u00a0'}</span>
+        <span className="site-edition">Daily edition</span>
+      </div>
+
+      <div className="site-masthead-inner">
+        <div className="site-masthead-left">
+          <p className="site-tagline">Independent AI systems journalism</p>
+        </div>
+        <div className="site-masthead-center">
+          <Link href="/" className="site-wordmark" aria-label="PulseAI home">
+            Pulse<span className="site-wordmark-ai">AI</span>
+          </Link>
+          <p className="site-wordmark-sub">The Intelligence &amp; Systems Review</p>
+        </div>
+        <div className="site-masthead-right">
+          <Link href="/signin" className="site-signin">Member sign in</Link>
+          <Link href="/pricing" className="site-subscribe-pro">Subscribe Pro</Link>
+        </div>
+      </div>
+
       <button
         type="button"
         className="site-menu-button"
@@ -36,7 +58,6 @@ export function SiteHeader({ active = '' }) {
             {item.label}
           </Link>
         ))}
-        <Link href="/signin" className="site-signin">Sign in</Link>
       </nav>
     </header>
   )

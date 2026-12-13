@@ -2,6 +2,10 @@ import Head from 'next/head'
 import Link from 'next/link'
 import { useState, useMemo, useEffect , Fragment} from 'react'
 import AdSlot from '../components/AdSlot'
+import fs from 'fs'
+import path from 'path'
+import matter from 'gray-matter'
+import { formatDate } from '../lib/format'
 import { getServerSupabase } from '../lib/supabase'
 import PricingPlans from '../components/PricingPlans'
 import { SiteHeader, SiteFooter } from '../components/SiteChrome'
@@ -60,7 +64,7 @@ function SubscribeForm({ idPrefix, status, onSubmit, style }) {
   )
 }
 
-export default function Home({ articles, pulse }) {
+export default function Home({ articles, pulse, deepDives = [] }) {
   const [tab, setTab] = useState('All')
   const [visible, setVisible] = useState(PAGE_SIZE)
   const [subStatus, setSubStatus] = useState({ type: '', message: '' })
@@ -197,45 +201,84 @@ export default function Home({ articles, pulse }) {
           </div>
         </section>
 
-        {hasPulse && (
-          <section className="pulse-section" aria-labelledby="pulse-heading">
-            <div className="section-header">
-              <h2 className="section-label" id="pulse-heading">Today's Pulse</h2>
-              <div className="section-actions">
-                <button type="button" onClick={playAudioBrief} className="listen-btn">🔊 Listen to Brief</button>
-                <span className="section-meta" style={{ margin: 0 }}>Curated for Busy Professionals</span>
+        <div className="broadsheet-3col">
+          <div className="broadsheet-pulse-col">
+          {hasPulse && (
+            <section className="pulse-section" aria-labelledby="pulse-heading">
+              <div className="section-header">
+                <h2 className="section-label" id="pulse-heading">Today's Pulse</h2>
+                <div className="section-actions">
+                  <button type="button" onClick={playAudioBrief} className="listen-btn">🔊 Listen to Brief</button>
+                  <span className="section-meta" style={{ margin: 0 }}>Curated for Busy Professionals</span>
+                </div>
               </div>
-            </div>
-            <div className="pulse-grid">
-              {PULSE_CATEGORIES.map(cat => {
-                const item = pulse[cat]
-                if (!item) return null
-                const activeTake = item[`take_${role}`] || item.take
-                return (
-                  <div className="pulse-card" key={cat}>
-                    {item.imageUrl && (
-                      <div className="card-image-wrapper">
-                        <img src={item.imageUrl} alt="" loading="lazy" className="card-image" />
+              <div className="pulse-grid">
+                {PULSE_CATEGORIES.map(cat => {
+                  const item = pulse[cat]
+                  if (!item) return null
+                  const activeTake = item[`take_${role}`] || item.take
+                  return (
+                    <div className="pulse-card" key={cat}>
+                      {item.imageUrl && (
+                        <div className="card-image-wrapper">
+                          <img src={item.imageUrl} alt="" loading="lazy" className="card-image" />
+                        </div>
+                      )}
+                      <div className="pulse-card-header"><div className="category-badge">{cat}</div></div>
+                      <h3 className="pulse-title">
+                        <Link href={`/article/${item.articleId}`}>{item.articleTitle}</Link>
+                      </h3>
+                      <div className="pulse-content">
+                        <span className="pulse-label">Why it matters to a {roleInfo.long.toLowerCase()}</span>
+                        <p className="pulse-take">{activeTake}</p>
                       </div>
-                    )}
-                    <div className="pulse-card-header"><div className="category-badge">{cat}</div></div>
-                    <h3 className="pulse-title">
-                      <Link href={`/article/${item.articleId}`}>{item.articleTitle}</Link>
-                    </h3>
-                    <div className="pulse-content">
-                      <span className="pulse-label">Why it matters to a {roleInfo.long.toLowerCase()}</span>
-                      <p className="pulse-take">{activeTake}</p>
+                      <div className="pulse-footer">
+                        <span className="pulse-source">{item.source}</span>
+                        <Link href={`/article/${item.articleId}`} className="pulse-read-more">Read Story →</Link>
+                      </div>
                     </div>
-                    <div className="pulse-footer">
-                      <span className="pulse-source">{item.source}</span>
-                      <Link href={`/article/${item.articleId}`} className="pulse-read-more">Read Story →</Link>
-                    </div>
-                  </div>
-                )
-              })}
+                  )
+                })}
+              </div>
+            </section>
+          )}
+          </div>
+
+          <div className="broadsheet-cover">
+            {articles[0] ? (
+              <>
+                {articles[0].imageUrl && <img src={articles[0].imageUrl} alt="" className="broadsheet-cover-img" />}
+                <span className="broadsheet-cover-kicker">Latest story &bull; {articles[0].category}</span>
+                <h2 className="broadsheet-cover-title"><Link href={`/article/${articles[0].id}`}>{articles[0].title}</Link></h2>
+                {articles[0].snippet && articles[0].snippet.trim().toLowerCase() !== articles[0].title.trim().toLowerCase() && (
+                  <p className="broadsheet-cover-sub">{articles[0].snippet}</p>
+                )}
+                <p className="broadsheet-cover-meta"><TimeLabel date={articles[0].pubDate} mounted={mounted} /> &bull; {articles[0].source}</p>
+              </>
+            ) : (
+              <p className="broadsheet-rail-empty">Today&apos;s stories are on their way.</p>
+            )}
+          </div>
+
+          <div className="broadsheet-rail-col">
+            <div className="broadsheet-rail-head">
+              <h2 className="section-label">Deep Dives</h2>
+              <span className="broadsheet-rail-badge">Pro</span>
             </div>
-          </section>
-        )}
+            {deepDives.length ? (
+              <ul className="broadsheet-rail-list">
+                {deepDives.map(d => (
+                  <li key={d.slug}>
+                    <Link href={`/deep-dives/${d.slug}`}>{d.title}</Link>
+                    <span>{formatDate(d.date)} &bull; {d.minutes} min read</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="broadsheet-rail-empty">New Deep Dives are coming soon.</p>
+            )}
+          </div>
+        </div>
 
         <nav className="tabs pulse-category-tabs" aria-label="Categories">
           {CATEGORIES.map(c => (
@@ -364,8 +407,23 @@ export async function getStaticProps() {
     console.warn('Supabase story fetch failed:', err && err.message ? err.message : err)
   }
 
+  const deepDives = []
+  try {
+    const dir = path.join(process.cwd(), 'posts', 'deep-dives')
+    if (fs.existsSync(dir)) {
+      fs.readdirSync(dir).filter(f => f.endsWith('.md')).forEach(f => {
+        const { data, content } = matter(fs.readFileSync(path.join(dir, f), 'utf8'))
+        if (!data.title) return
+        deepDives.push({ slug: f.replace(/\.md$/, ''), title: String(data.title), date: data.date ? String(data.date) : '', minutes: Math.max(1, Math.round(content.split(/\s+/).filter(Boolean).length / 220)) })
+      })
+      deepDives.sort((a, b) => new Date(b.date) - new Date(a.date))
+    }
+  } catch (err) {
+    console.warn('Deep dive list failed:', err && err.message ? err.message : err)
+  }
+
   return {
-    props: { articles, pulse },
+    props: { articles, pulse, deepDives: deepDives.slice(0, 3) },
     revalidate: 60,
   }
 }
