@@ -320,6 +320,24 @@ export async function getStaticProps() {
       imageUrl: row.image_url,
       pubDate: row.published_at,
     }))
+
+    const { data: takes } = await supabase
+      .from('pulse_takes')
+      .select('category, article_id, article_title, article_link, source, take, generated_at')
+    ;(takes || []).forEach(t => {
+      if (pulse[t.category]) return
+      pulse[t.category] = {
+        articleId: t.article_id,
+        articleTitle: t.article_title,
+        source: t.source,
+        imageUrl: null,
+        take: t.take,
+        take_engineer: t.take,
+        take_pm: t.take,
+        take_founder: t.take,
+        generatedAt: t.generated_at,
+      }
+    })
   } catch (err) {
     console.error('Supabase story fetch failed:', err.message)
   }
