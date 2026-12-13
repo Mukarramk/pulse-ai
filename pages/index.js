@@ -71,7 +71,6 @@ export default function Home({ articles, pulse, deepDives = [] }) {
   const [role, setRole] = useState('engineer')
   const [userEmail, setUserEmail] = useState('')
   const [mounted, setMounted] = useState(false)
-  const consentGranted = mounted && typeof window !== 'undefined' && localStorage.getItem('pulse_consent') === 'granted'
 
   useEffect(() => {
     setMounted(true)
@@ -167,6 +166,7 @@ export default function Home({ articles, pulse, deepDives = [] }) {
 
       <div className="container">
         <SiteHeader />
+        <AdSlot variant="leaderboard" slotId={process.env.NEXT_PUBLIC_ADSENSE_SLOT_HEADER} house />
 
         <section className="intro" id="subscribe">
           <h1 className="intro-title">
@@ -201,9 +201,44 @@ export default function Home({ articles, pulse, deepDives = [] }) {
           </div>
         </section>
 
-        <div className="broadsheet-3col">
-          <div className="broadsheet-pulse-col">
-          {hasPulse && (
+        <div className="broadsheet-lead">
+        <div className="broadsheet-cover">
+          {articles[0] ? (
+            <>
+              {articles[0].imageUrl && <img src={articles[0].imageUrl} alt="" className="broadsheet-cover-img" />}
+              <span className="broadsheet-cover-kicker">Latest story &bull; {articles[0].category}</span>
+              <h2 className="broadsheet-cover-title"><Link href={`/article/${articles[0].id}`}>{articles[0].title}</Link></h2>
+              {articles[0].snippet && articles[0].snippet.trim().toLowerCase() !== articles[0].title.trim().toLowerCase() && (
+                <p className="broadsheet-cover-sub">{articles[0].snippet}</p>
+              )}
+              <p className="broadsheet-cover-meta"><TimeLabel date={articles[0].pubDate} mounted={mounted} /> &bull; {articles[0].source}</p>
+            </>
+          ) : (
+            <p className="broadsheet-rail-empty">Today&apos;s stories are on their way.</p>
+          )}
+        </div>
+
+        <div className="broadsheet-rail-col">
+          <div className="broadsheet-rail-head">
+            <h2 className="section-label">Deep Dives</h2>
+            <span className="broadsheet-rail-badge">Pro</span>
+          </div>
+          {deepDives.length ? (
+            <ul className="broadsheet-rail-list">
+              {deepDives.map(d => (
+                <li key={d.slug}>
+                  <Link href={`/deep-dives/${d.slug}`}>{d.title}</Link>
+                  <span>{formatDate(d.date)} &bull; {d.minutes} min read</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="broadsheet-rail-empty">New Deep Dives are coming soon.</p>
+          )}
+        </div>
+        </div>
+
+        {hasPulse && (
             <section className="pulse-section" aria-labelledby="pulse-heading">
               <div className="section-header">
                 <h2 className="section-label" id="pulse-heading">Today's Pulse</h2>
@@ -242,43 +277,6 @@ export default function Home({ articles, pulse, deepDives = [] }) {
               </div>
             </section>
           )}
-          </div>
-
-          <div className="broadsheet-cover">
-            {articles[0] ? (
-              <>
-                {articles[0].imageUrl && <img src={articles[0].imageUrl} alt="" className="broadsheet-cover-img" />}
-                <span className="broadsheet-cover-kicker">Latest story &bull; {articles[0].category}</span>
-                <h2 className="broadsheet-cover-title"><Link href={`/article/${articles[0].id}`}>{articles[0].title}</Link></h2>
-                {articles[0].snippet && articles[0].snippet.trim().toLowerCase() !== articles[0].title.trim().toLowerCase() && (
-                  <p className="broadsheet-cover-sub">{articles[0].snippet}</p>
-                )}
-                <p className="broadsheet-cover-meta"><TimeLabel date={articles[0].pubDate} mounted={mounted} /> &bull; {articles[0].source}</p>
-              </>
-            ) : (
-              <p className="broadsheet-rail-empty">Today&apos;s stories are on their way.</p>
-            )}
-          </div>
-
-          <div className="broadsheet-rail-col">
-            <div className="broadsheet-rail-head">
-              <h2 className="section-label">Deep Dives</h2>
-              <span className="broadsheet-rail-badge">Pro</span>
-            </div>
-            {deepDives.length ? (
-              <ul className="broadsheet-rail-list">
-                {deepDives.map(d => (
-                  <li key={d.slug}>
-                    <Link href={`/deep-dives/${d.slug}`}>{d.title}</Link>
-                    <span>{formatDate(d.date)} &bull; {d.minutes} min read</span>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="broadsheet-rail-empty">New Deep Dives are coming soon.</p>
-            )}
-          </div>
-        </div>
 
         <nav className="tabs pulse-category-tabs" aria-label="Categories">
           {CATEGORIES.map(c => (
@@ -319,13 +317,7 @@ export default function Home({ articles, pulse, deepDives = [] }) {
                       </div>
                     </article>
                       {(idx + 1) % 6 === 0 && (
-                        <AdSlot
-                          variant="inline"
-                          slotId={process.env.NEXT_PUBLIC_ADSENSE_INLINE_SLOT}
-                          isPremium={false}
-                          house={idx + 1 === 6}
-                          consentGranted={consentGranted}
-                        />
+                        <AdSlot variant="inline" slotId={process.env.NEXT_PUBLIC_ADSENSE_SLOT_INLINE || process.env.NEXT_PUBLIC_ADSENSE_INLINE_SLOT} />
                       )}
                     </Fragment>
                   )

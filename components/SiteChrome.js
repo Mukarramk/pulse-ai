@@ -102,18 +102,30 @@ export function SiteHeader({ active = '' }) {
 export function SiteFooter() {
   return (
     <footer className="site-footer">
-      <div>
-        <Link href="/" className="site-footer-brand">PulseAI</Link>
-        <p>AI and technology coverage for curious professionals.</p>
+      <div className="site-footer-grid">
+        <div>
+          <Link href="/" className="site-footer-brand">Pulse<span className="site-wordmark-ai">AI</span></Link>
+          <p>The Intelligence &amp; Systems Review. AI and technology coverage for engineers, product leaders and founders.</p>
+        </div>
+        <nav aria-label="Sections" className="site-footer-col">
+          <h2 className="site-footer-heading">Sections</h2>
+          <Link href="/daily">Daily Pulse</Link>
+          <Link href="/deep-dives">Deep Dives</Link>
+          <Link href="/reviews">Reviews</Link>
+          <Link href="/editorial">Editorial</Link>
+          <Link href="/pricing">Membership and pricing</Link>
+        </nav>
+        <nav aria-label="Policies" className="site-footer-col">
+          <h2 className="site-footer-heading">About and policies</h2>
+          <Link href="/about">About</Link>
+          <Link href="/editorial-policy">Editorial policy</Link>
+          <Link href="/privacy">Privacy</Link>
+          <Link href="/terms">Terms</Link>
+          <Link href="/refund">Refunds</Link>
+          <Link href="/contact">Contact</Link>
+        </nav>
       </div>
-      <nav aria-label="Footer navigation" className="site-footer-links">
-        <Link href="/contact">Contact</Link>
-        <Link href="/editorial-policy">Editorial Policy</Link>
-        <Link href="/privacy">Privacy</Link>
-        <Link href="/terms">Terms</Link>
-        <Link href="/refund">Refunds</Link>
-      </nav>
-      <p className="site-footer-note">Third-party stories remain the property of their respective publishers.</p>
+      <p className="site-footer-note">&copy; {new Date().getFullYear()} PulseAI. Third-party stories remain the property of their respective publishers.</p>
     </footer>
   )
 }
