@@ -27,7 +27,8 @@ export default function AdSlot({
     }
   }, [isPremium, consentGranted, clientId, slotId])
 
-  if (isPremium) return null
+  // No dev placeholders on the public site: show a slot only when ads are configured and consented.
+  if (isPremium || !clientId || !slotId || !consentGranted) return null
 
   return (
     <aside
@@ -35,29 +36,15 @@ export default function AdSlot({
       className={`pulse-ad-slot pulse-ad-${variant} ${className}`.trim()}
       style={{ minHeight: `${config.minHeight}px` }}
     >
-      <div className="pulse-ad-kicker">ADVERTISEMENT</div>
-      {clientId && consentGranted && slotId ? (
-        <ins
-          className="adsbygoogle"
-          style={{ display: 'block', minHeight: `${config.minHeight - 24}px` }}
-          data-ad-client={clientId}
-          data-ad-slot={slotId}
-          data-ad-format={config.format}
-          data-full-width-responsive="true"
-        />
-      ) : (
-        <div
-          className="pulse-ad-placeholder"
-          style={{ minHeight: `${config.minHeight - 24}px` }}
-        >
-          <span>{config.label}</span>
-          <small>
-            {consentGranted
-              ? 'AdSense slot ready — activates once NEXT_PUBLIC_ADSENSE_CLIENT is set'
-              : 'Awaiting consent before loading third-party ad tags'}
-          </small>
-        </div>
-      )}
+      <div className="pulse-ad-kicker">Advertisement</div>
+      <ins
+        className="adsbygoogle"
+        style={{ display: 'block', minHeight: `${config.minHeight - 24}px` }}
+        data-ad-client={clientId}
+        data-ad-slot={slotId}
+        data-ad-format={config.format}
+        data-full-width-responsive="true"
+      />
     </aside>
   )
 }

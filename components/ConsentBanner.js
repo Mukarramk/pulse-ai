@@ -1,10 +1,14 @@
 import Link from 'next/link'
 
+const ADS_ON = !!process.env.NEXT_PUBLIC_ADSENSE_CLIENT
+
 export default function ConsentBanner({ onChoose }) {
   return (
     <div role="region" aria-label="Cookie consent" className="consent-banner">
       <p>
-        We use Google Analytics cookies to understand how PulseAI is used. They stay off unless you accept.{' '}
+        {ADS_ON
+          ? 'We use Google Analytics and Google AdSense cookies to understand how PulseAI is used and to show ads. They stay off unless you accept.'
+          : 'We use Google Analytics cookies to understand how PulseAI is used. They stay off unless you accept.'}{' '}
         <Link href="/privacy">Privacy policy</Link>
       </p>
       <div className="consent-actions">
