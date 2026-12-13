@@ -12,6 +12,7 @@ export default function AdSlot({
   isPremium = false,
   consentGranted = false,
   className = '',
+  house = false,
 }) {
   const pushedRef = useRef(false)
   const clientId = process.env.NEXT_PUBLIC_ADSENSE_CLIENT
@@ -27,8 +28,27 @@ export default function AdSlot({
     }
   }, [isPremium, consentGranted, clientId, slotId])
 
-  // No dev placeholders on the public site: show a slot only when ads are configured and consented.
-  if (isPremium || !clientId || !slotId || !consentGranted) return null
+  if (isPremium) return null
+
+  // Until AdSense is configured, the slot can carry our own clearly-labelled house promotion.
+  if (!clientId || !slotId) {
+    if (!house) return null
+    return (
+      <aside aria-label="From the publisher" className={`pulse-ad-slot pulse-ad-house ${className}`.trim()}>
+        <div className="pulse-ad-kicker">From the publisher</div>
+        <div className="pulse-house-body">
+          <div>
+            <strong className="pulse-house-title">Abeda Digital</strong>
+            <p className="pulse-house-copy">We chase sustainable growth for brands: visitors, sales and engagement.</p>
+          </div>
+          <a className="pulse-house-cta" href="https://www.abedadigital.com/" target="_blank" rel="noopener">Visit Abeda Digital</a>
+        </div>
+      </aside>
+    )
+  }
+
+  // Third-party ads only after the visitor has consented.
+  if (!consentGranted) return null
 
   return (
     <aside
