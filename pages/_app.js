@@ -5,26 +5,11 @@ import { GoogleAnalytics } from '@next/third-parties/google'
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/router'
 import ConsentBanner from '../components/ConsentBanner'
-import { MemberProvider, useMember } from '../components/MemberContext'
+import { MemberProvider } from '../components/MemberContext'
 import { SITE_URL } from '../lib/site'
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID || 'G-58SE3HP4CP'
 const ADSENSE_CLIENT = process.env.NEXT_PUBLIC_ADSENSE_CLIENT
-
-// Google's ad script loads only after the visitor accepts cookies, and never for Pro members.
-function AdScript() {
-  const { ready, isPro } = useMember()
-  if (!ready || isPro) return null
-  return (
-    <Script
-      id="pulse-adsense"
-      async
-      src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
-      crossOrigin="anonymous"
-      strategy="afterInteractive"
-    />
-  )
-}
 
 export default function App({ Component, pageProps }) {
   const { metaTags, ...rest } = pageProps
@@ -73,7 +58,6 @@ export default function App({ Component, pageProps }) {
       </Head>
       <Component {...rest} />
       {consent === 'granted' && <GoogleAnalytics gaId={GA_ID} />}
-      {consent === 'granted' && ADSENSE_CLIENT && <AdScript />}
       {consentReady && consent === null && <ConsentBanner onChoose={chooseConsent} />}
     </MemberProvider>
   )

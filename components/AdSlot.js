@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import Script from 'next/script'
 import { useMember } from './MemberContext'
 
 const SIZES = {
@@ -51,6 +52,14 @@ export default function AdSlot({ slotId, variant = 'inline', house = false, clas
   if (!showGoogle) return null
 
   return (
+    <>
+    <Script
+      id="pulse-adsense"
+      async
+      src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${clientId}`}
+      crossOrigin="anonymous"
+      strategy="afterInteractive"
+    />
     <aside aria-label="Advertisement" className={`pulse-ad-slot pulse-ad-${variant} ${className}`.trim()} style={{ minHeight: `${size.minHeight}px` }}>
       <div className="pulse-ad-kicker">Advertisement</div>
       <ins
@@ -62,5 +71,6 @@ export default function AdSlot({ slotId, variant = 'inline', house = false, clas
         data-full-width-responsive="true"
       />
     </aside>
+    </>
   )
 }
