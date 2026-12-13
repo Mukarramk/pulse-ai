@@ -280,6 +280,7 @@ export default function Home({ articles, pulse }) {
                           variant="inline"
                           slotId={process.env.NEXT_PUBLIC_ADSENSE_INLINE_SLOT}
                           isPremium={false}
+                          house={idx + 1 === 6}
                           consentGranted={consentGranted}
                         />
                       )}
