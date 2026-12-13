@@ -1,40 +1,42 @@
 import { useEffect, useRef } from 'react'
+import Script from 'next/script'
+import { useMember } from './MemberContext'
 
-const AD_DIMENSIONS = {
-  leaderboard: { minHeight: 90, label: 'Advertisement · 728×90', format: 'horizontal' },
-  inline: { minHeight: 120, label: 'Advertisement · Sponsored Slot', format: 'fluid' },
-  sidebar: { minHeight: 250, label: 'Advertisement · 300×250', format: 'rectangle' },
+const SIZES = {
+  leaderboard: { minHeight: 90, format: 'horizontal' },
+  inline: { minHeight: 120, format: 'fluid' },
+  sidebar: { minHeight: 250, format: 'rectangle' },
 }
 
-export default function AdSlot({
-  slotId,
-  variant = 'inline',
-  isPremium = false,
-  consentGranted = false,
-  className = '',
-  house = false,
-}) {
+// One place for every ad. What it shows:
+//  - Pro members: nothing, ever.
+//  - AdSense configured (client id + this slot's id) and the visitor accepted cookies: a Google ad.
+//  - Otherwise: our own clearly labelled promotion if `house` is set, else nothing.
+// Slot ids come from environment variables, so ads can be switched on without a code change.
+export default function AdSlot({ slotId, variant = 'inline', house = false, className = '' }) {
+  const { ready, isPro, consent } = useMember()
   const pushedRef = useRef(false)
   const clientId = process.env.NEXT_PUBLIC_ADSENSE_CLIENT
-  const config = AD_DIMENSIONS[variant] || AD_DIMENSIONS.inline
+  const size = SIZES[variant] || SIZES.inline
+  const adsenseOn = !!(clientId && slotId)
+  const showGoogle = ready && !isPro && adsenseOn && consent === 'granted'
 
   useEffect(() => {
-    if (isPremium || !consentGranted || !clientId || !slotId || pushedRef.current) return
+    if (!showGoogle || pushedRef.current) return
     try {
       ;(window.adsbygoogle = window.adsbygoogle || []).push({})
       pushedRef.current = true
     } catch {
-      // Ignore AdSense push errors when uninitialized or blocked
+      // The ad script may be blocked by the browser; the page is unaffected.
     }
-  }, [isPremium, consentGranted, clientId, slotId])
+  }, [showGoogle])
 
-  if (isPremium) return null
+  if (!ready || isPro) return null
 
-  // Until AdSense is configured, the slot can carry our own clearly-labelled house promotion.
-  if (!clientId || !slotId) {
+  if (!adsenseOn) {
     if (!house) return null
     return (
-      <aside aria-label="From the publisher" className={`pulse-ad-slot pulse-ad-house ${className}`.trim()}>
+      <aside aria-label="From the publisher" className={`pulse-ad-slot pulse-ad-house pulse-ad-${variant} ${className}`.trim()}>
         <div className="pulse-ad-kicker">From the publisher</div>
         <div className="pulse-house-body">
           <div>
@@ -47,24 +49,28 @@ export default function AdSlot({
     )
   }
 
-  // Third-party ads only after the visitor has consented.
-  if (!consentGranted) return null
+  if (!showGoogle) return null
 
   return (
-    <aside
-      aria-label="Advertisement"
-      className={`pulse-ad-slot pulse-ad-${variant} ${className}`.trim()}
-      style={{ minHeight: `${config.minHeight}px` }}
-    >
+    <>
+    <Script
+      id="pulse-adsense"
+      async
+      src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${clientId}`}
+      crossOrigin="anonymous"
+      strategy="afterInteractive"
+    />
+    <aside aria-label="Advertisement" className={`pulse-ad-slot pulse-ad-${variant} ${className}`.trim()} style={{ minHeight: `${size.minHeight}px` }}>
       <div className="pulse-ad-kicker">Advertisement</div>
       <ins
         className="adsbygoogle"
-        style={{ display: 'block', minHeight: `${config.minHeight - 24}px` }}
+        style={{ display: 'block', minHeight: `${size.minHeight - 24}px` }}
         data-ad-client={clientId}
         data-ad-slot={slotId}
-        data-ad-format={config.format}
+        data-ad-format={size.format}
         data-full-width-responsive="true"
       />
     </aside>
+    </>
   )
 }

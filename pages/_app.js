@@ -5,6 +5,7 @@ import { GoogleAnalytics } from '@next/third-parties/google'
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/router'
 import ConsentBanner from '../components/ConsentBanner'
+import { MemberProvider } from '../components/MemberContext'
 import { SITE_URL } from '../lib/site'
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID || 'G-58SE3HP4CP'
@@ -31,7 +32,7 @@ export default function App({ Component, pageProps }) {
   }
 
   return (
-    <>
+    <MemberProvider consent={consent}>
       <Head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -57,16 +58,7 @@ export default function App({ Component, pageProps }) {
       </Head>
       <Component {...rest} />
       {consent === 'granted' && <GoogleAnalytics gaId={GA_ID} />}
-      {consent === 'granted' && ADSENSE_CLIENT && (
-        <Script
-          id="pulse-adsense"
-          async
-          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
-          crossOrigin="anonymous"
-          strategy="afterInteractive"
-        />
-      )}
       {consentReady && consent === null && <ConsentBanner onChoose={chooseConsent} />}
-    </>
+    </MemberProvider>
   )
 }

@@ -4,6 +4,7 @@ import { getServerSupabase } from '../../lib/supabase'
 import { getPremiumSession } from '../../lib/session'
 import { safeUrl } from '../../lib/email-utils'
 import SiteChrome from '../../components/SiteChrome'
+import AdSlot from '../../components/AdSlot'
 
 export default function ArticlePage({ article }) {
   if (!article) {
@@ -51,9 +52,12 @@ export default function ArticlePage({ article }) {
               <p className="meta" style={{ marginTop: '16px' }}>Already a member? <Link href="/signin" className="read-more">Sign in</Link></p>
             </section>
           ) : article.story ? (
-            <div className="article-body" style={{ fontSize: '18px', lineHeight: '1.85', color: 'var(--text, #333)' }}>
-              {paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
-            </div>
+            <>
+              <div className="article-body" style={{ fontSize: '18px', lineHeight: '1.85', color: 'var(--text, #333)' }}>
+                {paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+              </div>
+              <AdSlot variant="inline" slotId={process.env.NEXT_PUBLIC_ADSENSE_SLOT_ARTICLE} />
+            </>
           ) : (
             <section className="empty-publication">
               <h2>This earlier story is being added to the new PulseAI format.</h2>
