@@ -39,6 +39,9 @@ export default function App({ Component, pageProps }) {
         <meta name="theme-color" content="#2563eb" />
         <meta name="google-site-verification" content="wJGArdQFFxsvl_09GnEoAe-lIy6qLGGIXOgKmbovjYI" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
         <meta property="og:site_name" content="PulseAI" />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="en_IN" />

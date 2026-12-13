@@ -24,6 +24,7 @@ export default function Privacy() {
             <ul>
               <li><strong>Email address</strong> — when you subscribe to our newsletter.</li>
               <li><strong>Payment information</strong> — handled entirely by Razorpay. We do not store card numbers.</li>
+              <li><strong>Approximate location</strong> — the city and time shown in the page header come from your IP address, looked up by our hosting provider when you load the page. We do not store it.</li>
               <li><strong>Usage data</strong> — via Google Analytics (page views, referrers, device type). This data is anonymized.</li>
             </ul>
 
