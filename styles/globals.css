@@ -1360,3 +1360,13 @@ textarea:focus-visible {
 .broadsheet-pulse-col .section-label { font-size: 22px; white-space: nowrap; }
 .broadsheet-pulse-col .section-meta { display: none; }
 .broadsheet-cover-img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; margin-bottom: 14px; background: #111; }
+
+/* Force visible text on page-button */
+a.page-button, a.page-button:link, a.page-button:visited {
+  color: #FAF9F6 !important;
+  background: #111 !important;
+}
+a.page-button:hover {
+  color: #FAF9F6 !important;
+  background: #B91C1C !important;
+}
