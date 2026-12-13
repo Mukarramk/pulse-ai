@@ -1362,3 +1362,13 @@ textarea:focus-visible {
   border-color: #B91C1C;
   color: #FAF9F6;
 }
+
+/* Force visible text on page-button — overrides line 695 */
+a.page-button, a.page-button:link, a.page-button:visited {
+  color: #FAF9F6 !important;
+  background: #111 !important;
+}
+a.page-button:hover {
+  color: #FAF9F6 !important;
+  background: #B91C1C !important;
+}
