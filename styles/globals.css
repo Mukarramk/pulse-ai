@@ -1397,3 +1397,18 @@ textarea:focus-visible {
 .site-footer-col a:hover { color: #B91C1C; }
 .site-footer-heading { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: #111; margin: 0 0 4px; font-weight: 600; }
 @media (max-width: 700px) { .site-footer-grid { grid-template-columns: 1fr; gap: 24px; } }
+
+/* Sponsors and /advertise */
+.pulse-sponsor-logo { height: 40px; width: auto; max-width: 120px; object-fit: contain; border-radius: 6px; }
+.pulse-sponsor .pulse-house-body { flex-wrap: nowrap; }
+.pulse-sponsor-text { flex: 1; min-width: 0; }
+@media (max-width: 640px) { .pulse-sponsor .pulse-house-body { flex-wrap: wrap; } }
+.advertise-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin: 24px 0; }
+.advertise-stat { border: 1px solid #E2DFD7; border-radius: 12px; padding: 18px; background: #fff; }
+.advertise-stat strong { display: block; font-family: var(--serif); font-size: 30px; }
+.advertise-stat span { font-size: 13px; color: #6B6860; }
+.advertise-placements { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 20px 0 8px; }
+.advertise-placement { border: 1px solid #E2DFD7; border-radius: 12px; padding: 18px; background: #fff; }
+.advertise-placement h3 { margin: 0 0 6px; font-family: var(--serif); font-size: 19px; }
+.advertise-placement p { margin: 0; font-size: 14px; color: #52504A; line-height: 1.6; }
+.advertise-section { margin: 40px 0; }

@@ -56,7 +56,7 @@ export default function ArticlePage({ article }) {
               <div className="article-body" style={{ fontSize: '18px', lineHeight: '1.85', color: 'var(--text, #333)' }}>
                 {paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
               </div>
-              <AdSlot variant="inline" slotId={process.env.NEXT_PUBLIC_ADSENSE_SLOT_ARTICLE} />
+              <AdSlot variant="inline" placement="article" slotId={process.env.NEXT_PUBLIC_ADSENSE_SLOT_ARTICLE} />
             </>
           ) : (
             <section className="empty-publication">
