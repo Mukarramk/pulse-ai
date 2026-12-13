@@ -1,6 +1,8 @@
 import Head from 'next/head'
 import SiteChrome from '../components/SiteChrome'
 
+const ADS_ON = !!process.env.NEXT_PUBLIC_ADSENSE_CLIENT
+
 export default function Privacy() {
   return (
     <>
@@ -41,13 +43,16 @@ export default function Privacy() {
               <li><strong>Razorpay</strong> — to process payments.</li>
               <li><strong>Resend</strong> — to send emails.</li>
               <li><strong>Google Analytics</strong> — for anonymized usage metrics.</li>
+              {ADS_ON && <li><strong>Google AdSense</strong> — to show advertising on the free site. Pro members' newsletters carry no ads.</li>}
             </ul>
 
             <h2>5. Your Rights</h2>
             <p>You may request deletion of your data at any time by emailing <a href="mailto:consultancymukarram@gmail.com">consultancymukarram@gmail.com</a>. You can also unsubscribe from the newsletter using the link at the bottom of every email.</p>
 
             <h2>6. Cookies</h2>
-            <p>We use cookies only through Google Analytics for anonymized traffic measurement, and only if you accept them in the cookie banner. You can decline and still use PulseAI in full. We do not use tracking cookies for advertising. Newsletter signups are confirmed by email (double opt-in) before we send you anything.</p>
+            {ADS_ON
+              ? <p>We use cookies through Google Analytics (anonymized traffic measurement) and Google AdSense (advertising, which may use cookies to show and measure ads), and only if you accept them in the cookie banner. You can decline and still use PulseAI in full; if you decline, no analytics or advertising scripts load. You can also manage Google's ad personalisation at adssettings.google.com. Newsletter signups are confirmed by email (double opt-in) before we send you anything.</p>
+              : <p>We use cookies only through Google Analytics for anonymized traffic measurement, and only if you accept them in the cookie banner. You can decline and still use PulseAI in full. We do not use tracking cookies for advertising. Newsletter signups are confirmed by email (double opt-in) before we send you anything.</p>}
 
             <h2>7. Changes</h2>
             <p>We may update this Privacy Policy from time to time. Continued use of the Service after changes constitutes acceptance.</p>
