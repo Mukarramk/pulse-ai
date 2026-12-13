@@ -1340,3 +1340,25 @@ textarea:focus-visible {
   .broadsheet-cover-placeholder, .broadsheet-rail-col { border: none; padding: 0; }
   .broadsheet-cover-title { font-size: 24px; }
 }
+
+/* ===== Fix page-button: visible text, site palette ===== */
+.page-button {
+  display: inline-block;
+  background: #111;
+  color: #FAF9F6;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  font-weight: 600;
+  padding: 12px 20px;
+  border-radius: 6px;
+  text-decoration: none;
+  border: 1px solid #111;
+  transition: background .15s, color .15s;
+}
+.page-button:hover {
+  background: #B91C1C;
+  border-color: #B91C1C;
+  color: #FAF9F6;
+}
