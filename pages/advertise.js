@@ -59,7 +59,6 @@ export default function Advertise() {
             </div>
           ))}
         </div>
-        <p className="meta" style={{ marginTop: '14px' }}>We are offering introductory terms to our first sponsors. Ask us for details.</p>
       </section>
 
       <section className="advertise-section">
