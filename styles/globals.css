@@ -1372,3 +1372,10 @@ a.page-button:hover {
   color: #FAF9F6 !important;
   background: #B91C1C !important;
 }
+
+/* Override old blue pricing gradient */
+.pricing-section {
+  background: #FAF9F6 !important;
+  border: none !important;
+  border-radius: 0 !important;
+}
