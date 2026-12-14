@@ -29,7 +29,7 @@ export default function Refund() {
             </ul>
 
             <h2>3. How to Request a Refund</h2>
-            <p>Email <a href="mailto:consultancymukarram@gmail.com">consultancymukarram@gmail.com</a> with your subscription email and the reason for the request. Refunds are processed within 5–7 business days to your original payment method.</p>
+            <p>Email <a href="mailto:support@pulseaibrief.com">support@pulseaibrief.com</a> with your subscription email and the reason for the request. Refunds are processed within 5–7 business days to your original payment method.</p>
 
             <h2>4. Cancellations</h2>
             <p>You may cancel your subscription at any time through the cancellation link in your Razorpay subscription emails, or by emailing us. Cancellation stops future billing but does not refund past charges except as described above.</p>
@@ -43,7 +43,7 @@ export default function Refund() {
             </ul>
 
             <h2>6. Contact</h2>
-            <p>For refund questions, contact <a href="mailto:consultancymukarram@gmail.com">consultancymukarram@gmail.com</a>.</p>
+            <p>For refund questions, contact <a href="mailto:support@pulseaibrief.com">support@pulseaibrief.com</a>.</p>
           </div>
         </article>
       </SiteChrome>

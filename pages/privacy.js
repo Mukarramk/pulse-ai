@@ -48,7 +48,7 @@ export default function Privacy() {
             </ul>
 
             <h2>5. Your Rights</h2>
-            <p>You may request deletion of your data at any time by emailing <a href="mailto:consultancymukarram@gmail.com">consultancymukarram@gmail.com</a>. You can also unsubscribe from the newsletter using the link at the bottom of every email.</p>
+            <p>You may request deletion of your data at any time by emailing <a href="mailto:support@pulseaibrief.com">support@pulseaibrief.com</a>. You can also unsubscribe from the newsletter using the link at the bottom of every email.</p>
 
             <h2>6. Cookies</h2>
             {ADS_ON
@@ -59,7 +59,7 @@ export default function Privacy() {
             <p>We may update this Privacy Policy from time to time. Continued use of the Service after changes constitutes acceptance.</p>
 
             <h2>8. Contact</h2>
-            <p>For privacy questions, contact <a href="mailto:consultancymukarram@gmail.com">consultancymukarram@gmail.com</a>.</p>
+            <p>For privacy questions, contact <a href="mailto:support@pulseaibrief.com">support@pulseaibrief.com</a>.</p>
           </div>
         </article>
       </SiteChrome>
