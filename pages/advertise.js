@@ -1,6 +1,6 @@
 import Head from 'next/head'
 import SiteChrome from '../components/SiteChrome'
-import { CONTACT_EMAIL } from '../lib/site'
+import { CONTACT_EMAIL, PARTNERSHIPS_EMAIL } from '../lib/site'
 import audience from '../data/audience.json'
 
 const PLACEMENTS = [
@@ -75,11 +75,11 @@ export default function Advertise() {
         <div>
           <h2>Talk to us</h2>
           <p>Tell us what you want to promote and when. We reply with availability and terms.</p>
-          <a className="page-button" href={`mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`}>Email us about sponsoring</a>
+          <a className="page-button" href={`mailto:${PARTNERSHIPS_EMAIL}?subject=${subject}&body=${body}`}>Email us about sponsoring</a>
         </div>
         <div className="contact-address">
           <span className="eyebrow">Email</span>
-          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+          <a href={`mailto:${PARTNERSHIPS_EMAIL}`}>{PARTNERSHIPS_EMAIL}</a>
         </div>
       </section>
     </SiteChrome>
