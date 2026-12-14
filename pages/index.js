@@ -364,12 +364,12 @@ export async function getStaticProps() {
   const pulse = { Models: null, Tools: null, Money: null, Policy: null }
   try {
     const supabase = getServerSupabase()
-    const cutoff = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()
+    // Latest stories regardless of age, so the home page never goes blank on a quiet news day or
+    // after a missed cron run.
     const { data: stories, error: storyError } = await supabase.from('pulse_articles')
       .select('article_id, article_title, category, source, take_email, image_url, published_at, generated_at')
-      .gte('published_at', cutoff)
-      .order('published_at', { ascending: false })
-      .limit(120)
+      .order('published_at', { ascending: false, nullsFirst: false })
+      .limit(60)
     if (storyError) throw storyError
     ;(stories || []).forEach(row => articles.push({
       id: row.article_id,
@@ -396,7 +396,10 @@ export async function getStaticProps() {
       }
     })
   } catch (err) {
-    console.warn('Supabase story fetch failed:', err && err.message ? err.message : err)
+    console.error('Supabase story fetch failed:', err && err.message ? err.message : err)
+    // At runtime, rethrow so Next.js keeps serving the last good copy of the page instead of
+    // caching an empty one. During `next build` there is no earlier copy, so fall through.
+    if (process.env.NEXT_PHASE !== 'phase-production-build') throw err
   }
 
   const deepDives = []
