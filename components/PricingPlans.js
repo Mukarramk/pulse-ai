@@ -16,7 +16,6 @@ function ProCard({ label, price, unit, note, planType, userEmail, highlight }) {
       <ul className="canva-plan-features">
         <li><span className="canva-check">✓</span> Ad-free daily newsletter</li>
         <li><span className="canva-check">✓</span> Every Deep Dive in full</li>
-        <li><span className="canva-check">✓</span> Access to the story archive</li>
         <li><span className="canva-check">✓</span> Passwordless sign-in by email link, on any device</li>
       </ul>
       <PremiumButton planType={planType} userEmail={userEmail} />

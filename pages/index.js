@@ -352,7 +352,7 @@ export default function Home({ articles, pulse, deepDives = [] }) {
         <section id="pricing" className="pricing-section" aria-labelledby="pricing-heading">
           <h2 id="pricing-heading" className="pricing-title">Go Premium with PulseAI Pro</h2>
           <p className="pricing-sub">
-            Ad-free newsletter, story archive access, and Deep Dives. Start with a <strong>1-month free trial</strong> — cancel anytime.
+            Ad-free newsletter and Deep Dives. Start with a <strong>1-month free trial</strong> — cancel anytime.
           </p>
 
           <PricingPlans userEmail={userEmail} />

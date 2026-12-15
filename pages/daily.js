@@ -22,7 +22,7 @@ export default function DailyPulse({ articles, isPremium }) {
       <section className="daily-list-section" id="latest-selected-stories" aria-labelledby="latest-selected-stories-heading">
         <div className="section-header">
           <h2 className="section-label" id="latest-selected-stories-heading">Latest curated stories</h2>
-          <span className="section-meta">{articles.length} stories · {isPremium ? 'Full archive' : 'Latest 24 hours'}</span>
+          <span className="section-meta">{articles.length} stories · Latest stories</span>
         </div>
         {articles.length ? (
           <div className="grid">
@@ -53,10 +53,6 @@ export async function getServerSideProps({ req, res }) {
       .select('article_id, article_title, source, category, take_email, published_at, generated_at')
       .order('published_at', { ascending: false })
       .limit(24)
-
-    if (!isPremium) {
-      query = query.gte('published_at', new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString())
-    }
 
     const { data, error } = await query
     if (error) throw error
