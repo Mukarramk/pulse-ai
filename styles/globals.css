@@ -1422,3 +1422,8 @@ a.page-button:hover {
   color: #FAF9F6 !important;
   background: #B91C1C !important;
 }
+
+/* Tables inside review articles (markdown tables). Scrolls sideways on small screens. */
+.article-body table { display: block; width: 100%; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin: 24px 0; font-size: 15px; }
+.article-body th, .article-body td { border: 1px solid var(--border); padding: 10px 14px; text-align: left; vertical-align: top; }
+.article-body th { background: var(--card); font-weight: 700; white-space: nowrap; }
