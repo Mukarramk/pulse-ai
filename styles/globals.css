@@ -1,11 +1,11 @@
 :root {
-  --bg: #fafafa;
+  --bg: #faf9f6;
   --fg: #0a0a0a;
-  --muted: #666;
-  --card: #ffffff;
-  --border: #eaeaea;
-  --primary: #2563eb;
-  --primary-soft: rgba(37, 99, 235, 0.08);
+  --muted: #52504a;
+  --card: #f3f0e8;
+  --border: #e2dfd7;
+  --primary: #b91c1c;
+  --primary-soft: rgba(185, 28, 28, 0.08);
   --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
   --shadow-md: 0 4px 12px rgba(0,0,0,0.06);
   --shadow-lg: 0 12px 32px rgba(0,0,0,0.08);
@@ -637,7 +637,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   font-size: 16px; margin-bottom: 10px; font-family: inherit;
 }
 .plan-button {
-  background: #2563eb; color: #fff; border: none; padding: 12px 24px; border-radius: 8px;
+  background: #b91c1c; color: #fff; border: none; padding: 12px 24px; border-radius: 8px;
   font-weight: 700; font-size: 15px; font-family: inherit; width: 100%; cursor: pointer;
 }
 .plan-button:disabled { opacity: 0.6; cursor: not-allowed; }
