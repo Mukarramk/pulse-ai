@@ -4,6 +4,7 @@ import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
 import ReactMarkdown from 'react-markdown'
+import remarkGfm from 'remark-gfm'
 import SiteChrome from '../../components/SiteChrome'
 import { formatDate } from '../../lib/format'
 import { SITE_URL } from '../../lib/site'
@@ -45,7 +46,7 @@ export default function ReviewPage({ frontmatter, content }) {
         {frontmatter.excerpt ? <p className="page-lede">{frontmatter.excerpt}</p> : null}
         {frontmatter.method ? <p className="daily-note"><strong>Review basis:</strong> {frontmatter.method}</p> : null}
         {frontmatter.rating ? <p className="daily-note"><strong>PulseAI verdict:</strong> {frontmatter.rating}</p> : null}
-        <div className="article-body"><ReactMarkdown>{content}</ReactMarkdown></div>
+        <div className="article-body"><ReactMarkdown remarkPlugins={[remarkGfm]}>{content}</ReactMarkdown></div>
         <div className="card-footer" style={{ marginTop: '36px' }}>
           <Link href="/reviews" className="read-more">Explore more PulseAI reviews →</Link>
         </div>

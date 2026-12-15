@@ -1,7 +1,7 @@
 ---
 title: "Google Gemini Notebook (Formerly NotebookLM): Is Google's AI Research Assistant Worth Using in 2026?"
-seoTitle: "Google Gemini Notebook (NotebookLM) Review 2026: Features, Limits & Verdict | PulseAI"
-seoDescription: "An independent editorial assessment of Google Gemini Notebook (formerly NotebookLM) in 2026 — source-grounded citations, Audio Overviews, research discovery, limitations and value for students, researchers and teams."
+seoTitle: "Gemini Notebook (NotebookLM) Review 2026 | PulseAI"
+seoDescription: "An independent look at Gemini Notebook, formerly NotebookLM: source-grounded citations, Audio Overviews, limits and who should use it in 2026."
 date: "2026-12-15"
 dateModified: "2026-12-15"
 author: "PulseAI Editorial Desk"
@@ -161,7 +161,7 @@ This is particularly relevant for research involving spreadsheets, financial rep
 
 Users should not assume that every version of a product has identical data protections.
 
-Google distinguishes its personal product from Gemini Notebook for business, which is designed for enterprise use with additional security and administrative controls.
+Google distinguishes its personal product from the Workspace edition of Gemini Notebook, which is designed for enterprise use with additional security and administrative controls.
 
 Organisations handling confidential customer information, internal business records or regulated data should review the applicable account terms and enterprise controls before uploading material.
 
