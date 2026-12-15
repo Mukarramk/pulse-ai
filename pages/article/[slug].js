@@ -5,6 +5,10 @@ import { getPremiumSession } from '../../lib/session'
 import { safeUrl } from '../../lib/email-utils'
 import SiteChrome from '../../components/SiteChrome'
 import AdSlot from '../../components/AdSlot'
+import { SITE_URL } from '../../lib/site'
+
+// JSON for a <script type="application/ld+json"> tag; '<' is escaped so text can never close the tag.
+const jsonLd = obj => JSON.stringify(obj).replace(/</g, '\\u003c')
 
 export default function ArticlePage({ article }) {
   if (!article) {
@@ -28,6 +32,20 @@ export default function ArticlePage({ article }) {
         <meta property="og:title" content={article.title} />
         <meta property="og:description" content={article.description || 'Read the curated story on PulseAI'} />
         <meta property="og:type" content="article" />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd({
+          '@context': 'https://schema.org',
+          '@type': 'NewsArticle',
+          headline: String(article.title).slice(0, 110),
+          description: article.description || article.title,
+          datePublished: article.publishedIso || undefined,
+          dateModified: article.publishedIso || undefined,
+          image: article.imageUrl ? [article.imageUrl] : undefined,
+          articleSection: article.category,
+          isAccessibleForFree: !article.isLocked,
+          author: { '@type': 'Organization', name: 'PulseAI Editorial Desk', url: SITE_URL },
+          publisher: { '@type': 'Organization', name: 'PulseAI', url: SITE_URL },
+          mainEntityOfPage: article.slug ? `${SITE_URL}/article/${article.slug}` : undefined,
+        }) }} />
       </Head>
       <SiteChrome active="/daily">
         <div className="article-page-back"><Link href="/daily" className="back-link">← Back to Daily Pulse</Link></div>
@@ -105,6 +123,8 @@ export async function getServerSideProps({ params, req, res }) {
     return {
       props: {
         article: {
+          slug: data.article_id,
+          publishedIso: Number.isFinite(publishedAt) ? new Date(publishedAt).toISOString() : null,
           title: data.article_title,
           source: data.source || '',
           sourceUrl: safeUrl(data.source_url),

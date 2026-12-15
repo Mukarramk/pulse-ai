@@ -7,6 +7,7 @@ import path from 'path'
 import matter from 'gray-matter'
 import { formatDate } from '../lib/format'
 import { getServerSupabase } from '../lib/supabase'
+import { SITE_URL } from '../lib/site'
 import PricingPlans from '../components/PricingPlans'
 import { SiteHeader, SiteFooter } from '../components/SiteChrome'
 
@@ -160,6 +161,13 @@ export default function Home({ articles, pulse, deepDives = [] }) {
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          '@context': 'https://schema.org',
+          '@graph': [
+            { '@type': 'WebSite', name: 'PulseAI', url: SITE_URL, description: 'Curated AI and tech news for busy professionals.' },
+            { '@type': 'Organization', name: 'PulseAI', url: SITE_URL, logo: `${SITE_URL}/favicon.svg` },
+          ],
+        }) }} />
       </Head>
 
       <a href="#main" className="skip-link">Skip to stories</a>
