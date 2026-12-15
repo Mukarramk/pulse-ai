@@ -1,7 +1,6 @@
 import Head from 'next/head'
 import Link from 'next/link'
 import { getServerSupabase } from '../../lib/supabase'
-import { getPremiumSession } from '../../lib/session'
 import { safeUrl } from '../../lib/email-utils'
 import SiteChrome from '../../components/SiteChrome'
 import AdSlot from '../../components/AdSlot'
@@ -104,7 +103,6 @@ export async function getServerSideProps({ params, req, res }) {
   if (!slug || slug.length > 2048 || !/^[A-Za-z0-9_-]+$/.test(slug)) return { notFound: true }
 
   try {
-    const { isPremium } = await getPremiumSession(req)
     const supabase = getServerSupabase()
     const { data, error } = await supabase
       .from('pulse_articles')
@@ -116,8 +114,8 @@ export async function getServerSideProps({ params, req, res }) {
     if (!data) return { notFound: true }
 
     const publishedAt = new Date(data.published_at || data.generated_at).getTime()
-    const isArchived = !Number.isFinite(publishedAt) || Date.now() - publishedAt > 24 * 60 * 60 * 1000
-    const isLocked = isArchived && !isPremium
+    // Stories stay free to read for everyone, so search engines can index and rank every one of them.
+    const isLocked = false
     const visibleStory = isLocked ? null : data.story
 
     return {

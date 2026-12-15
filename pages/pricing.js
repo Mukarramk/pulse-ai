@@ -17,9 +17,9 @@ export default function Pricing() {
     <SiteChrome active="/pricing">
       <Head>
         <title>PulseAI Pro: plans and pricing</title>
-        <meta name="description" content="PulseAI Pro gives you every Deep Dive, the ad-free daily brief and story archive access. 30-day free trial, cancel any time." />
+        <meta name="description" content="PulseAI Pro gives you every Deep Dive and the ad-free daily brief. 30-day free trial, cancel any time." />
         <meta property="og:title" content="PulseAI Pro: plans and pricing" />
-        <meta property="og:description" content="Every Deep Dive, the ad-free daily brief and story archive access. 30-day free trial." />
+        <meta property="og:description" content="Every Deep Dive and the ad-free daily brief. 30-day free trial." />
       </Head>
       <section className="page-hero">
         <h1 className="page-title">PulseAI Pro</h1>

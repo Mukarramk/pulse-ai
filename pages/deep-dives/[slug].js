@@ -42,7 +42,7 @@ export default function DeepDive({ frontmatter, content, isPremium, minutes, hea
             )}
             <div className="gate-cta">
               <h2 id="member-heading">Read the full analysis with PulseAI Pro</h2>
-              <p>Pro members read every Deep Dive, get the ad-free daily brief and can browse the story archive. The first month is free.</p>
+              <p>Pro members read every Deep Dive and get the ad-free daily brief. The first month is free.</p>
               <a href="/#pricing" className="page-button">See PulseAI Pro</a>
               <p className="meta gate-signin">Already a member? <Link href="/signin" className="read-more">Sign in</Link></p>
             </div>

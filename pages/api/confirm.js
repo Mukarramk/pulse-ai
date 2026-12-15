@@ -51,7 +51,7 @@ export default async function handler(req, res) {
     <p style="font-size: 16px; line-height: 1.7; color: #333; margin: 0 0 16px 0;">Every morning we'll send the 4 most important AI and tech stories, each with a clear <strong>"why it matters"</strong>, so you can stay informed in 5 minutes.</p>
     <div style="background: #f5f7ff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; margin: 28px 0; text-align: center;">
       <div style="font-size: 13px; font-weight: 700; color: #2563eb; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;">PulseAI Pro</div>
-      <p style="font-size: 15px; line-height: 1.6; color: #444; margin: 0 0 16px 0;">Ad-free newsletters, story archive access and in-depth <strong>Deep Dives</strong>.</p>
+      <p style="font-size: 15px; line-height: 1.6; color: #444; margin: 0 0 16px 0;">Ad-free newsletters and in-depth <strong>Deep Dives</strong>.</p>
       <div style="font-size: 13px; color: #666; margin: 0 0 16px 0;"><strong>₹199/month</strong> or <strong>₹1,999/year</strong>, with a 1-month free trial</div>
       <a href="${SITE_URL}/#pricing" style="display: inline-block; background: #0a0a0a; color: #ffffff; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 15px;">See Pro</a>
     </div>

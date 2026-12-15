@@ -33,7 +33,7 @@ export default function TopicPage({ topic, articles, isPremium }) {
       <section className="daily-list-section" aria-labelledby="topic-stories-heading">
         <div className="section-header">
           <h2 className="section-label" id="topic-stories-heading">Latest curated news</h2>
-          <span className="section-meta">{articles.length} stories · {isPremium ? 'Full archive' : 'Latest 24 hours'}</span>
+          <span className="section-meta">{articles.length} stories · Latest stories</span>
         </div>
         {articles.length ? (
           <div className="grid">
@@ -72,10 +72,6 @@ export async function getServerSideProps({ params, req, res }) {
       .eq('category', topic.category)
       .order('published_at', { ascending: false })
       .limit(24)
-
-    if (!isPremium) {
-      query = query.gte('published_at', new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString())
-    }
 
     const { data, error } = await query
     if (error) throw error
