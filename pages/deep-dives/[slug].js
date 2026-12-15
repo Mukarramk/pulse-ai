@@ -8,15 +8,23 @@ import SiteChrome from '../../components/SiteChrome'
 import { getPremiumSession } from '../../lib/session'
 import { formatDate, readingMinutes, outline } from '../../lib/format'
 
-export default function DeepDive({ frontmatter, content, isPremium, minutes, headings }) {
+export default function DeepDive({ frontmatter, content, isPremium, minutes, headings, slug }) {
+  const seoTitle = frontmatter.seoTitle || `${frontmatter.title} — PulseAI`
+  const seoDescription = frontmatter.seoDescription || frontmatter.excerpt || 'An in-depth PulseAI analysis.'
+  const canonicalUrl = `https://www.pulseaibrief.com/deep-dives/${slug}`
+
   return (
     <SiteChrome active="/deep-dives">
       <Head>
-        <title>{frontmatter.title} — PulseAI</title>
-        <meta name="description" content={frontmatter.excerpt || 'An in-depth PulseAI analysis.'} />
-        <meta property="og:title" content={frontmatter.title} />
-        {frontmatter.excerpt ? <meta property="og:description" content={frontmatter.excerpt} /> : null}
+        <title>{seoTitle}</title>
+        <meta name="description" content={seoDescription} />
+        <link rel="canonical" href={canonicalUrl} />
+        <meta property="og:title" content={seoTitle} />
+        <meta property="og:description" content={seoDescription} />
         <meta property="og:type" content="article" />
+        <meta property="og:url" content={canonicalUrl} />
+        <meta property="article:published_time" content={frontmatter.date} />
+        {frontmatter.dateModified ? <meta property="article:modified_time" content={frontmatter.dateModified} /> : null}
       </Head>
       <article className="article-shell">
         <Link href="/deep-dives" className="back-link">← All Deep Dives</Link>
@@ -66,6 +74,7 @@ export async function getServerSideProps({ params, req, res }) {
       frontmatter: JSON.parse(JSON.stringify(data)),
       content: isPremium ? content : null,
       isPremium,
+      slug: params.slug,
       minutes: readingMinutes(content),
       // Section titles only, never body text, so non-members see what the piece covers.
       headings: isPremium ? [] : outline(content),
