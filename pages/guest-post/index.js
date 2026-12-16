@@ -4,12 +4,13 @@ import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
 import SiteChrome from '../../components/SiteChrome'
+import EmailLink from '../../components/EmailLink'
 import { formatDate } from '../../lib/format'
 import { CONTACT_EMAIL } from '../../lib/site'
 
 export default function GuestPostIndex({ posts }) {
-  const subject = encodeURIComponent('Guest Post submission for PulseAI')
-  const body = encodeURIComponent('Hello PulseAI editorial team,\n\nI would like to propose a guest post.\n\nProposed title:\nShort summary:\nAuthor name and brief bio:\nRelevant links:\n\nI confirm this is my original work and has not been published elsewhere.\n')
+  const subject = 'Guest Post submission for PulseAI'
+  const body = 'Hello PulseAI editorial team,\n\nI would like to propose a guest post.\n\nProposed title:\nShort summary:\nAuthor name and brief bio:\nRelevant links:\n\nI confirm this is my original work and has not been published elsewhere.\n'
   return (
     <SiteChrome active="/guest-post">
       <Head>
@@ -45,8 +46,8 @@ export default function GuestPostIndex({ posts }) {
           <p>Send a short proposal with your working title, a brief summary, your name and a short author biography. Include relevant experience and links to previous work where available. Please do not send confidential information or material you do not have permission to share.</p>
           <p>Submissions are reviewed by the PulseAI editorial team. Sending a proposal does not guarantee acceptance or publication. We may request revisions, verify claims, edit for clarity and length, or decline work that does not meet our standards. We will agree any material changes with the contributor before publication.</p>
           <p>Please submit original work that is not published elsewhere and disclose if the piece has been submitted to another publication. Do not include promotional copy, undisclosed sponsored claims, plagiarism or AI-generated material presented as verified personal experience. Authors remain responsible for the accuracy and rights status of their submissions.</p>
-          <p><a className="page-button" href={`mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`}>Propose a Guest Post</a></p>
-          <p className="meta">Email: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+          <p><EmailLink className="page-button" to={CONTACT_EMAIL} subject={subject} body={body}>Propose a Guest Post</EmailLink></p>
+          <p className="meta">Email: <EmailLink variant="inline" to={CONTACT_EMAIL} subject={subject} body={body}>{CONTACT_EMAIL}</EmailLink></p>
         </div>
       </section>
 

@@ -1,5 +1,6 @@
 import Head from 'next/head'
 import SiteChrome from '../components/SiteChrome'
+import EmailLink from '../components/EmailLink'
 
 export default function Terms() {
   return (
@@ -44,7 +45,7 @@ export default function Terms() {
             <p>We may update these Terms from time to time. Continued use of the Service after changes constitutes acceptance.</p>
 
             <h2>8. Contact</h2>
-            <p>For questions about these Terms, contact us at <a href="mailto:support@pulseaibrief.com">support@pulseaibrief.com</a>.</p>
+            <p>For questions about these Terms, contact us at <EmailLink variant="inline" to="support@pulseaibrief.com">support@pulseaibrief.com</EmailLink>.</p>
           </div>
         </article>
       </SiteChrome>

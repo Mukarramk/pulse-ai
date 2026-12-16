@@ -1427,3 +1427,13 @@ a.page-button:hover {
 .article-body table { display: block; width: 100%; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin: 24px 0; font-size: 15px; }
 .article-body th, .article-body td { border: 1px solid var(--border); padding: 10px 14px; text-align: left; vertical-align: top; }
 .article-body th { background: var(--card); font-weight: 700; white-space: nowrap; }
+
+/* Email links: mailto plus Gmail / Outlook / copy fallbacks for readers with no mail app set up. */
+.email-link { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 8px; max-width: 100%; }
+.email-link-inline { display: inline; }
+.email-fallback { font-size: 13px; line-height: 1.5; color: var(--muted); }
+.email-fallback a, .email-copy { color: var(--primary); font-weight: 600; font-size: inherit; text-decoration: underline; }
+.email-copy { background: none; border: 0; padding: 0; font-family: inherit; cursor: pointer; }
+.email-link-inline .email-fallback { display: inline-block; margin-left: 8px; font-size: 12px; }
+.contact-address .email-fallback, .meta .email-fallback { display: block; margin: 6px 0 0; }
+.contact-address .email-fallback a { font-size: 13px; font-weight: 600; }

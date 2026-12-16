@@ -1,10 +1,11 @@
 import Head from 'next/head'
 import SiteChrome from '../components/SiteChrome'
+import EmailLink from '../components/EmailLink'
 import { CONTACT_EMAIL } from '../lib/site'
 
 export default function Contact() {
-  const subject = encodeURIComponent('PulseAI reader enquiry')
-  const body = encodeURIComponent('Hello PulseAI team,\n\nI am getting in touch about:\n\n')
+  const subject = 'PulseAI reader enquiry'
+  const body = 'Hello PulseAI team,\n\nI am getting in touch about:\n\n'
   return (
     <SiteChrome active="/contact">
       <Head>
@@ -22,11 +23,11 @@ export default function Contact() {
         <div>
           <h2>Email the PulseAI team</h2>
           <p>For reader enquiries and editorial feedback, email us directly. Please include the article URL when reporting a possible correction.</p>
-          <a className="page-button" href={`mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`}>Email PulseAI</a>
+          <EmailLink className="page-button" to={CONTACT_EMAIL} subject={subject} body={body}>Email PulseAI</EmailLink>
         </div>
         <div className="contact-address">
           <span className="eyebrow">Email</span>
-          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+          <EmailLink variant="inline" to={CONTACT_EMAIL} subject={subject} body={body}>{CONTACT_EMAIL}</EmailLink>
           <span className="contact-note">For urgent account or billing matters, include the email address associated with your subscription. Do not send payment card details.</span>
         </div>
       </section>
