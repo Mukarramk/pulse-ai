@@ -1,12 +1,13 @@
 import { requireCron } from '../../../lib/auth'
 import { getServerSupabase } from '../../../lib/supabase'
 import { fetchAllFeeds } from '../../../lib/rss'
-import { rewriteArticle } from '../../../lib/gemini'
+import { rewriteArticle, cleanSourceContent } from '../../../lib/gemini'
 import { alertOwner } from '../../../lib/alert'
 
 export const config = { maxDuration: 60 }
 
 const CATEGORIES = ['Models', 'Tools', 'Money', 'Policy']
+const INSUFFICIENT_SOURCE_ERROR = 'Source feed content is too short for a reliable full story'
 
 // One category per call to stay inside the serverless time limit. See vercel.json.
 export default async function handler(req, res) {
@@ -27,30 +28,76 @@ export default async function handler(req, res) {
       return res.status(200).json({ category: targetCategory, status: 'no articles found' })
     }
 
-    const top = candidates[0]
-    const { data, error } = await rewriteArticle({
-      title: top.title,
-      content: top.content,
-      category: targetCategory,
-      source: top.source,
-    })
+    // Feeds arrive newest-first. Skip thin excerpts and try the next candidate
+    // rather than letting one incomplete RSS item block the whole category.
+    const skipped = []
+    let selected = null
+    let data = null
 
-    if (error || !data) {
-      await alertOwner('Story generation failed for ' + targetCategory, error || 'No story returned')
-      return res.status(502).json({ category: targetCategory, status: 'story generation failed' })
+    for (const candidate of candidates) {
+      const sourceLength = cleanSourceContent(candidate.content).length
+      const result = await rewriteArticle({
+        title: candidate.title,
+        content: candidate.content,
+        category: targetCategory,
+        source: candidate.source,
+      })
+
+      if (result.error === INSUFFICIENT_SOURCE_ERROR) {
+        skipped.push({
+          headline: candidate.title,
+          publisher: candidate.source || 'Unknown publisher',
+          cleaned_source_characters: sourceLength,
+          reason: result.error,
+        })
+        continue
+      }
+
+      if (result.error || !result.data) {
+        await alertOwner(
+          'Story generation failed for ' + targetCategory,
+          {
+            headline: candidate.title,
+            publisher: candidate.source || 'Unknown publisher',
+            cleaned_source_characters: sourceLength,
+            error: result.error || 'No story returned',
+            earlier_candidates_skipped: skipped,
+          }
+        )
+        return res.status(502).json({ category: targetCategory, status: 'story generation failed' })
+      }
+
+      selected = candidate
+      data = result.data
+      break
+    }
+
+    if (!selected || !data) {
+      await alertOwner(
+        'No usable source material for ' + targetCategory,
+        {
+          message: 'All matching RSS candidates were too short to support a reliable full story. The existing latest story was left unchanged.',
+          candidates_checked: skipped,
+        }
+      )
+      return res.status(200).json({
+        category: targetCategory,
+        status: 'no sufficiently detailed source material',
+        candidates_checked: skipped.length,
+      })
     }
 
     const generatedAt = new Date().toISOString()
     const archiveRow = {
-      article_id: top.id,
-      article_title: top.title,
-      source: top.source || 'Original publisher',
-      source_url: top.link,
+      article_id: selected.id,
+      article_title: selected.title,
+      source: selected.source || 'Original publisher',
+      source_url: selected.link,
       category: targetCategory,
       story: data.story,
       take_email: data.email,
-      image_url: top.imageUrl || null,
-      published_at: top.pubDate || generatedAt,
+      image_url: selected.imageUrl || null,
+      published_at: selected.pubDate || generatedAt,
       generated_at: generatedAt,
     }
 
@@ -66,16 +113,16 @@ export default async function handler(req, res) {
     const { error: dbError } = await supabase.from('pulse_takes').upsert(
       {
         category: targetCategory,
-        article_id: top.id,
-        article_title: top.title,
-        article_link: top.link,
-        source: top.source,
+        article_id: selected.id,
+        article_title: selected.title,
+        article_link: selected.link,
+        source: selected.source,
         take: data.engineer,
         take_engineer: data.engineer,
         take_pm: data.pm,
         take_founder: data.founder,
         take_email: data.email,
-        image_url: top.imageUrl || null,
+        image_url: selected.imageUrl || null,
         generated_at: generatedAt,
       },
       { onConflict: 'category' }
@@ -86,7 +133,14 @@ export default async function handler(req, res) {
       return res.status(500).json({ category: targetCategory, status: 'latest pulse database error' })
     }
 
-    return res.status(200).json({ category: targetCategory, status: 'ok', archived: true })
+    return res.status(200).json({
+      category: targetCategory,
+      status: 'ok',
+      archived: true,
+      source: selected.source,
+      headline: selected.title,
+      skipped_candidates: skipped.length,
+    })
   } catch (err) {
     await alertOwner('generate-pulse crashed (' + targetCategory + ')', err && err.message ? err.message : String(err))
     return res.status(500).json({ error: 'Pulse generation failed. Check server logs.' })
