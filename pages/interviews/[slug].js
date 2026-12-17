@@ -54,12 +54,14 @@ export default function InterviewArticle({ frontmatter, content }) {
 export async function getStaticPaths() {
   const dir = path.join(process.cwd(), 'posts', 'interviews')
   if (!fs.existsSync(dir)) return { paths: [], fallback: false }
-  const paths = fs.readdirSync(dir).filter(name => name.endsWith('.md') && name !== 'README.md' && !name.startsWith('_')).map(name => ({ params: { slug: name.replace(/\.md$/, '') } }))
+  const paths = fs.readdirSync(dir).filter(name => name.endsWith('.md') && name !== 'README.md' && !name.startsWith('_')).filter(name => matter(fs.readFileSync(path.join(dir, name), 'utf8')).data.approved === true).map(name => ({ params: { slug: name.replace(/\.md$/, '') } }))
   return { paths, fallback: false }
 }
 
 export async function getStaticProps({ params }) {
   const filePath = path.join(process.cwd(), 'posts', 'interviews', `${params.slug}.md`)
+  if (!fs.existsSync(filePath)) return { notFound: true }
   const { data, content } = matter(fs.readFileSync(filePath, 'utf8'))
+  if (data.approved !== true) return { notFound: true }
   return { props: { frontmatter: JSON.parse(JSON.stringify({ ...data, slug: params.slug })), content } }
 }
