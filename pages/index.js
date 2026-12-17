@@ -15,9 +15,9 @@ const CATEGORIES = ['All', 'Models', 'Tools', 'Money', 'Policy']
 const PULSE_CATEGORIES = ['Models', 'Tools', 'Money', 'Policy']
 const PAGE_SIZE = 24
 const ROLES = [
-  { id: 'engineer', label: 'Engineer', long: 'Software Engineer', short: 'Engineer' },
-  { id: 'pm', label: 'Product Manager', long: 'Product Manager', short: 'PM' },
   { id: 'founder', label: 'Founder', long: 'Founder', short: 'Founder' },
+  { id: 'pm', label: 'Product Manager', long: 'Product Manager', short: 'PM' },
+  { id: 'engineer', label: 'Engineer', long: 'Software Engineer', short: 'Engineer' },
 ]
 
 function relativeTime(dateStr) {
