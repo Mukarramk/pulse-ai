@@ -1,31 +1,34 @@
-# PulseAI Interview publishing format
+# PulseAI “7 Questions” publishing format
 
-Add one Markdown file per completed, approved interview in this directory. Do not publish a placeholder or an invented transcript.
+Publish one Markdown file per completed, approved interview in this directory. The landing page automatically features the newest interview and keeps earlier editions in the archive. Do not publish a placeholder or an invented transcript.
 
 Required frontmatter:
-- title: Search-friendly headline that reflects the actual conversation
+- title: Search-friendly headline reflecting the actual conversation
 - date: YYYY-MM-DD
 - interviewee: Full name, confirmed spelling
 - role: Confirmed role and organisation (or a neutral description)
 - interviewer: Interviewer or PulseAI Editorial Desk
-- excerpt: 1–2 sentence accurate summary
-- series: The PulseAI Interview
+- excerpt: Accurate 1–2 sentence summary
+- category: One editorial category, such as Founders, Research, Business, Investment or Policy
 
-Optional:
-- image: Public image URL with usage rights confirmed
+Optional frontmatter:
+- bio: Short, fact-checked biography of the interviewee
+- image: Public image URL with publication rights confirmed
 - imageAlt: Factual image description
 
-Recommended article structure:
-1. A short scene-setting introduction and why this conversation matters now.
-2. A brief interviewee biography based on verified information.
-3. The interview in clearly labelled Q&A format.
-4. A short editor's note with context, not an endorsement.
-5. Links to primary sources mentioned in the conversation, where useful.
+Recommended full-interview structure:
+1. A concise introduction explaining who the guest is and why this conversation matters now.
+2. A short, verified biography.
+3. Exactly seven numbered questions, each followed by the guest's complete answer. Use Markdown level-two headings for questions.
+4. A small number of verified pull quotes where they add value.
+5. A brief editor's note or useful related reading, where appropriate.
+
+The interview archive is ordered by publication date. Category and year filters use the category and date fields above. Use a descriptive, stable filename as the URL slug (for example, name-topic-interview.md).
 
 Editorial safeguards:
 - Obtain the interviewee's consent to publish and confirm names, titles and quotations.
-- Preserve meaning when editing; do not manufacture quotes or answers.
+- Preserve meaning when editing; never manufacture quotes or answers.
 - Disclose material conflicts, sponsorship or commercial relationships.
 - Distinguish reported facts, interviewee opinions and PulseAI analysis.
-- Keep audio/video recordings and contact details private unless explicit publication consent is given.
+- Keep recordings and private contact details confidential unless explicit publication consent is given.
 - Never imply an interview happened until the approved transcript is in this directory.
