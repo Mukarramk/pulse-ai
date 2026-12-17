@@ -3,6 +3,7 @@ import path from 'path'
 import matter from 'gray-matter'
 import { getServerSupabase } from '../lib/supabase'
 import { SITE_URL } from '../lib/site'
+import { listInterviews } from '../lib/interviews'
 
 function xmlEscape(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;')
@@ -42,6 +43,8 @@ function generateSiteMap(articles) {
     { loc: `${SITE_URL}/deep-dives`, changefreq: 'weekly', priority: '0.7' },
     { loc: `${SITE_URL}/reviews`, changefreq: 'weekly', priority: '0.8' },
     ...postEntries(['reviews'], '/reviews'),
+    { loc: `${SITE_URL}/interviews`, changefreq: 'weekly', priority: '0.7' },
+    ...listInterviews().map(i => ({ loc: `${SITE_URL}/interviews/${i.slug}`, lastmod: safeLastmod(i.dateModified || i.date), changefreq: 'monthly', priority: '0.7' })),
     { loc: `${SITE_URL}/advertise`, changefreq: 'monthly', priority: '0.4' },
     { loc: `${SITE_URL}/pricing`, changefreq: 'monthly', priority: '0.6' },
     { loc: `${SITE_URL}/about`, changefreq: 'monthly', priority: '0.5' },

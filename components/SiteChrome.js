@@ -5,6 +5,7 @@ const primaryLinks = [
   { href: '/daily', label: 'Daily Pulse' },
   { href: '/deep-dives', label: 'Deep Dives' },
   { href: '/reviews', label: 'Reviews' },
+  { href: '/interviews', label: 'Interviews' },
   { href: '/editorial', label: 'Editorial' },
   { href: '/blog', label: 'Blog' },
   { href: '/guest-post', label: 'Guest Post' },
@@ -112,6 +113,7 @@ export function SiteFooter() {
           <Link href="/daily">Daily Pulse</Link>
           <Link href="/deep-dives">Deep Dives</Link>
           <Link href="/reviews">Reviews</Link>
+          <Link href="/interviews">Interviews</Link>
           <Link href="/editorial">Editorial</Link>
           <Link href="/pricing">Membership and pricing</Link>
         </nav>
