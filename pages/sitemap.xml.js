@@ -41,6 +41,8 @@ function generateSiteMap(articles) {
     { loc: `${SITE_URL}/guest-post`, changefreq: 'weekly', priority: '0.7' },
     { loc: `${SITE_URL}/deep-dives`, changefreq: 'weekly', priority: '0.7' },
     { loc: `${SITE_URL}/reviews`, changefreq: 'weekly', priority: '0.8' },
+    { loc: `${SITE_URL}/interviews`, changefreq: 'weekly', priority: '0.8' },
+    ...postEntries(['interviews'], '/interviews'),
     ...postEntries(['reviews'], '/reviews'),
     { loc: `${SITE_URL}/advertise`, changefreq: 'monthly', priority: '0.4' },
     { loc: `${SITE_URL}/pricing`, changefreq: 'monthly', priority: '0.6' },
