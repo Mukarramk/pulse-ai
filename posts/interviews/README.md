@@ -3,6 +3,7 @@
 Publish one Markdown file per completed, approved interview in this directory. The landing page automatically features the newest interview and keeps earlier editions in the archive. Do not publish a placeholder or an invented transcript.
 
 Required frontmatter:
+- approved: true (set only after the guest has approved the final text in writing; without it the interview is not published, listed or added to the sitemap)
 - title: Search-friendly headline reflecting the actual conversation
 - date: YYYY-MM-DD
 - interviewee: Full name, confirmed spelling

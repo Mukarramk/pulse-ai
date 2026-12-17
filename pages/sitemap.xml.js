@@ -14,7 +14,7 @@ function safeLastmod(value) {
   return Number.isFinite(date.getTime()) ? date.toISOString().slice(0, 10) : null
 }
 
-function postEntries(subdirs, urlPrefix) {
+function postEntries(subdirs, urlPrefix, { requireApproved = false } = {}) {
   const full = path.join(/*turbopackIgnore: true*/ process.cwd(), 'posts', ...subdirs)
   if (!fs.existsSync(full)) return []
   return fs
@@ -22,9 +22,11 @@ function postEntries(subdirs, urlPrefix) {
     .filter(f => f.endsWith('.md') && f !== 'README.md')
     .map(f => {
       const { data } = matter(fs.readFileSync(path.join(full, f), 'utf8'))
+      if (requireApproved && data.approved !== true) return null
       const lastmod = safeLastmod(data.dateModified || data.date)
       return { loc: `${SITE_URL}${urlPrefix}/${f.replace(/\.md$/, '')}`, lastmod, changefreq: 'monthly', priority: '0.7' }
     })
+    .filter(Boolean)
 }
 
 function generateSiteMap(articles) {
@@ -42,7 +44,7 @@ function generateSiteMap(articles) {
     { loc: `${SITE_URL}/deep-dives`, changefreq: 'weekly', priority: '0.7' },
     { loc: `${SITE_URL}/reviews`, changefreq: 'weekly', priority: '0.8' },
     { loc: `${SITE_URL}/interviews`, changefreq: 'weekly', priority: '0.8' },
-    ...postEntries(['interviews'], '/interviews'),
+    ...postEntries(['interviews'], '/interviews', { requireApproved: true }),
     ...postEntries(['reviews'], '/reviews'),
     { loc: `${SITE_URL}/advertise`, changefreq: 'monthly', priority: '0.4' },
     { loc: `${SITE_URL}/pricing`, changefreq: 'monthly', priority: '0.6' },

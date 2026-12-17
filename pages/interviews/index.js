@@ -97,7 +97,7 @@ export async function getStaticProps() {
   const interviews = filenames.map(filename => {
     const { data } = matter(fs.readFileSync(path.join(interviewsDir, filename), 'utf8'))
     return { slug: filename.replace(/\.md$/, ''), ...data }
-  })
+  }).filter(item => item.approved === true)
   interviews.sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0))
   return { props: { interviews: JSON.parse(JSON.stringify(interviews)) } }
 }
