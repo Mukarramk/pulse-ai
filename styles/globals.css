@@ -1478,3 +1478,31 @@ a.page-button:hover {
   .interview-byline { grid-template-columns: 1fr; }
   .interview-featured-label { margin-bottom: 4px; }
 }
+
+
+/* ===== PulseAI 7 Questions: featured interview and searchable archive ===== */
+.interview-hero .page-title { font-family: Georgia, serif; font-size: clamp(42px, 7vw, 68px); letter-spacing: -.04em; }
+.interview-featured { grid-template-columns: 150px minmax(0, 1fr); }
+.interview-featured-main { display: grid; grid-template-columns: minmax(220px, .9fr) minmax(0, 1.1fr); gap: 28px; align-items: center; }
+.interview-featured-image-link, .interview-card-image-link { display: block; overflow: hidden; background: #E2DFD7; }
+.interview-featured-image { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.interview-filters { display: grid; grid-template-columns: minmax(220px, 2fr) 1fr 1fr; gap: 14px; margin: 22px 0; }
+.interview-filters label { display: flex; flex-direction: column; gap: 6px; font: 10px 'JetBrains Mono', monospace; letter-spacing: .06em; text-transform: uppercase; color: #78756E; }
+.interview-filters input, .interview-filters select { width: 100%; min-height: 42px; padding: 9px 11px; border: 1px solid #C8C3B8; border-radius: 4px; background: #FAF9F6; color: #111; font-family: inherit; font-size: 14px; letter-spacing: normal; text-transform: none; }
+.interview-card { padding: 0 0 16px; }
+.interview-card .eyebrow, .interview-card .card-title, .interview-card .meta, .interview-card .summary { margin-left: 18px; margin-right: 18px; }
+.interview-card .eyebrow { margin-top: 16px; }
+.interview-card-image { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.interview-no-results { padding: 22px; background: #F3F0E8; color: #52504A; }
+.interview-guest-bio { border-left: 3px solid #B91C1C; padding: 4px 0 4px 18px; margin: 28px 0; }
+.interview-guest-bio h2 { font: 700 21px Georgia, serif; margin: 0 0 8px; }
+.interview-guest-bio p { margin: 0; color: #52504A; line-height: 1.7; }
+.interview-body { margin-top: 28px; }
+.interview-body h2 { font: 700 clamp(21px, 3vw, 27px)/1.25 Georgia, serif; margin: 36px 0 12px; }
+.interview-body h2:first-child { margin-top: 0; }
+@media (max-width: 700px) {
+  .interview-featured { grid-template-columns: 1fr; }
+  .interview-featured-main { grid-template-columns: 1fr; gap: 18px; }
+  .interview-featured-image { aspect-ratio: 16 / 9; }
+  .interview-filters { grid-template-columns: 1fr; }
+}
