@@ -1,5 +1,6 @@
 import Head from 'next/head'
 import SiteChrome from '../components/SiteChrome'
+import EmailLink from '../components/EmailLink'
 import { CONTACT_EMAIL, PARTNERSHIPS_EMAIL } from '../lib/site'
 import audience from '../data/audience.json'
 
@@ -19,8 +20,8 @@ export default function Advertise() {
     stat(audience.openRatePercent != null ? `${audience.openRatePercent}%` : null, 'average open rate'),
     stat(audience.monthlyVisitors != null ? Number(audience.monthlyVisitors).toLocaleString('en-IN') : null, 'monthly site visitors'),
   ].filter(Boolean)
-  const subject = encodeURIComponent('Sponsoring PulseAI')
-  const body = encodeURIComponent('Hello PulseAI,\n\nI would like to know more about sponsoring PulseAI.\n\nCompany:\nWebsite:\nWhat we would like to promote:\nPreferred dates:\n')
+  const subject = 'Sponsoring PulseAI'
+  const body = 'Hello PulseAI,\n\nI would like to know more about sponsoring PulseAI.\n\nCompany:\nWebsite:\nWhat we would like to promote:\nPreferred dates:\n'
 
   return (
     <SiteChrome active="/advertise">
@@ -75,11 +76,11 @@ export default function Advertise() {
         <div>
           <h2>Talk to us</h2>
           <p>Tell us what you want to promote and when. We reply with availability and terms.</p>
-          <a className="page-button" href={`mailto:${PARTNERSHIPS_EMAIL}?subject=${subject}&body=${body}`}>Email us about sponsoring</a>
+          <EmailLink className="page-button" to={PARTNERSHIPS_EMAIL} subject={subject} body={body}>Email us about sponsoring</EmailLink>
         </div>
         <div className="contact-address">
           <span className="eyebrow">Email</span>
-          <a href={`mailto:${PARTNERSHIPS_EMAIL}`}>{PARTNERSHIPS_EMAIL}</a>
+          <EmailLink variant="inline" to={PARTNERSHIPS_EMAIL} subject={subject} body={body}>{PARTNERSHIPS_EMAIL}</EmailLink>
         </div>
       </section>
     </SiteChrome>
