@@ -12,6 +12,26 @@ export default function DeepDive({ frontmatter, content, isPremium, minutes, hea
   const seoTitle = frontmatter.seoTitle || `${frontmatter.title} — PulseAI`
   const seoDescription = frontmatter.seoDescription || frontmatter.excerpt || 'An in-depth PulseAI analysis.'
   const canonicalUrl = `https://www.pulseaibrief.com/deep-dives/${slug}`
+  const articleSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: frontmatter.title,
+    description: seoDescription,
+    datePublished: frontmatter.date,
+    dateModified: frontmatter.dateModified || frontmatter.date,
+    author: {
+      '@type': 'Organization',
+      name: frontmatter.author || 'PulseAI',
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'PulseAI',
+      url: 'https://www.pulseaibrief.com/',
+    },
+    mainEntityOfPage: canonicalUrl,
+    articleSection: 'Deep Dives',
+    inLanguage: 'en',
+  }
 
   return (
     <SiteChrome active="/deep-dives">
@@ -25,6 +45,13 @@ export default function DeepDive({ frontmatter, content, isPremium, minutes, hea
         <meta property="og:url" content={canonicalUrl} />
         <meta property="article:published_time" content={frontmatter.date} />
         {frontmatter.dateModified ? <meta property="article:modified_time" content={frontmatter.dateModified} /> : null}
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content={seoTitle} />
+        <meta name="twitter:description" content={seoDescription} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema).replace(/</g, '\\u003c') }}
+        />
       </Head>
       <article className="article-shell">
         <Link href="/deep-dives" className="back-link">← All Deep Dives</Link>
@@ -40,6 +67,11 @@ export default function DeepDive({ frontmatter, content, isPremium, minutes, hea
           <div className="article-body"><ReactMarkdown>{content}</ReactMarkdown></div>
         ) : (
           <section className="deep-dive-gate" aria-labelledby="member-heading">
+            {frontmatter.publicSummary ? (
+              <div className="article-public-summary">
+                <ReactMarkdown>{frontmatter.publicSummary}</ReactMarkdown>
+              </div>
+            ) : null}
             {headings.length > 0 && (
               <>
                 <h2 className="gate-outline-title">In this Deep Dive</h2>
@@ -75,6 +107,8 @@ export default function DeepDive({ frontmatter, content, isPremium, minutes, hea
 }
 
 // Membership is checked on the server. Non-members never receive the article body.
+// A separately authored public synopsis gives search engines and readers useful context
+// without exposing the Pro article text.
 export async function getServerSideProps({ params, req, res }) {
   res.setHeader('Cache-Control', 'private, no-store')
   if (!/^[a-z0-9][a-z0-9-_]*$/i.test(params.slug)) return { notFound: true }
