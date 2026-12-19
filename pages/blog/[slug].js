@@ -11,11 +11,11 @@ export default function BlogPost({ frontmatter, content }) {
   return (
     <SiteChrome active="/blog">
       <Head>
-        <title>{frontmatter.title} — PulseAI Blog</title>
-        <meta name="description" content={frontmatter.excerpt || 'An original article published on the PulseAI Blog.'} />
+        <title>{frontmatter.seoTitle || `${frontmatter.title} — PulseAI Blog`}</title>
+        <meta name="description" content={frontmatter.seoDescription || frontmatter.excerpt || 'An original article published on the PulseAI Blog.'} />
         <meta property="og:type" content="article" />
-        <meta property="og:title" content={frontmatter.title} />
-        {frontmatter.excerpt ? <meta property="og:description" content={frontmatter.excerpt} /> : null}
+        <meta property="og:title" content={frontmatter.seoTitle || frontmatter.title} />
+        {frontmatter.seoDescription || frontmatter.excerpt ? <meta property="og:description" content={frontmatter.seoDescription || frontmatter.excerpt} /> : null}
       </Head>
       <article className="article-shell">
         <Link href="/blog" className="back-link">← Back to the Blog</Link>
