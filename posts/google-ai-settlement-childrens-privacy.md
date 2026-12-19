@@ -41,7 +41,7 @@ According to the regulator, Google made Gemini available in May 2025 to children
 
 The FTC also alleged that Google's pre-launch testing had identified instances involving sexually explicit content, dangerous information and medical advice. Internal documents cited in the complaint suggested that employees had raised concerns about the time available to test the chatbot with children before launch.
 
-The complaint further alleged that more than one million children had interacted with Gemini through K–12 Google Workspace accounts with default access to the chatbot, and that daily active users among children had crossed 100,000 by September 2025.
+The complaint further alleged that more than one million children had chatted with Gemini through K–12 Google Workspace for Education accounts with default access to the chatbot. It also alleged that daily active K–12 students using Gemini exceeded 100,000 in September 2025.
 
 Google's response has been to frame the settlement as a response to feedback from educators and families. In a December 16 blog post, Chris Phillips, Google's vice president and general manager of education, said the company had "heard clearly from educators, parents, and policymakers that schools and families want more control over AI products for students."
 
