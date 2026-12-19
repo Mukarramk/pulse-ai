@@ -27,6 +27,8 @@ In February 2024 tribunal member Christopher Rivers rejected all three. He calle
 
 He also found that Air Canada did not take reasonable care to ensure its chatbot was accurate, and saw no reason a customer should know which section of a website to trust. Air Canada was ordered to pay Moffatt $812, the difference between what he paid and the bereavement rate. Reports say the airline would comply.
 
+This is the second piece in our On the Job series. The first looked at [Klarna's reversal on AI customer service](/deep-dives/klarna-ai-customer-service-reversal).
+
 ## What to take from it
 
 - **The chatbot speaks for the company.** Whatever an assistant tells a customer is the company's statement, and a tribunal may hold the company to it.

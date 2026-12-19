@@ -27,6 +27,8 @@ The bank had said its AI agents were reducing call volumes for human workers. Th
 
 CBA began testing a generative AI chatbot, Hey CommBank, in late 2024. American Banker reports that the bank credited generative AI with a 40 percent reduction in call-centre wait times through its AI messaging app. The bank had about 2,400 contact-centre staff.
 
+Earlier in the series: [Klarna hired humans again](/deep-dives/klarna-ai-customer-service-reversal) and [Air Canada's chatbot ruling](/deep-dives/air-canada-chatbot-refund-ruling).
+
 ## What to take from it
 
 - **Check the claim before the cut.** The bank's own explanation was that its assessment missed relevant considerations. Test an AI's real effect on workload before acting on it.
