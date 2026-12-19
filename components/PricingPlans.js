@@ -72,7 +72,7 @@ export default function PricingPlans({ userEmail: emailProp = '' }) {
 
   return (
     <>
-      <p className="canva-plan-region">Prices in Indian rupees (₹)</p>
+      <p className="canva-plan-region">Prices in Indian rupees (₹). Cards issued outside India are charged in rupees and converted by your bank.</p>
       <div className="canva-plan-grid">
         <FreeCard />
         <ProCard label="Monthly" price="₹199" unit="/month" note="Billed monthly after the 30-day trial" planType="monthly" userEmail={userEmail} />
