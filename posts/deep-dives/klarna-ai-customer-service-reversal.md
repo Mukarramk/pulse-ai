@@ -1,6 +1,6 @@
 ---
-title: "Klarna’s AI Customer Service Reversal: Why Humans Still Matter"
-seoTitle: "Klarna’s AI Customer Service Reversal: The Human Lesson | PulseAI"
+title: "Klarna’s AI Customer Service Strategy: Why Humans Still Matter"
+seoTitle: "Klarna AI Customer Service: Why Humans Still Matter | PulseAI"
 seoDescription: "Klarna did not abandon AI. Its 2025–26 shift shows why automation needs human escalation, quality metrics and a service model built around outcomes."
 date: "2026-12-19"
 dateModified: "2026-12-19"
@@ -14,7 +14,7 @@ series: "On the Job"
 premium: true
 ---
 
-Klarna’s customer-service story is usually told as a dramatic reversal. In 2024, the buy-now-pay-later company celebrated an AI assistant that it said could do the work of 700 customer-service agents. In 2025, its chief executive acknowledged that the company had put too much emphasis on cost and that the quality of AI-led support had suffered. Human support returned to the conversation.
+Klarna’s customer-service story is often framed as a dramatic reversal. In 2024, the buy-now-pay-later company celebrated an AI assistant that it said could do the work of 700 customer-service agents. In 2025, its chief executive acknowledged that the company had put too much emphasis on cost and that the quality of AI-led support had suffered. Human support returned to the conversation.
 
 That is an important story. It is not the whole story.
 
