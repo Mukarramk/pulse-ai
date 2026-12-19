@@ -6,7 +6,7 @@ date: "2026-12-19"
 dateModified: "2026-12-19"
 author: "PulseAI Editorial Desk"
 excerpt: "Google's agreement with US regulators puts children's privacy, parental consent and the future of AI in education under the spotlight. But the debate reaches far beyond one technology company."
-method: "Research-based analysis. Primary sources: US Federal Trade Commission filings, Google's official blog post, and published reporting from Reuters, AP, The New York Times and The Times of India, checked December 2026. The FTC case remains pending and the proposed order requires court approval."
+method: "Research-based analysis. Primary sources: US Federal Trade Commission filings and Google's official blog post, supplemented by Reuters and Associated Press reporting, checked December 2026. The FTC case remains pending and the stipulated order requires court approval."
 ---
 
 *Google's agreement with US regulators puts children's privacy, parental consent and the future of AI in education under the spotlight. But the debate reaches far beyond one technology company.*
@@ -144,6 +144,6 @@ It may be whether the people responsible for children's learning still have the 
 3. [Google — Providing schools and parents controls for AI products (December 16, 2026)](https://blog.google/products-and-platforms/products/education/ai-products-controls/)
 4. [Reuters — Google to pay $1 billion and let schools opt out of AI mode (December 16, 2026)](https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/)
 5. [Associated Press — Google says it will let schools turn off its AI features (December 16, 2026)](https://apnews.com/article/39f1e77e7fe235b8b00e10af06ef8b27)
-6. [Gazette of India — DPDP Act commencement notification, G.S.R. 843(E) (November 13, 2025)](https://protectdata.in/legal-texts/dpdp-commencement-notification-gsr-843e.pdf)
+6. [Gazette of India — DPDP Act commencement notification, G.S.R. 843(E) (November 13, 2025; PDF copy)](https://protectdata.in/legal-texts/dpdp-commencement-notification-gsr-843e.pdf)
 
-*Editorial note: The FTC's claims are allegations addressed by a proposed settlement. The case status and court approval should be checked again before publication if the legal position has changed. Research figures are attributed to their respective organisations and reflect their survey populations and methodologies.*
+*Editorial note: The FTC complaint contains allegations; the stipulated order remains subject to court approval. This article reflects the case status as of December 19, 2026.*
