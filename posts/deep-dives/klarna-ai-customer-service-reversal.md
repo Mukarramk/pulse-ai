@@ -4,6 +4,8 @@ date: "2026-12-19"
 author: "Mukarram"
 excerpt: "The fintech said its AI did the work of 700 agents. Just over a year later its CEO said the strategy was not the right path. What happened, and what a team should take from it."
 series: "On the Job"
+seoTitle: "Why Klarna hired humans back after AI support — PulseAI"
+seoDescription: "Klarna said its AI did the work of 700 agents, then its CEO said the strategy was not the right path. What happened and what teams should learn."
 premium: true
 ---
 
