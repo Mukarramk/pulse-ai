@@ -4,6 +4,8 @@ date: "2026-12-22"
 author: "Mukarram"
 excerpt: "A tribunal in British Columbia rejected the argument that a chatbot is responsible for its own words. What the ruling means for any company that puts an AI assistant in front of customers."
 series: "On the Job"
+seoTitle: "Air Canada chatbot ruling: what it means — PulseAI"
+seoDescription: "A tribunal held Air Canada responsible for wrong refund advice from its chatbot. What the Moffatt ruling means for companies using AI assistants."
 premium: true
 ---
 

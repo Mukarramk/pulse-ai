@@ -4,6 +4,8 @@ date: "2026-12-29"
 author: "Mukarram"
 excerpt: "Australia's largest bank said its initial assessment missed relevant business considerations. What the reversal shows about how AI job cuts get decided."
 series: "On the Job"
+seoTitle: "Commonwealth Bank reverses AI job cuts — PulseAI"
+seoDescription: "Commonwealth Bank dropped plans to replace 45 call-centre roles with an AI voice bot. What the bank and the union said, and what to learn."
 premium: true
 ---
 
