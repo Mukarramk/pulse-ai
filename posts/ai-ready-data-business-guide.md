@@ -36,10 +36,9 @@ AI-ready data therefore needs to be reliable and accessible, but also contextual
 
 ## The five foundations of trustworthy AI data
 
-<figure>
-  <img src="/images/trusted-data-fabric.jpeg" alt="Enterprise documents, structured records, images, spatial information, digital twins, simulation and workflow data connected through a governed trusted data fabric to AI applications and business outcomes." />
-  <figcaption>A trustworthy AI foundation connects business information with context, authority, lineage, quality and access controls.</figcaption>
-</figure>
+![Enterprise documents, structured records, images, spatial information, digital twins, simulation and workflow data connected through a governed trusted data fabric to AI applications and business outcomes.](/images/trusted-data-fabric.jpeg)
+
+* A trustworthy AI foundation connects business information with context, authority, lineage, quality and access controls.*
 
 There is no single database or product that makes an organisation AI-ready. The work is a combination of data management, architecture, governance and operational discipline. Five foundations are a practical place to begin.
 
