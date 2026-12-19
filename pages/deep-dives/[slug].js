@@ -124,7 +124,7 @@ export async function getServerSideProps({ params, req, res }) {
       .filter(f => f.endsWith('.md') && f !== `${params.slug}.md`)
       .map(f => ({ slug: f.replace('.md', ''), ...matter(fs.readFileSync(path.join(dir, f), 'utf8')).data }))
       .filter(p => p.series === data.series)
-      .sort((a, b) => new Date(b.date) - new Date(a.date))
+      .sort((a, b) => (a.seriesEpisode || 999) - (b.seriesEpisode || 999))
       .slice(0, 5)
       .map(p => ({ slug: p.slug, title: p.title, date: p.date }))
   }

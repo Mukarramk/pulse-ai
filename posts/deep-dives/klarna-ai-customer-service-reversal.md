@@ -11,6 +11,7 @@ publicSummary: |
 
   In its 2025 annual filing, Klarna said its AI assistant handled 80% of customer-service chats and generated about $59 million in savings during the year. Those are company-reported figures. The strategic question is no longer whether AI can handle routine conversations; it is how companies decide which problems should stay automated, when a person should take over, and whether the whole service journey is actually getting better.
 series: "On the Job"
+seriesEpisode: 1
 premium: true
 ---
 
