@@ -9,6 +9,8 @@ excerpt: "Google's agreement with US regulators puts children's privacy, parenta
 method: "Research-based analysis. Primary sources: US Federal Trade Commission filings and Google's official blog post, supplemented by Reuters and Associated Press reporting, checked December 2026. The FTC case remains pending and the stipulated order requires court approval."
 ---
 
+![Student using an AI assistant in a classroom](/images/google-ai-settlement-classroom.webp)
+
 *Google's agreement with US regulators puts children's privacy, parental consent and the future of AI in education under the spotlight. But the debate reaches far beyond one technology company.*
 
 Artificial intelligence is finding its way into classrooms faster than many schools can decide how they want to use it.
