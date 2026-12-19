@@ -1,13 +1,11 @@
 ---
 title: "Klarna bet on AI customer service, then hired humans again"
-date: "2026-12-22"
+date: "2026-12-19"
 author: "Mukarram"
-excerpt: "The fintech said its AI did the work of 700 agents. A year later its CEO said the strategy was not the right path. What happened, and what a team should take from it."
+excerpt: "The fintech said its AI did the work of 700 agents. Just over a year later its CEO said the strategy was not the right path. What happened, and what a team should take from it."
 series: "On the Job"
 premium: true
 ---
-
-DRAFT. Every fact below comes from the sources listed at the end. Check each link and the figures again before publishing.
 
 In February 2024, Klarna said its AI assistant could do the work of 700 customer service agents. Within a month of launch it had handled about 2.3 million conversations, 75 percent of all customer chats, in more than 35 languages.
 
@@ -39,5 +37,5 @@ The sources give no figures for how much Klarna saved or how much quality droppe
 
 ## Sources
 
-- Entrepreneur, 9 May 2025: https://www.entrepreneur.com/business-news/klarna-ceo-reverses-course-by-hiring-more-humans-not-ai/491396
-- Bloomberg, 8 May 2025: https://www.bloomberg.com/news/articles/2025-05-08/klarna-turns-from-ai-to-real-person-customer-service
+- [Entrepreneur, 9 May 2025](https://www.entrepreneur.com/business-news/klarna-ceo-reverses-course-by-hiring-more-humans-not-ai/491396)
+- [Bloomberg, 8 May 2025](https://www.bloomberg.com/news/articles/2025-05-08/klarna-turns-from-ai-to-real-person-customer-service)
