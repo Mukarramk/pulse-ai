@@ -8,7 +8,7 @@ import SiteChrome from '../../components/SiteChrome'
 import { getPremiumSession } from '../../lib/session'
 import { formatDate, readingMinutes, outline } from '../../lib/format'
 
-export default function DeepDive({ frontmatter, content, isPremium, minutes, headings, slug }) {
+export default function DeepDive({ frontmatter, content, isPremium, minutes, headings, slug, related }) {
   const seoTitle = frontmatter.seoTitle || `${frontmatter.title} — PulseAI`
   const seoDescription = frontmatter.seoDescription || frontmatter.excerpt || 'An in-depth PulseAI analysis.'
   const canonicalUrl = `https://www.pulseaibrief.com/deep-dives/${slug}`
@@ -29,7 +29,7 @@ export default function DeepDive({ frontmatter, content, isPremium, minutes, hea
       <article className="article-shell">
         <Link href="/deep-dives" className="back-link">← All Deep Dives</Link>
         <div className="category-badge" style={{ marginTop: '22px', background: '#fef3c7', color: '#92400e' }}>
-          {isPremium ? 'Deep Dive · Pro' : 'Deep Dive · Member access'}
+          {frontmatter.series ? `${frontmatter.series} · ` : ''}{isPremium ? 'Deep Dive · Pro' : 'Deep Dive · Member access'}
         </div>
         <h1 className="article-title">{frontmatter.title}</h1>
         <p className="meta" style={{ fontSize: '14px', marginBottom: '24px' }}>
@@ -56,6 +56,19 @@ export default function DeepDive({ frontmatter, content, isPremium, minutes, hea
             </div>
           </section>
         )}
+        {related && related.length > 0 && (
+          <aside className="series-more" aria-labelledby="series-more-heading">
+            <h2 id="series-more-heading">More from {frontmatter.series}</h2>
+            <ul>
+              {related.map(r => (
+                <li key={r.slug}>
+                  <Link href={`/deep-dives/${r.slug}`}>{r.title}</Link>
+                  <span className="meta"> · {formatDate(r.date)}</span>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        )}
       </article>
     </SiteChrome>
   )
@@ -69,12 +82,25 @@ export async function getServerSideProps({ params, req, res }) {
   if (!fs.existsSync(filePath)) return { notFound: true }
   const { data, content } = matter(fs.readFileSync(filePath, 'utf8'))
   const { isPremium } = await getPremiumSession(req)
+  // Other pieces in the same series: titles and dates only, never body text.
+  let related = []
+  if (data.series) {
+    const dir = path.join(process.cwd(), 'posts', 'deep-dives')
+    related = fs.readdirSync(dir)
+      .filter(f => f.endsWith('.md') && f !== `${params.slug}.md`)
+      .map(f => ({ slug: f.replace('.md', ''), ...matter(fs.readFileSync(path.join(dir, f), 'utf8')).data }))
+      .filter(p => p.series === data.series)
+      .sort((a, b) => new Date(b.date) - new Date(a.date))
+      .slice(0, 5)
+      .map(p => ({ slug: p.slug, title: p.title, date: p.date }))
+  }
   return {
     props: {
       frontmatter: JSON.parse(JSON.stringify(data)),
       content: isPremium ? content : null,
       isPremium,
       slug: params.slug,
+      related: JSON.parse(JSON.stringify(related)),
       minutes: readingMinutes(content),
       // Section titles only, never body text, so non-members see what the piece covers.
       headings: isPremium ? [] : outline(content),

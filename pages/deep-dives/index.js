@@ -25,7 +25,7 @@ export default function DeepDivesIndex({ posts }) {
           <div className="grid">
             {posts.map(post => (
               <article className="card" key={post.slug}>
-                <div className="category-badge" style={{ background: '#fef3c7', color: '#92400e' }}>PulseAI Pro · Deep Dive</div>
+                <div className="category-badge" style={{ background: '#fef3c7', color: '#92400e' }}>{post.series ? `${post.series} · Deep Dive` : 'PulseAI Pro · Deep Dive'}</div>
                 <h2 className="card-title"><Link href={`/deep-dives/${post.slug}`}>{post.title}</Link></h2>
                 <p className="meta">{formatDate(post.date)}{post.author ? ` · By ${post.author}` : ''}</p>
                 {post.excerpt ? <p className="summary">{post.excerpt}</p> : null}

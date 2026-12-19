@@ -1506,3 +1506,10 @@ a.page-button:hover {
   .interview-featured-image { aspect-ratio: 16 / 9; }
   .interview-filters { grid-template-columns: 1fr; }
 }
+
+/* Deep Dive series */
+.series-more { margin: 48px 0 0; padding-top: 24px; border-top: 1px solid #E2DFD7; }
+.series-more h2 { font-family: var(--serif); font-size: 20px; margin: 0 0 12px; }
+.series-more ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.series-more a { color: #111; font-weight: 600; text-decoration: none; }
+.series-more a:hover { color: #B91C1C; }
