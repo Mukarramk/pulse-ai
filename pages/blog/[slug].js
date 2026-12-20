@@ -37,6 +37,7 @@ export default function BlogPost({ frontmatter, content, slug }) {
         <meta property="og:description" content={seoDescription} />
         <meta property="og:url" content={canonicalUrl} />
         {imageUrl ? <meta property="og:image" content={imageUrl} /> : null}
+        {imageUrl && frontmatter.imageAlt ? <meta property="og:image:alt" content={frontmatter.imageAlt} /> : null}
         <meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} />
         <meta name="twitter:title" content={seoTitle} />
         <meta name="twitter:description" content={seoDescription} />
