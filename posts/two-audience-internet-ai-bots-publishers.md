@@ -12,7 +12,6 @@ imageAlt: "Commuters using phones and laptops on a train, connected by glowing d
 imageCaption: "The web increasingly serves two audiences: people browsing directly and machines retrieving information on their behalf."
 ---
 
-![Commuters using phones and laptops on a train, connected by glowing data streams to rows of server racks.](/images/two-audience-internet-machine-consumers.png)
 
 *AI bots are changing how the internet is accessed, searched and monetised. The bigger question is whether the businesses and creators producing its information will continue to benefit from the value they create.*
 
