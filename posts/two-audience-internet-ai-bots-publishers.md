@@ -360,4 +360,11 @@ That is the challenge of the two-audience internet. And it is a challenge the te
 
 *PulseAI examines the technologies reshaping business, society and the digital economy. This feature is an original editorial analysis based on publicly available research and industry developments.*
 
-**PulseAI Editorial Desk**\n\n## Sources and further reading\n\n- [Cloudflare Radar: 2026 Year in Review](https://blog.cloudflare.com/radar-2026-year-in-review/) — network traffic and bot composition data.\n- [Reach plc: Half Year Results 2026](https://www.lse.co.uk/rns/reach-plc-half-year-report-k5e3wuj0wc7irxi.html) — referral, page-view and digital revenue figures.\n- [Google Search Central: Controls for generative AI use](https://developers.google.com/search/docs/fundamentals/gen-ai-controls) — distinctions between Search generative AI controls, Google-Extended and noindex.\n- [Cloudflare: Pay Per Use](https://blog.cloudflare.com/pay-per-use/) — the beta programme for paid downstream use of publisher content.\n
+**PulseAI Editorial Desk**
+
+## Sources and further reading
+
+- [Cloudflare Radar: 2026 Year in Review](https://blog.cloudflare.com/radar-2026-year-in-review/) — network traffic and bot composition data.
+- [Reach plc: Half Year Results 2026](https://www.lse.co.uk/rns/reach-plc-half-year-report-k5e3wuj0wc7irxi.html) — referral, page-view and digital revenue figures.
+- [Google Search Central: Controls for generative AI use](https://developers.google.com/search/docs/fundamentals/gen-ai-controls) — distinctions between Search generative AI controls, Google-Extended and noindex.
+- [Cloudflare: Pay Per Use](https://blog.cloudflare.com/pay-per-use/) — the beta programme for paid downstream use of publisher content.
