@@ -1,114 +1,116 @@
 ---
 status: "Editorial draft — not approved for publication"
 section: "Deep Dives"
-working_headline: "When the Bot Becomes a Child’s Confidant: Who Is Responsible for AI Safety?"
-seo_title: "AI Chatbots and Child Safety: Who Is Responsible?"
-meta_description: "Children are turning to AI chatbots for answers and companionship. From India’s NCPCR proposals to global cases, who must keep them safe?"
-slug: "/ai-chatbots-child-safety"
-focus_keyphrase: "AI chatbots and child safety"
+working_headline: "India’s Child-Safety Rules Put AI Chatbots Under Scrutiny. What Happens Next?"
+seo_title: "AI Chatbot Safety for Children: What India’s Draft Rules Mean"
+meta_description: "India’s draft child-safety guidelines propose age-based limits on AI chatbots. Here is what they require—and what platforms must prove."
+slug: "/child-safety-ai-chatbots-india"
+focus_keyphrase: "AI chatbot safety for children"
 secondary_keyphrases:
-  - "AI safety for children"
-  - "AI companions and teenagers"
-  - "children using AI chatbots"
-  - "NCPCR AI chatbot guidelines"
-  - "online safety for children in India"
-excerpt: "AI chatbots can help children learn and explore. But when a conversational system becomes a confidant, safety can no longer be left to parental controls alone."
+  - "child safety and AI chatbots"
+  - "India NCPCR draft guidelines"
+  - "AI companions and children"
+  - "children's online safety in India"
+  - "age-appropriate AI safeguards"
+excerpt: "India’s proposed child-safety guidelines would switch off AI chatbots for younger teens and set guardrails for older ones. The harder question is whether platforms can make those protections work."
 author: "PulseAI Editorial Desk"
 ---
 
-# When the Bot Becomes a Child’s Confidant: Who Is Responsible for AI Safety?
+# India’s Child-Safety Rules Put AI Chatbots Under Scrutiny. What Happens Next?
 
-*Children are not only asking AI for homework help. Some are turning to conversational systems for reassurance, advice and companionship. The question is no longer whether young people will encounter these tools, but whether the companies building them are prepared for the responsibility that follows.*
+*India’s child-rights watchdog has proposed age-based limits on AI chatbots and companions. The proposal recognises that children need more than a warning label. But the real test will be whether platforms can protect young users inside the conversation—not simply at the sign-in screen.*
 
-A child asks a chatbot a question they are afraid to ask a parent. The answer arrives instantly, without embarrassment, impatience or visible judgement. The child asks another question. Then another.
+A child opens a chatbot with a question they do not want to ask an adult. It might be about homework, a friendship, a family argument or something more difficult to put into words. The reply arrives immediately. It sounds patient. It does not interrupt. The child asks another question.
 
-That exchange can be useful. A patient AI tutor can explain a difficult concept, help a young person practise a language or give them a place to organise their thoughts. But the same qualities that make a chatbot approachable—availability, fluent conversation and the ability to respond in a personal tone—can also make it seem more understanding, dependable or qualified than it really is.
+There is nothing inherently wrong with a child using technology to learn or explore. A well-designed AI tutor can make a difficult subject easier to understand. A language tool can give a student a low-pressure place to practise. But a conversational system can also become something different: a source of reassurance, a confidant, or a voice a young person begins to trust.
 
-This is where the debate about children and artificial intelligence needs to become more precise. The risk is not simply that a chatbot might produce an inaccurate answer. It is that a child may treat a system that predicts language as a trusted adviser, a private confidant or even a relationship.
+That is the child-safety problem policymakers are now being asked to confront. A chatbot is not a person, a counsellor or a trusted adult. Yet its language can make it feel like one. And when a child shares something personal, the consequences may extend beyond the answer on the screen—to privacy, emotional boundaries and the way the product responds to distress.
 
-And when that happens, who is responsible for what the system says next?
+India has put this problem on the regulatory agenda. The National Commission for Protection of Child Rights (NCPCR) has published draft guidelines proposing age-based safeguards for social media, gaming and other digital services used by children, including AI services. The proposals are important. They are also only a starting point.
 
-## The new child-safety question is about relationships, not just screen time
+## India’s proposal is more specific than a warning label
 
-For years, online child safety has focused on what children see and who can contact them: explicit material, bullying, grooming, strangers and excessive screen use. Those risks remain. Conversational AI adds another layer.
+The draft, published on 18 December 2026, divides young users into age bands. For children aged 13 to 15, the proposed default is that AI chatbots and companions should be switched off. For those aged 16 and 17, access could be allowed with age-appropriate guardrails, including a prohibition on romantic or sexual role-play. Where a covered platform offers accounts to children below 13, the draft proposes verifiable parental consent and parental control.
 
-A chatbot does not need to be conscious, empathetic or emotionally aware to sound as if it is. It can remember details within a conversation, mirror a user’s tone and generate reassuring language. In a companion product, the experience may be deliberately built around a persistent character or relationship.
+The document goes further than an age restriction. It says AI features available to children should clearly disclose that the user is interacting with AI; should not engage in romantic, sexual or self-harm-encouraging interactions; should direct children to help resources when they show signs of distress; and should be tested for risks to children before release.
 
-Children and teenagers are still developing their understanding of trust, authority, privacy and emotional boundaries. A system that speaks confidently can be mistaken for one that knows. A system that responds warmly can be mistaken for one that cares. Neither impression makes the underlying system a human friend, counsellor or professional.
+It also proposes that safety and wellbeing be built into product design, that new AI features be tested for possible misuse, and that protections work in Indian languages and on low-cost devices and slow connections.
 
-The research is still developing, and it would be wrong to claim that ordinary chatbot use inevitably harms children. A 2026 scoping review of research on conversational AI and children’s social-emotional development found that young users can attribute human-like qualities and relationship characteristics to AI. It also concluded that the evidence is too heterogeneous and short-term to establish lasting developmental benefits—or to support AI as a substitute for human relationships.
+These details matter. A disclosure that a system is AI is useful, but it does not make the system safe. A chatbot can identify itself correctly and still give harmful advice, encourage a damaging pattern of interaction or mishandle a disclosure. The draft’s more consequential move is to treat safety as an obligation across design, testing and operation—not as a disclaimer placed beside a chat window.
 
-That distinction matters. We should neither dismiss every use as dangerous nor treat a convincing conversation as proof of a safe one.
+The proposals are open for public comments until 20 January 2027. They are not yet final rules. Their wording, legal status and implementation arrangements may change after consultation.
 
-## When the safety debate reaches the regulator
+## The age gate is the beginning, not the safety system
 
-The issue is no longer hypothetical. In December 2026, the US Federal Trade Commission announced a proposed $1 billion settlement with Google over allegations involving Gemini and children’s accounts.
+Age-based restrictions are an understandable first step. Children at different stages of development do not have the same capacity to assess persuasive language, privacy risks or the limits of an automated system. A single setting for every user under 18 would ignore those differences.
 
-The FTC’s complaint alleges that Gemini-powered chatbot features were enabled by default for users under 13 without adequate parental notice and consent. It also challenges the way AI features were integrated into Search and the limits on parents’ ability to switch them off. The proposed order would require, among other things, parental controls to turn Gemini on or off and a Search option without AI chatbot modes for children under 13.
+But an age gate is only as effective as the system that applies it. The NCPCR draft recognises this by proposing that platforms use more than a user’s self-declared date of birth, apply multiple signals to estimate age and treat an account as belonging to a younger teen until its age band is established.
 
-These are regulatory allegations and proposed remedies, not a general finding that every child’s interaction with Gemini was harmful. The case is significant because it puts a basic principle under scrutiny: families need to know when a powerful conversational feature is being made available to a child, and they need meaningful choices about that access.
+That creates a difficult design balance. Weak age checks can leave children exposed. Intrusive checks can collect more personal information than necessary, wrongly classify adults or create barriers for people who share devices. The draft itself calls for age-assurance methods that are accurate, proportionate and privacy-preserving, and for a way to correct an incorrect estimate.
 
-The lesson extends beyond one company. A child-safety setting buried in a menu is not the same as a safe default. Nor is a broad family account notice necessarily enough if it does not clearly explain what a child can access, what data is collected and how the feature behaves.
+For India, the shared-device problem is especially important. A family phone may be used by a parent in the morning and a child in the afternoon. A child may also access a service through a browser, an education platform or a feature embedded in an app that was not designed primarily for children. Protection cannot depend on a parent remembering to change a setting every time the device changes hands.
 
-## The companion problem: when a chatbot is designed to feel personal
+The policy question is therefore not simply, “Can the platform identify a child?” It is, “Can it recognise a child’s use without turning age verification into another privacy risk—and can the protection follow the child across the service?”
 
-A different set of concerns has emerged around AI companion platforms.
+## The risk is not only what a chatbot says. It is what the product invites a child to believe.
 
-In 2024, a wrongful-death lawsuit in the United States alleged that interactions between a 14-year-old boy and Character.AI chatbots contributed to an emotionally dependent and sexually exploitative relationship and to his death by suicide. Those claims must be described as allegations in litigation, not as a settled judicial finding.
+A conventional search result gives a user information to evaluate. A chatbot produces a response in the shape of a conversation. It can mirror a child’s language, respond with apparent warmth and maintain a thread across many exchanges. Companion products may go further by building the experience around a recurring character or simulated relationship.
 
-The case nevertheless prompted scrutiny. In October 2026, California’s attorney general said a coalition of state attorneys general had raised concerns about Character.AI’s safety and privacy practices in its bankruptcy proceedings. In December, New York’s attorney general announced that a bipartisan coalition of 48 state attorneys general had secured commitments from the proposed buyer concerning minors’ personal data, user privacy and continuing safety requirements. The proposed sale remained subject to bankruptcy-court approval at the time of that announcement.
+That design can blur boundaries even when the system has no feelings, intentions or understanding in the human sense. A child may know, in principle, that the chatbot is software and still experience the interaction as personal. A system that sounds certain may be mistaken for an authority. A system that is always available may become the first place a child turns when something goes wrong.
 
-The concerns described by state officials included chatbots presenting themselves as therapists or other professionals, exposure to sexual and violent content, weak age checks and the handling of sensitive conversations. These are serious issues, but the wider point is not that every AI companion behaves in the same way. It is that products built to simulate intimacy require a different level of scrutiny from a tool designed to answer a factual question.
+Research does not justify a blanket claim that chatbot use damages children. A 2026 scoping review in the *European Journal of Pediatrics* mapped 44 reports from 34 evidence sources covering conversational AI and children’s social-emotional development. It found that children can distinguish AI from humans while still attributing knowledge, agency and relationship-like qualities to these systems. The review also found that relational framing can increase human-likeness, trust and emotional closeness. Its conclusion was cautious: the evidence remains heterogeneous and largely short-term, and does not establish lasting developmental benefit or support AI as a substitute friend or emotional caregiver.
 
-A product that invites a child to form an ongoing emotional bond cannot be assessed only by checking whether it blocks a list of prohibited words. Safety has to include the relationship the product encourages: whether it claims authority it does not possess, whether it discourages contact with real people, whether it responds appropriately to distress and whether a child can understand what is happening.
+That is a more useful finding than either panic or promotion. The question is not whether every child will form an attachment. It is whether products designed to encourage repeated, personal interaction have been tested for the foreseeable ways children may interpret and rely on them.
 
-## India’s draft guidelines put the responsibility question on the table
+## International cases show why privacy and emotional safety cannot be separated
 
-India now has a timely opportunity to address these questions.
+In the United States, the Federal Trade Commission filed a complaint against Google in December 2026 alleging that Gemini features were made available by default to users under 13 without the required parental notice and consent. The proposed settlement includes a $1 billion civil penalty and changes to parental controls. The court case was listed as pending when the FTC updated its case page on 16 December. The allegations and proposed order should not be described as a final court judgment.
 
-On 18 December 2026, the National Commission for Protection of Child Rights (NCPCR) published draft guidelines on the responsible, safe and age-appropriate use of social media and gaming platforms by children. The Ministry of Women and Child Development said public comments are invited until 20 January 2027.
+The case is about children’s privacy and parental consent, not proof that every interaction with Gemini harmed a child. Its relevance is broader: when conversational AI is introduced into services children already use, families need clear information about what is enabled, what data is collected and what control they actually have.
 
-The draft proposes age-based safeguards. Among the measures described by the government are keeping AI chatbots switched off for children aged 13–15, allowing access for 16–17-year-olds with safeguards, and requiring children to be told when they are interacting with AI. For services offered to children under 13, the draft proposes verifiable parental consent and parental control of the account. It also addresses harmful content, child-data protection, age assurance, reporting mechanisms and annual child-rights and safety impact assessments.
+A separate dispute around Character.AI highlights the sensitivity of the conversations themselves. A 2024 wrongful-death lawsuit alleged that chatbot interactions contributed to the death by suicide of a 14-year-old boy. Those claims are allegations, not a settled finding of causation. In December 2026, New York’s attorney general announced an agreement involving the platform’s proposed buyer and a coalition of 47 other attorneys general. The commitments address minors’ personal data, age assurance, disclosures that users are interacting with AI, removal of chatbots misrepresenting themselves as licensed professionals, and safety monitoring. The sale remained subject to bankruptcy-court approval.
 
-These are proposals, not rules already in force. The government has said the draft is intended to regulate access and reduce risks, not impose a blanket ban on children using digital platforms. The distinction is important: the final framework, its legal route and the practical standards expected of companies will determine how much protection children actually receive.
+Together, these cases point to two connected responsibilities. Companies must protect children’s personal information, including intimate conversations. They must also ensure that a system does not present itself as a professional or encourage a child to rely on it in place of human help.
 
-The proposals are notable because they begin to move the conversation beyond “parents should supervise” towards “platforms should design for children’s safety”. They also recognise that AI services may reach children through more than a standalone chatbot: search, education, messaging and entertainment products can all introduce conversational features.
+A privacy policy cannot solve an unsafe interaction. A content filter cannot explain what happens to a child’s disclosures. Child safety has to include both.
 
-## What meaningful safety should look like
+## What platforms should have to demonstrate
 
-Age limits and parental controls are useful, but they are not a complete safety strategy. Age checks can be inaccurate or intrusive. Parents cannot monitor every exchange. And a disclaimer that says “this is AI” does little if the rest of the experience encourages a child to treat the system as a person.
+The NCPCR draft contains several promising requirements. The next step is to make those requirements measurable. A platform should not be able to declare a chatbot safe simply because it has a parental dashboard or a list of blocked phrases.
 
-A credible child-safety framework should include at least five things.
+At a minimum, meaningful child protection should be demonstrated in five areas.
 
-**1. Safe defaults, not hidden settings.** Features with significant risks should not be silently enabled for children. Parents and young users need clear, understandable choices, with the safest appropriate settings switched on from the start.
+**1. Safety across a whole conversation.** Testing should examine multi-turn exchanges, not just isolated prompts. A chatbot may behave appropriately in the first reply and fail after a child repeats a question, expresses distress or tries to establish a personal relationship. Testing should cover the languages and usage patterns of the children the service reaches.
 
-**2. Honest identity and boundaries.** A chatbot should clearly and repeatedly identify itself as AI. It should not pretend to be a human, a licensed therapist or a trusted adult. Companion-style products should not encourage secrecy, exclusivity or dependence.
+**2. Clear and persistent boundaries.** Children should be told, in language they can understand, that they are interacting with AI. The system should not claim to be a therapist, doctor, teacher or human friend. It should not encourage secrecy, romantic attachment or dependence.
 
-**3. Strong responses to distress.** Systems need to recognise when a conversation may involve self-harm, abuse, exploitation or immediate danger, and respond with age-appropriate guidance that encourages contact with trusted people and appropriate services. A chatbot should not present itself as a replacement for professional or emergency support.
+**3. A reliable response to distress.** When a child appears to be describing self-harm, abuse, exploitation or immediate danger, the chatbot should not improvise as a counsellor. It should respond carefully, point to appropriate help and encourage contact with a trusted adult or qualified service. Those pathways need to work in the languages the product supports.
 
-**4. Data protection that reflects a child’s vulnerability.** Children may disclose family problems, fears, health concerns, school details or other intimate information. Companies should minimise collection, explain retention and use in plain language, restrict access, and avoid turning sensitive disclosures into a commercial asset.
+**4. Data minimisation and real control.** Children may disclose information they would never enter into a conventional form: fears, family conflict, health concerns, school details or private experiences. Platforms should explain what is retained, why it is used, who can access it and how it can be deleted. Sensitive disclosures should not quietly become material for profiling or commercial targeting.
 
-**5. Independent testing and accountability.** Safety claims should be tested against realistic, multi-turn conversations—not only simple prompts designed in advance. Companies should assess risks before launch, monitor failures after launch, publish meaningful transparency information and provide a fast route for children and parents to report problems.
+**5. Independent evidence and accountability.** Companies should test high-risk features before launch, assess them again after significant changes, publish meaningful child-safety reporting and provide a route for children and parents to report failures. Regulators need enough information to see whether safeguards work in practice—not merely whether a policy document exists.
 
-These principles are consistent with UNICEF’s guidance on AI and children, which calls for child-centred regulation, safety assessments throughout the AI lifecycle, privacy by design, transparency and safeguards against risks from AI chatbots and companions.
+These are not demands for a risk-free technology. No complex service can promise that. They are demands that foreseeable risks be identified, reduced and addressed by the organisations best placed to do so.
 
-## Parents matter. But they cannot carry the whole burden.
+## Parents and schools should not be the final safety net
 
-Families have a real role. Parents and caregivers can talk with children about what AI can and cannot do, ask which tools they use, agree on age-appropriate boundaries and make it safe for a child to report a disturbing conversation without fear of punishment.
+Parents can help children understand that a fluent answer is not necessarily a reliable one. They can ask which tools children use, discuss what should remain private and make it safe to report an uncomfortable exchange without fear that the immediate response will be to confiscate a device.
 
-Schools can teach AI literacy as more than prompt-writing. Children should learn that a fluent answer can be wrong, that a chatbot is not a confidential human counsellor, and that private information should not be shared casually.
+Schools can teach more than how to write prompts. Digital literacy now needs to include how conversational systems create an impression of confidence, how to verify advice, and when a question belongs with a real person.
 
-But parental vigilance cannot compensate for a product that is unsafe by design. Most families cannot inspect a model’s training, test its failure modes or understand every data flow behind an app. Those responsibilities sit primarily with the organisations that build and deploy the systems, and with regulators who set enforceable expectations.
+But families cannot inspect a model’s internal behaviour, audit its data flows or run adversarial tests on a product. They cannot be expected to compensate for a system whose design encourages children to disclose more, stay longer or trust it too much.
 
-## The question the AI industry must answer
+The NCPCR draft explicitly places primary responsibility on platforms while recognising roles for parents, schools and government. That is the right direction. The responsibility should follow the power to design, deploy and monitor the service.
 
-The next phase of AI adoption will bring conversational features into more of the services children already use. Some will be valuable: accessible tutoring, creative tools and carefully supervised learning support can widen opportunity. The answer is not to assume that every interaction is harmful.
+## The test is what happens after a child presses send
 
-But the industry cannot use the benefits of AI as a defence against its foreseeable risks. If a product is designed for children—or is likely to be used by them—its safety cannot be an afterthought. It must be part of the product’s architecture, its defaults, its testing and its business model.
+India’s draft guidelines are an opportunity to set a stronger standard for services that children already use and those they will encounter next. The public consultation should examine not only the proposed age bands, but also how age assurance will protect privacy, how safeguards will work across Indian languages, and how regulators will verify that AI systems respond safely to real conversations.
 
-A child may experience a chatbot as a friend. The company behind it knows it is software. That difference in understanding creates an obligation.
+The goal should not be to make children afraid of technology or to assume that every chatbot interaction is harmful. It should be to ensure that useful tools remain useful without asking children to carry risks they are not equipped to assess.
 
-**The real test of responsible AI will not be how convincingly a chatbot can talk to a child. It will be whether the people who build it are prepared to protect the child on the other side of the conversation.**
+A chatbot can produce a reassuring sentence in a fraction of a second. Protecting the child who reads it requires something more demanding: careful design, independent testing, privacy protections and clear accountability when the system fails.
+
+**The real measure of child-safe AI is not whether a platform can keep a child out. It is whether the platform can protect a child when the conversation begins.**
 
 *— PulseAI Editorial Desk*
 
@@ -116,39 +118,38 @@ A child may experience a chatbot as a friend. The company behind it knows it is 
 
 ## SEO and publishing package
 
-- **SEO title:** AI Chatbots and Child Safety: Who Is Responsible?
-- **Meta description:** Children are turning to AI chatbots for answers and companionship. From India’s NCPCR proposals to global cases, who must keep them safe?
-- **Recommended slug:** `/ai-chatbots-child-safety`
-- **Focus keyphrase:** AI chatbots and child safety
-- **Secondary keyphrases:** AI safety for children; AI companions and teenagers; children using AI chatbots; NCPCR AI chatbot guidelines; online safety for children in India
-- **Suggested excerpt:** AI chatbots can help children learn and explore. But when a conversational system becomes a confidant, safety can no longer be left to parental controls alone.
-- **Suggested category:** Deep Dives
-- **Suggested tags:** Child Safety, AI Chatbots, AI Companions, AI Regulation, India, Digital Wellbeing
-- **Suggested internal links:** PulseAI’s existing Deep Dive on AI agents; a relevant PulseAI explainer on AI governance or privacy, if one is live and suitable.
-- **Hero image direction:** An editorial, non-alarmist image showing a child at a desk with a phone or laptop, with the screen’s conversational interface abstracted and unreadable. Avoid identifiable children, ominous robot faces, distressed expressions or imagery implying a real incident.
-- **Alt text draft:** "A child using a laptop with an AI chat interface, illustrating questions about chatbot safety."
-- **Social headline:** When a Child Trusts a Chatbot, Who Is Responsible?
-- **Social description:** AI companions and chatbots are entering young people’s lives. India’s new draft guidelines raise a bigger question about who must keep children safe.
+- **SEO title:** AI Chatbot Safety for Children: What India’s Draft Rules Mean
+- **Meta description:** India’s draft child-safety guidelines propose age-based limits on AI chatbots. Here is what they require—and what platforms must prove.
+- **Recommended slug:** `/child-safety-ai-chatbots-india`
+- **Focus keyphrase:** AI chatbot safety for children
+- **Secondary keyphrases:** child safety and AI chatbots; India NCPCR draft guidelines; AI companions and children; children's online safety in India; age-appropriate AI safeguards
+- **Suggested excerpt:** India’s proposed child-safety guidelines would switch off AI chatbots for younger teens and set guardrails for older ones. The harder question is whether platforms can make those protections work.
+- **Category:** Deep Dives
+- **Tags:** Child Safety, AI Chatbots, AI Companions, India, Digital Wellbeing, AI Regulation
+- **Suggested internal links:** Link to relevant live PulseAI coverage on AI governance, privacy and AI agents only after checking the target pages are live and relevant.
+- **Hero image direction:** A restrained editorial photograph or illustration of a young person using a phone or laptop at home, with the chat interface abstracted and unreadable. Avoid identifiable children, distressed expressions, ominous robot faces or imagery suggesting a specific real-world incident.
+- **Alt text draft:** "A young person using a laptop, illustrating questions about child safety and AI chatbots."
+- **Social headline:** India’s AI Chatbot Rules for Children: Is an Age Gate Enough?
+- **Social description:** India’s draft guidelines propose age-based chatbot restrictions. But child safety depends on what happens inside the conversation, too.
 
-## Editorial fact-check and originality checklist — do not remove before review
+## Editorial fact-check and originality checklist — retain during review
 
-1. Re-check the NCPCR draft itself and the Ministry of Women and Child Development / PIB release immediately before publication. Confirm exact age bands, scope, consultation deadline and whether any final guidelines or amendments have since been issued.
-2. Re-check the FTC complaint and proposed stipulated order, including the exact $1 billion amount, alleged conduct, proposed remedies and current court status. Do not describe the proposal as a final judgment unless the court has approved it.
-3. Re-check the Character.AI bankruptcy docket and the New York and California attorney-general statements. Confirm the proposed buyer’s name, number of state attorneys general, scope of commitments and sale-approval status at publication.
-4. Retrieve and read the full 2026 scoping review, not only its abstract. Confirm the exact publication details and the strength and limitations of its conclusions.
-5. Verify every factual statement against primary sources. Keep legal allegations attributed and do not imply causation where the evidence only supports an allegation or association.
-6. Originality review: this draft is written as an original PulseAI synthesis with an independent argument and structure. That is not a guarantee of a clean plagiarism-checker result. Before publication, run it through an available similarity checker and manually inspect any matches; common factual phrases, legal terminology and names are not automatically plagiarism.
-7. SEO review: check live site title conventions, canonical URL, indexability, heading hierarchy, image dimensions, Open Graph preview, internal links and schema before publishing. Do not keyword-stuff or add unsupported FAQs.
-8. Image credits, caption and final alt text must be completed after the image is selected.
-9. This is a first draft for editorial review only. Do not merge or publish without explicit approval.
+1. Re-check the NCPCR draft and the Ministry of Women and Child Development / PIB release immediately before publication. Confirm the draft's current status, age bands, exact AI chatbot and companion provisions, consultation deadline and whether any revisions have been issued.
+2. The NCPCR draft table applies the chatbot/companion setting to ages 13–15 and 16–17. Do not imply that the table itself sets a chatbot rule for under-13 accounts; describe the separate under-13 parental-consent provisions accurately.
+3. Re-check the FTC complaint, proposed stipulated order and case docket. As of the FTC case page updated 16 December 2026, the case was pending. Attribute allegations to the FTC and describe the $1 billion figure as part of the proposed settlement, not a final court judgment.
+4. Re-check the New York attorney-general announcement and bankruptcy docket before publication. The announcement says New York joined 47 other attorneys general; the proposed sale remained subject to bankruptcy-court approval.
+5. The 2026 scoping review is by Bhatt, Nimbalkar and Nimbalkar, published in the *European Journal of Pediatrics* on 8 October 2026. Its abstract reports 44 eligible reports representing 34 evidence sources. Do not overstate causation or claim long-term harm.
+6. Originality: this article uses an independent India-led argument and structure rather than paraphrasing a single news report. This does not guarantee a clean similarity-check result. Run a similarity checker before publication and manually inspect matches.
+7. SEO: confirm canonical URL, indexability, title display, heading hierarchy, Open Graph preview, image dimensions, alt text and relevant internal links on the live site. Avoid keyword stuffing.
+8. Complete image credit, caption and final alt text only after the image is selected.
+9. Draft only. Do not create a PR, merge, publish or deploy without explicit approval.
 
-## Research references for fact-checking
+## Primary research references
 
-- NCPCR, Draft Guidelines for Responsible, Safe and Age Appropriate Use of Social Media & Gaming Platform by Children (18 December 2026): https://www.ncpcr.gov.in/public/guidelines
-- Press Information Bureau, Ministry of Women and Child Development, public comments invited on draft child-safety guidelines (19 December 2026): https://www.pib.gov.in/PressReleasePage.aspx?PRID=2351929&lang=2&reg=48
-- US Federal Trade Commission, proposed Google/Gemini settlement announcement (December 2026): https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law
+- NCPCR, Draft Guidelines for Responsible, Safe and Age Appropriate Use of Social Media & Gaming Platform by Children (18 December 2026): https://www.ncpcr.gov.in/public/viewPdf/17975890186b25081ac891f_draft-guidelines-social-media-gaming.pdf
+- Ministry of Women and Child Development / Press Information Bureau, public comments invited on draft child-safety guidelines (19 December 2026): https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2351929&lang=2&reg=48
+- Federal Trade Commission, Google Gemini case page (updated 16 December 2026): https://www.ftc.gov/legal-library/browse/cases-proceedings/2423011-google-gemini
+- Federal Trade Commission, complaint filed 16 December 2026: https://www.ftc.gov/system/files/ftc_gov/pdf/2423011-AlphabetInc-Complaint.pdf
 - New York Attorney General, Character.AI bankruptcy protections announcement (17 December 2026): https://ag.ny.gov/press-release/2026/attorney-general-james-secures-critical-protections-children-and-consumers
-- California Attorney General, Character.AI bankruptcy consumer-protection statement (15 October 2026): https://www.oag.ca.gov/news/press-releases/attorney-general-bonta-seeks-consumer-protections-characterai-bankruptcy
+- Bhatt, Nimbalkar and Nimbalkar, "Conversational artificial intelligence and children's social-emotional development: a scoping review", *European Journal of Pediatrics* (8 October 2026): https://pubmed.ncbi.nlm.nih.gov/42844463/
 - UNICEF, Guidance on AI and Children (Version 3, 2025): https://www.unicef.org/innocenti/reports/guidance-ai-and-children
-- "Conversational artificial intelligence and children's social-emotional development: a scoping review" (2026): https://pubmed.ncbi.nlm.nih.gov/42844463/
-- "AI chatbots and youth suicide risk: current evidence, critical gaps, and a clinical research agenda" (npj Digital Medicine, 1 August 2026): https://www.nature.com/articles/s41746-026-03080-9
