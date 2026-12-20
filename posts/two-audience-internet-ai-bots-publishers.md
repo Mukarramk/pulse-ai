@@ -20,7 +20,7 @@ That arrangement was never perfect. Search engines controlled visibility, advert
 
 That relationship is beginning to change.
 
-A growing share of internet activity now comes from automated systems rather than people. Some are conventional search crawlers. Others collect information for AI training. A newer category consists of AI agents that retrieve information, compare options and carry out tasks on behalf of human users.
+A growing share of internet activity now comes from automated systems rather than people. Some are conventional search crawlers. Others collect information for AI training. A newer category consists of [AI agents that retrieve information, compare options and carry out tasks on behalf of human users](/deep-dives/age-of-ai-agents).
 
 The distinction matters.
 
@@ -126,13 +126,13 @@ AI assistants are changing that journey.
 
 Instead of presenting a list of links and asking the user to investigate, an assistant can interpret the request, retrieve information, compare sources and present a synthesised response.
 
-Agentic systems take this further. They can potentially move beyond answering questions to carrying out actions: checking availability, comparing prices, filling in forms or completing parts of a transaction.
+Agentic systems take this further. They can potentially move beyond answering questions to carrying out actions: checking availability, comparing prices, filling in forms or completing parts of a transaction. The economics and operational trade-offs behind these workflows are explored in our [analysis of AI agent unit economics](/deep-dives/ai-agent-unit-economics).
 
 Consider the difference between two people planning a holiday.
 
 The first searches for hotels, opens several booking websites, compares reviews and checks prices.
 
-The second asks an AI agent to find suitable hotels within a budget, compare cancellation policies and shortlist the best options.
+The second asks an AI agent to find suitable hotels within a budget, compare cancellation policies and shortlist the best options. This kind of delegated computer interaction is also the subject of our coverage of [OpenAI's Skydive and computer-use AI](/blog/openai-skydive-ai-computer-use).
 
 The second user may receive a more efficient experience. But the websites supplying the information may receive fewer direct visits.
 
@@ -315,7 +315,7 @@ But there is a risk.
 
 If access becomes fragmented across commercial agreements, independent creators and smaller businesses may struggle to participate. The open web could become less open, and information access could become increasingly determined by the resources of the organisations seeking it.
 
-There is also a question of accountability.
+There is also a question of accountability. As businesses give agents access to systems and workflows, [enterprise AI agent governance](/blog/ai-agent-enterprise-governance) becomes essential.
 
 If an AI agent makes a recommendation using information from several sources, how should those sources be acknowledged? Who is responsible when the information is inaccurate? What happens when a system presents outdated information as current?
 
