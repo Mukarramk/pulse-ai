@@ -1,7 +1,7 @@
 ---
 title: "The Two-Audience Internet: When Machines Become the Web's Biggest Consumers"
 seoTitle: "The Two-Audience Internet: How AI Bots Are Changing the Web | PulseAI"
-seoDescription: "AI bots now generate 60% of HTML requests on Cloudflare's network. What does the rise of machine consumers mean for publishers and the open web?"
+seoDescription: "Bots now account for 60% of HTML requests on Cloudflare's network, as AI crawlers and agents reshape how publishers reach readers."
 date: "2026-12-20"
 dateModified: "2026-12-20"
 author: "PulseAI Editorial Desk"
