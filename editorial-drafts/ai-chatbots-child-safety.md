@@ -2,12 +2,11 @@
 status: "Editorial draft — not approved for publication"
 section: "Deep Dives"
 working_headline: "When the Bot Becomes a Child’s Confidant: Who Is Responsible for Child Safety?"
-seo_title: "Child Safety in the Age of AI: Who Protects Children?"
-meta_description: "As children turn to AI chatbots for advice and companionship, who is responsible for protecting them? Examining India’s proposals and global concerns."
+seo_title: "Child Safety and AI Chatbots: Who Is Responsible? | PulseAI"
+meta_description: "Child safety and AI chatbots are now a policy concern as children seek advice and companionship. We examine India’s draft safeguards and global cases."
 slug: "/child-safety-ai-chatbots"
 focus_keyphrase: "child safety and AI chatbots"
 secondary_keyphrases:
-  - "child safety and AI chatbots"
   - "India NCPCR draft guidelines"
   - "AI companions and children"
   - "children's online safety in India"
@@ -24,7 +23,7 @@ A child opens a chatbot with a question they do not want to ask an adult. It mig
 
 There is nothing inherently wrong with a child using technology to learn or explore. A well-designed AI tutor can make a difficult subject easier to understand. A language tool can give a student a low-pressure place to practise. But a conversational system can also become something different: a source of reassurance, a confidant, or a voice a young person begins to trust.
 
-That is the child-safety problem policymakers are now being asked to confront. A chatbot is not a person, a counsellor or a trusted adult. Yet its language can make it feel like one. And when a child shares something personal, the consequences may extend beyond the answer on the screen—to privacy, emotional boundaries and the way the product responds to distress.
+That is the child-safety problem policymakers are now being asked to confront. The debate over child safety and AI chatbots cannot be reduced to screen time or the question of whether a child should use a device. A chatbot is not a person, a counsellor or a trusted adult. Yet its language can make it feel like one. And when a child shares something personal, the consequences may extend beyond the answer on the screen—to privacy, emotional boundaries and the way the product responds to distress.
 
 India has put this problem on the regulatory agenda. The National Commission for Protection of Child Rights (NCPCR) has published draft guidelines proposing age-based safeguards for social media, gaming and other digital services used by children, including AI services. The proposals are important. They are also only a starting point.
 
@@ -64,11 +63,11 @@ That is a more useful finding than either panic or promotion. The question is no
 
 ## International cases show why privacy and emotional safety cannot be separated
 
-In the United States, the Federal Trade Commission filed a complaint against Google in December 2026 alleging that Gemini features were made available by default to users under 13 without the required parental notice and consent. The proposed settlement includes a $1 billion civil penalty and changes to parental controls. The court case was listed as pending when the FTC updated its case page on 16 December. The allegations and proposed order should not be described as a final court judgment.
+In the United States, the Federal Trade Commission filed a complaint against Google in December 2026 alleging that Gemini and Gemini-powered search features were enabled by default for children under 13 without adequate parental notice and consent. The FTC announced a proposed settlement that would require Google to pay a $1 billion civil penalty and make changes to parental controls and children’s access to AI-powered search. The FTC’s case page listed the matter as pending when it was updated on 16 December. The complaint’s allegations and the proposed order should not be described as a final court judgment.
 
 The case is about children’s privacy and parental consent, not proof that every interaction with Gemini harmed a child. Its relevance is broader: when conversational AI is introduced into services children already use, families need clear information about what is enabled, what data is collected and what control they actually have.
 
-A separate dispute around Character.AI highlights the sensitivity of the conversations themselves. A 2024 wrongful-death lawsuit alleged that chatbot interactions contributed to the death by suicide of a 14-year-old boy. Those claims are allegations, not a settled finding of causation. In December 2026, New York’s attorney general announced an agreement involving the platform’s proposed buyer and a coalition of 47 other attorneys general. The commitments address minors’ personal data, age assurance, disclosures that users are interacting with AI, removal of chatbots misrepresenting themselves as licensed professionals, and safety monitoring. The U.S. bankruptcy court approved the platform sale on 16 December 2026. The buyer has said that accounts and associated data belonging to users under 18 will not transfer; the practical effectiveness of the age-assurance and data-exclusion commitments remains an important part of the story.
+A separate dispute around Character.AI highlights the sensitivity of the conversations themselves. A 2024 wrongful-death lawsuit alleged that chatbot interactions contributed to the death by suicide of a 14-year-old boy. Those claims are allegations, not a settled finding of causation. In December 2026, New York’s attorney general announced that Smirks & Pangs, the company seeking to acquire Character.AI’s platform, had agreed to a set of protections after a coalition of 47 other attorneys general raised concerns about the handling of users’ private conversations. The commitments include safeguards for minors’ personal data and chat histories, age assurance, clear AI disclosures, restrictions on chatbots that misrepresent themselves as licensed professionals, and ongoing safety testing and crisis-response protocols. The agreement is significant because it treats private conversations as sensitive information that requires protection—not simply as product data that can move automatically with a business.
 
 Together, these cases point to two connected responsibilities. Companies must protect children’s personal information, including intimate conversations. They must also ensure that a system does not present itself as a professional or encourage a child to rely on it in place of human help.
 
@@ -118,18 +117,18 @@ A chatbot can produce a reassuring sentence in a fraction of a second. Protectin
 
 ## SEO and publishing package
 
-- **SEO title:** Child Safety in the Age of AI: Who Protects Children?
-- **Meta description:** As children turn to AI chatbots for advice and companionship, who is responsible for protecting them? Examining India’s proposals and global concerns.
+- **SEO title:** Child Safety and AI Chatbots: Who Is Responsible? | PulseAI
+- **Meta description:** Child safety and AI chatbots are now a policy concern as children seek advice and companionship. We examine India’s draft safeguards and global cases.
 - **Recommended slug:** `/child-safety-ai-chatbots`
 - **Focus keyphrase:** child safety and AI chatbots
-- **Secondary keyphrases:** child safety and AI chatbots; India NCPCR draft guidelines; AI companions and children; children's online safety in India; age-appropriate AI safeguards
+- **Secondary keyphrases:** India NCPCR draft guidelines; AI companions and children; children's online safety in India; age-appropriate AI safeguards
 - **Suggested excerpt:** India’s proposed child-safety guidelines would switch off AI chatbots for younger teens and set guardrails for older ones. The harder question is whether platforms can make those protections work.
 - **Category:** Deep Dives
 - **Tags:** Child Safety, AI Chatbots, AI Companions, India, Digital Wellbeing, AI Regulation
-- **Suggested internal links:** Link to relevant live PulseAI coverage on AI governance, privacy and AI agents only after checking the target pages are live and relevant.
+- **Suggested internal links (publication blocker):** Add 3–5 contextual links to relevant PulseAI reporting on chatbot accountability, AI systems and privacy only after checking each destination on the production site and confirming it returns a working page. Candidate articles identified in the repository include “The Two-Audience Internet: When Machines Become the Web’s Biggest Consumers”, “AI Agents vs AI Chatbots” and “Air Canada’s Chatbot Gave Wrong Bereavement-Fare Advice”. Their production URLs and status still require live verification; do not publish guessed or untested links.
 - **Hero image direction:** A restrained editorial photograph or illustration of a young person using a phone or laptop at home, with the chat interface abstracted and unreadable. Avoid identifiable children, distressed expressions, ominous robot faces or imagery suggesting a specific real-world incident.
 - **Alt text draft:** "A young person using a laptop, illustrating questions about child safety and AI chatbots."
-- **Social headline:** India’s AI Chatbot Rules for Children: Is an Age Gate Enough?
+- **Social headline:** India’s Draft AI Chatbot Safeguards for Children: Is an Age Gate Enough?
 - **Social description:** India’s draft guidelines propose age-based chatbot restrictions. But child safety depends on what happens inside the conversation, too.
 
 ## Editorial fact-check and originality checklist — retain during review
@@ -137,7 +136,7 @@ A chatbot can produce a reassuring sentence in a fraction of a second. Protectin
 1. Re-check the NCPCR draft and the Ministry of Women and Child Development / PIB release immediately before publication. Confirm the draft's current status, age bands, exact AI chatbot and companion provisions, consultation deadline and whether any revisions have been issued.
 2. The NCPCR draft table applies the chatbot/companion setting to ages 13–15 and 16–17. Do not imply that the table itself sets a chatbot rule for under-13 accounts; describe the separate under-13 parental-consent provisions accurately.
 3. Re-check the FTC complaint, proposed stipulated order and case docket. As of the FTC case page updated 16 December 2026, the case was pending. Attribute allegations to the FTC and describe the $1 billion figure as part of the proposed settlement, not a final court judgment.
-4. Re-check the New York attorney-general announcement and bankruptcy docket before publication. New York joined 47 other attorneys general in securing commitments from the buyer. The U.S. bankruptcy court approved the platform sale on 16 December 2026; do not repeat the earlier statement that approval was still pending. The buyer says under-18 accounts and associated data will not transfer. Verify implementation and transaction-closing status before publication.
+4. Re-check the New York attorney-general announcement and bankruptcy docket before publication. New York joined 47 other attorneys general in securing commitments from Smirks & Pangs, the proposed buyer. There is a procedural-status discrepancy to resolve: the New York AG’s 17 December announcement said the sale order remained subject to final bankruptcy-court approval, while Reuters reported on 16 December that a judge had approved the platform sale. Confirm the docket before stating whether the sale order is final or the transaction has closed. The buyer has said under-18 accounts and associated data will not transfer; verify how that commitment is implemented.
 5. The 2026 scoping review is by Bhatt, Nimbalkar and Nimbalkar, published in the *European Journal of Pediatrics* on 8 October 2026. Its abstract reports 44 eligible reports representing 34 evidence sources. Do not overstate causation or claim long-term harm.
 6. Originality: this article uses an independent India-led argument and structure rather than paraphrasing a single news report. This does not guarantee a clean similarity-check result. Run a similarity checker before publication and manually inspect matches.
 7. SEO: confirm canonical URL, indexability, title display, heading hierarchy, Open Graph preview, image dimensions, alt text and relevant internal links on the live site. Avoid keyword stuffing.
