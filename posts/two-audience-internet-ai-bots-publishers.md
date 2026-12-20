@@ -12,9 +12,6 @@ imageAlt: "Commuters using phones and laptops on a train, connected by glowing d
 imageCaption: "The web increasingly serves two audiences: people browsing directly and machines retrieving information on their behalf."
 ---
 
-
-*AI bots are changing how the internet is accessed, searched and monetised. The bigger question is whether the businesses and creators producing its information will continue to benefit from the value they create.*
-
 For most of the internet's history, a website had a fairly simple idea of what a visitor looked like.
 
 Someone typed a search query, clicked a result, arrived at a page, read an article, watched a video or bought something. The website recorded the visit. The publisher had an opportunity to earn through advertising, subscriptions, commerce or a direct relationship with that reader.
