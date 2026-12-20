@@ -1,11 +1,11 @@
 ---
 status: "Editorial draft — not approved for publication"
 section: "Deep Dives"
-working_headline: "India’s Child-Safety Rules Put AI Chatbots Under Scrutiny. What Happens Next?"
-seo_title: "AI Chatbot Safety for Children: What India’s Draft Rules Mean"
-meta_description: "India’s draft child-safety guidelines propose age-based limits on AI chatbots. Here is what they require—and what platforms must prove."
-slug: "/child-safety-ai-chatbots-india"
-focus_keyphrase: "AI chatbot safety for children"
+working_headline: "When the Bot Becomes a Child’s Confidant: Who Is Responsible for Child Safety?"
+seo_title: "Child Safety in the Age of AI: Who Protects Children?"
+meta_description: "As children turn to AI chatbots for advice and companionship, who is responsible for protecting them? Examining India’s proposals and global concerns."
+slug: "/child-safety-ai-chatbots"
+focus_keyphrase: "child safety and AI chatbots"
 secondary_keyphrases:
   - "child safety and AI chatbots"
   - "India NCPCR draft guidelines"
@@ -16,7 +16,7 @@ excerpt: "India’s proposed child-safety guidelines would switch off AI chatbot
 author: "PulseAI Editorial Desk"
 ---
 
-# India’s Child-Safety Rules Put AI Chatbots Under Scrutiny. What Happens Next?
+# When the Bot Becomes a Child’s Confidant: Who Is Responsible for Child Safety?
 
 *India’s child-rights watchdog has proposed age-based limits on AI chatbots and companions. The proposal recognises that children need more than a warning label. But the real test will be whether platforms can protect young users inside the conversation—not simply at the sign-in screen.*
 
@@ -118,10 +118,10 @@ A chatbot can produce a reassuring sentence in a fraction of a second. Protectin
 
 ## SEO and publishing package
 
-- **SEO title:** AI Chatbot Safety for Children: What India’s Draft Rules Mean
-- **Meta description:** India’s draft child-safety guidelines propose age-based limits on AI chatbots. Here is what they require—and what platforms must prove.
-- **Recommended slug:** `/child-safety-ai-chatbots-india`
-- **Focus keyphrase:** AI chatbot safety for children
+- **SEO title:** Child Safety in the Age of AI: Who Protects Children?
+- **Meta description:** As children turn to AI chatbots for advice and companionship, who is responsible for protecting them? Examining India’s proposals and global concerns.
+- **Recommended slug:** `/child-safety-ai-chatbots`
+- **Focus keyphrase:** child safety and AI chatbots
 - **Secondary keyphrases:** child safety and AI chatbots; India NCPCR draft guidelines; AI companions and children; children's online safety in India; age-appropriate AI safeguards
 - **Suggested excerpt:** India’s proposed child-safety guidelines would switch off AI chatbots for younger teens and set guardrails for older ones. The harder question is whether platforms can make those protections work.
 - **Category:** Deep Dives
