@@ -1302,7 +1302,7 @@ textarea:focus-visible {
 .site-footer-note { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #78756E; margin-top: 24px; padding-top: 16px; border-top: 1px solid #E2DFD7; }
 
 /* ===== Canva-style pricing cards ===== */
-.canva-plan-region { text-align: center; font-size: 12px; color: #78756E; margin: 0 0 24px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: .06em; }
+.canva-plan-region { text-align: center; font-size: 12px; color: #78756E; margin: 0 0 24px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: .06em; line-height: 1.6; padding: 0 16px; }
 .canva-plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; max-width: 1100px; margin: 0 auto; }
 .canva-plan-card { background: #FAF9F6; border: 1px solid #C8C3B8; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; position: relative; }
 .canva-plan-card-best { border: 2px solid #111; background: #F3F0E8; }
