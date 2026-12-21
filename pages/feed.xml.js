@@ -3,6 +3,7 @@ import path from 'path'
 import matter from 'gray-matter'
 import { getServerSupabase } from '../lib/supabase'
 import { SITE_URL } from '../lib/site'
+import { isOnTopic } from '../lib/rss'
 
 function xmlEscape(s) {
   return String(s)
@@ -38,7 +39,9 @@ function postItems(subdirs, urlPrefix) {
 }
 
 function generateFeed(posts, articles) {
-  const articleItems = articles.map(a => ({
+  const articleItems = articles
+    .filter(a => isOnTopic(a.article_title, a.take_email))
+    .map(a => ({
     title: a.article_title || 'PulseAI story',
     link: `${SITE_URL}/article/${encodeURIComponent(a.article_id)}`,
     description: a.take_email || a.take || '',
