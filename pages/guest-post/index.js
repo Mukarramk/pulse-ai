@@ -20,7 +20,7 @@ export default function GuestPostIndex({ posts }) {
         <meta property="og:description" content="Perspectives from independent writers, practitioners and industry experts." />
       </Head>
 
-      <main className="guest-page">
+      <div className="guest-page">
         <section className="guest-hero" aria-labelledby="guest-page-title">
           <div className="guest-hero-copy">
             <p className="guest-kicker">Independent voices · Guest contributions</p>
@@ -121,7 +121,7 @@ export default function GuestPostIndex({ posts }) {
             </div>
           )}
         </section>
-      </main>
+      </div>
     </SiteChrome>
   )
 }
