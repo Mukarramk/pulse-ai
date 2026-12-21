@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { getServerSupabase } from '../../lib/supabase'
 import { safeUrl } from '../../lib/email-utils'
 import SiteChrome from '../../components/SiteChrome'
+import SignupBox from '../../components/SignupBox'
 import AdSlot from '../../components/AdSlot'
 import { SITE_URL } from '../../lib/site'
 
@@ -91,6 +92,7 @@ export default function ArticlePage({ article }) {
               </a>
             </section>
           ) : null}
+          <SignupBox idPrefix="story" />
         </article>
       </SiteChrome>
     </>

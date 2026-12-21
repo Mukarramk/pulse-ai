@@ -4,6 +4,7 @@ import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
 import ReactMarkdown from 'react-markdown'
+import SignupBox from '../../components/SignupBox'
 import SiteChrome from '../../components/SiteChrome'
 import { getPremiumSession } from '../../lib/session'
 import { formatDate, readingMinutes, outline } from '../../lib/format'
@@ -84,6 +85,8 @@ export default function DeepDive({ frontmatter, content, isPremium, minutes, hea
               <h2 id="member-heading">Read the full analysis with PulseAI Pro</h2>
               <p>Pro members read every Deep Dive and get the ad-free daily brief. The first month is free.</p>
               <a href="/#pricing" className="page-button">See PulseAI Pro</a>
+              <p className="gate-free-alt meta">Not ready for Pro? The free daily brief is a good place to start.</p>
+              <SignupBox idPrefix="deepdive" compact heading="Get the free daily brief" sub="One email a day with the stories that matter. Free, no card." />
               <p className="meta gate-signin">Already a member? <Link href="/signin" className="read-more">Sign in</Link></p>
             </div>
           </section>

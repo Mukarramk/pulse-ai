@@ -4,6 +4,7 @@ import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
 import ReactMarkdown from 'react-markdown'
+import SignupBox from '../../components/SignupBox'
 import SiteChrome from '../../components/SiteChrome'
 import { formatDate } from '../../lib/format'
 
@@ -66,6 +67,7 @@ export default function BlogPost({ frontmatter, content, slug }) {
           </figure>
         ) : null}
         <div className="article-body"><ReactMarkdown>{content}</ReactMarkdown></div>
+        <SignupBox idPrefix="blog" />
         <div className="card-footer" style={{ marginTop: '36px' }}>
           <Link href="/blog" className="read-more">Explore more from the PulseAI Blog →</Link>
         </div>

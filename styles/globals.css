@@ -1614,3 +1614,10 @@ a.page-button:hover {
   .guest-primary-cta, .guest-submit-cta { transition: none; }
   .guest-primary-cta:hover, .guest-submit-cta:hover { transform: none; }
 }
+
+/* Article-page signup box */
+.signup-box { margin-top: 32px; margin-bottom: 8px; }
+.signup-box-compact { padding: 20px; margin-top: 20px; }
+.signup-box-compact .subscribe-title { font-size: 18px; }
+.signup-box-compact .subscribe-sub { margin-bottom: 14px; }
+.gate-free-alt { margin-top: 16px; }
