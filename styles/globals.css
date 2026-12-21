@@ -1574,10 +1574,10 @@ a.page-button:hover {
 .guest-archive-card { min-width: 0; padding: 22px; border: 1px solid var(--guest-line); background: #fff; }
 .guest-archive-card h3 { margin: 12px 0 8px; font: 700 21px/1.2 Georgia, serif; overflow-wrap: anywhere; }
 .guest-archive-card h3 a { color: var(--guest-ink); text-decoration: none; }
-.guest-archive-card h3 a:hover { color: var(--guest-purple); }
+.guest-archive-card h3 a:hover { color: var(--guest-accent); }
 .guest-archive-meta { color: #737b8e; font: 10px 'JetBrains Mono', monospace; }
 .guest-archive-excerpt { color: var(--guest-muted); font-size: 13px; line-height: 1.65; }
-.guest-archive-link { display: inline-flex; gap: 8px; margin-top: 8px; color: var(--guest-purple); font: 700 10px 'JetBrains Mono', monospace; text-decoration: none; text-transform: uppercase; }
+.guest-archive-link { display: inline-flex; gap: 8px; margin-top: 8px; color: var(--guest-accent); font: 700 10px 'JetBrains Mono', monospace; text-decoration: none; text-transform: uppercase; }
 .guest-archive-link:hover { text-decoration: underline; }
 @media (max-width: 900px) {
   .guest-hero { grid-template-columns: minmax(0, 1.2fr) minmax(220px, .8fr); }
@@ -1605,7 +1605,7 @@ a.page-button:hover {
   .guest-principle p { font-size: 12px; }
   .guest-submission { grid-template-columns: 1fr; gap: 24px; padding: 22px 18px; }
   .guest-submission-heading h2 { font-size: 30px; }
-  .guest-submission-details { padding: 22px 0 0; border-left: 0; border-top: 1px solid #d8cce8; }
+  .guest-submission-details { padding: 22px 0 0; border-left: 0; border-top: 1px solid #e2dfd7; }
   .guest-editorial-note { grid-template-columns: 1fr; gap: 12px; margin: 20px 0 38px; padding: 20px 17px; }
   .guest-archive-heading { align-items: flex-start; flex-direction: column; }
   .guest-archive-grid { grid-template-columns: 1fr; }
