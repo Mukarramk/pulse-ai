@@ -40,7 +40,18 @@ export default async function handler(req, res) {
   }
 
   if (!existing) {
-    const { error } = await supabase.from('subscribers').insert({ email })
+    // Attribution is optional: if the columns have not been added yet, fall back to a plain insert.
+    const a = body.attribution && typeof body.attribution === 'object' ? body.attribution : {}
+    const clean = v => (typeof v === 'string' && v.trim() ? v.trim().slice(0, 100) : null)
+    const attribution = {
+      utm_source: clean(a.utm_source), utm_medium: clean(a.utm_medium),
+      utm_campaign: clean(a.utm_campaign), utm_content: clean(a.utm_content),
+      signup_page: clean(a.page),
+    }
+    let { error } = await supabase.from('subscribers').insert({ email, ...attribution })
+    if (error && error.code !== '23505' && /column|schema cache/i.test(error.message || '')) {
+      ;({ error } = await supabase.from('subscribers').insert({ email }))
+    }
     if (error && error.code !== '23505') {
       console.error('subscribe insert failed:', error.message)
       return res.status(500).json({ error: 'Could not subscribe right now. Please try again.' })
