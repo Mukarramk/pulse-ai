@@ -39,10 +39,6 @@ export default function DeepDive({ frontmatter, content, isPremium, minutes, hea
       '@type': 'Organization',
       name: 'PulseAI',
       url: `${SITE_URL}/`,
-      logo: {
-        '@type': 'ImageObject',
-        url: `${SITE_URL}/og.png`,
-      },
     },
     mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
     articleSection: frontmatter.category || 'Deep Dives',
