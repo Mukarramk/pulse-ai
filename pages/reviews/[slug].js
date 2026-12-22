@@ -5,12 +5,14 @@ import path from 'path'
 import matter from 'gray-matter'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
+import { ShareBar, RelatedReads } from '../../components/ShareAndRelated'
+import { getRelated } from '../../lib/related'
 import SignupBox from '../../components/SignupBox'
 import SiteChrome from '../../components/SiteChrome'
 import { formatDate } from '../../lib/format'
 import { SITE_URL } from '../../lib/site'
 
-export default function ReviewPage({ frontmatter, content }) {
+export default function ReviewPage({ frontmatter, content, related }) {
   return (
     <SiteChrome active="/reviews">
       <Head>
@@ -48,7 +50,9 @@ export default function ReviewPage({ frontmatter, content }) {
         {frontmatter.method ? <p className="daily-note"><strong>Review basis:</strong> {frontmatter.method}</p> : null}
         {frontmatter.rating ? <p className="daily-note"><strong>PulseAI verdict:</strong> {frontmatter.rating}</p> : null}
         <div className="article-body"><ReactMarkdown remarkPlugins={[remarkGfm]}>{content}</ReactMarkdown></div>
+        <ShareBar url={`${SITE_URL}/reviews/${frontmatter.slug}`} title={frontmatter.title} />
         <SignupBox idPrefix="review" />
+        <RelatedReads items={related} />
         <div className="card-footer" style={{ marginTop: '36px' }}>
           <Link href="/reviews" className="read-more">Explore more PulseAI reviews →</Link>
         </div>
@@ -71,5 +75,5 @@ export async function getStaticProps({ params }) {
   const filePath = path.join(process.cwd(), 'posts', 'reviews', `${params.slug}.md`)
   const fileContents = fs.readFileSync(filePath, 'utf8')
   const { data, content } = matter(fileContents)
-  return { props: { frontmatter: JSON.parse(JSON.stringify({ ...data, slug: params.slug })), content } }
+  return { props: { frontmatter: JSON.parse(JSON.stringify({ ...data, slug: params.slug })), content, related: getRelated(`/reviews/${params.slug}`) } }
 }
