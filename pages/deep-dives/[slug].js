@@ -8,30 +8,48 @@ import SignupBox from '../../components/SignupBox'
 import SiteChrome from '../../components/SiteChrome'
 import { getPremiumSession } from '../../lib/session'
 import { formatDate, readingMinutes, outline } from '../../lib/format'
+import { SITE_URL } from '../../lib/site'
 
 export default function DeepDive({ frontmatter, content, isPremium, minutes, headings, slug, related }) {
   const seoTitle = frontmatter.seoTitle || `${frontmatter.title} — PulseAI`
   const seoDescription = frontmatter.seoDescription || frontmatter.excerpt || 'An in-depth PulseAI analysis.'
-  const canonicalUrl = `https://www.pulseaibrief.com/deep-dives/${slug}`
+  const canonicalUrl = `${SITE_URL}/deep-dives/${slug}`
+  const imageUrl = frontmatter.image
+    ? (/^https?:\/\//i.test(frontmatter.image)
+      ? frontmatter.image
+      : `${SITE_URL}${frontmatter.image.startsWith('/') ? '' : '/'}${frontmatter.image}`)
+    : `${SITE_URL}/og.png`
+  const imageAlt = frontmatter.image
+    ? (frontmatter.imageAlt || `Featured image for ${frontmatter.title}`)
+    : 'PulseAI — AI and technology briefings'
+  const keywords = frontmatter.keywords || (Array.isArray(frontmatter.tags) ? frontmatter.tags.join(', ') : undefined)
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: frontmatter.title,
     description: seoDescription,
+    image: [imageUrl],
     datePublished: frontmatter.date,
     dateModified: frontmatter.dateModified || frontmatter.date,
     author: {
       '@type': 'Organization',
-      name: frontmatter.author || 'PulseAI',
+      name: frontmatter.author || 'PulseAI Editorial Desk',
     },
     publisher: {
       '@type': 'Organization',
       name: 'PulseAI',
-      url: 'https://www.pulseaibrief.com/',
+      url: `${SITE_URL}/`,
     },
-    mainEntityOfPage: canonicalUrl,
-    articleSection: 'Deep Dives',
-    inLanguage: 'en',
+    mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
+    articleSection: frontmatter.category || 'Deep Dives',
+    ...(keywords ? { keywords } : {}),
+    inLanguage: 'en-IN',
+    isAccessibleForFree: false,
+    hasPart: {
+      '@type': 'WebPageElement',
+      isAccessibleForFree: false,
+      cssSelector: '.article-body',
+    },
   }
 
   return (
@@ -39,16 +57,26 @@ export default function DeepDive({ frontmatter, content, isPremium, minutes, hea
       <Head>
         <title>{seoTitle}</title>
         <meta name="description" content={seoDescription} />
+        <meta name="robots" content="index,follow,max-image-preview:large" />
+        {keywords ? <meta name="keywords" content={keywords} /> : null}
         <link rel="canonical" href={canonicalUrl} />
         <meta property="og:title" content={seoTitle} />
         <meta property="og:description" content={seoDescription} />
         <meta property="og:type" content="article" />
         <meta property="og:url" content={canonicalUrl} />
+        <meta property="og:image" content={imageUrl} />
+        <meta property="og:image:alt" content={imageAlt} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="article:section" content={frontmatter.category || 'Deep Dives'} />
         <meta property="article:published_time" content={frontmatter.date} />
         {frontmatter.dateModified ? <meta property="article:modified_time" content={frontmatter.dateModified} /> : null}
-        <meta name="twitter:card" content="summary" />
+        {Array.isArray(frontmatter.tags) ? frontmatter.tags.map(tag => <meta key={tag} property="article:tag" content={tag} />) : null}
+        <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={seoTitle} />
         <meta name="twitter:description" content={seoDescription} />
+        <meta name="twitter:image" content={imageUrl} />
+        <meta name="twitter:image:alt" content={imageAlt} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema).replace(/</g, '\\u003c') }}
@@ -64,6 +92,19 @@ export default function DeepDive({ frontmatter, content, isPremium, minutes, hea
           {formatDate(frontmatter.date)}{frontmatter.author ? ` · By ${frontmatter.author}` : ''} · {minutes} min read
         </p>
         {frontmatter.excerpt ? <p className="page-lede">{frontmatter.excerpt}</p> : null}
+        {frontmatter.image ? (
+          <figure style={{ margin: '28px 0' }}>
+            <img
+              src={imageUrl}
+              alt={frontmatter.imageAlt || `Featured image for ${frontmatter.title}`}
+              loading="eager"
+              decoding="async"
+              fetchPriority="high"
+              style={{ display: 'block', width: '100%', height: 'auto', borderRadius: '8px' }}
+            />
+            {frontmatter.imageCaption ? <figcaption className="meta" style={{ marginTop: '8px' }}>{frontmatter.imageCaption}</figcaption> : null}
+          </figure>
+        ) : null}
         {isPremium ? (
           <div className="article-body"><ReactMarkdown>{content}</ReactMarkdown></div>
         ) : (

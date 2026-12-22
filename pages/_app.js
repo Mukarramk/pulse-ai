@@ -15,6 +15,7 @@ export default function App({ Component, pageProps }) {
   const { metaTags, ...rest } = pageProps
   const router = useRouter()
   const canonical = SITE_URL + (router.asPath.split('?')[0].split('#')[0] || '/')
+  const isDeepDiveArticle = router.pathname === '/deep-dives/[slug]'
 
   // Analytics and third-party ad scripts load only after the visitor accepts. null = not decided yet.
   const [consent, setConsent] = useState(null)
@@ -45,13 +46,13 @@ export default function App({ Component, pageProps }) {
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
         <meta property="og:site_name" content="PulseAI" />
-        <meta property="og:type" content="website" />
+        {!isDeepDiveArticle ? <meta property="og:type" content="website" /> : null}
         <meta property="og:locale" content="en_IN" />
-        <meta property="og:image" content={`${SITE_URL}/og.png`} />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
+        {!isDeepDiveArticle ? <meta property="og:image" content={`${SITE_URL}/og.png`} /> : null}
+        {!isDeepDiveArticle ? <meta property="og:image:width" content="1200" /> : null}
+        {!isDeepDiveArticle ? <meta property="og:image:height" content="630" /> : null}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content={`${SITE_URL}/og.png`} />
+        {!isDeepDiveArticle ? <meta name="twitter:image" content={`${SITE_URL}/og.png`} /> : null}
 
         {metaTags && Object.entries(metaTags).map(([property, content]) =>
           content ? <meta key={property} property={property} content={content} /> : null
