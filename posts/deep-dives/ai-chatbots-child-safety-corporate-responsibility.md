@@ -22,9 +22,9 @@ premium: true
 publicSummary: |
   A child talks to a chatbot. It listens, responds and remembers. It is available whenever the child wants to talk. Over time, the child may begin to treat it as a confidant. That possibility is not a failure of the child; it is a foreseeable consequence of technology designed to sustain humanlike conversations.
 
-  Three developments in December 2026 bring the responsibility question into focus. India's National Commission for Protection of Child Rights (NCPCR) has proposed age-based safeguards for AI chatbots, including switching chatbot access off by default for children aged 13–15 and allowing access for older teenagers with guardrails. In the United States, the Federal Trade Commission announced a proposed $1 billion resolution of allegations involving Google's default deployment of Gemini to children. Separately, 48 state attorneys general secured privacy and AI-safety commitments from the buyer of Character.AI's platform as part of its bankruptcy sale.
+  Three developments in December 2026 bring the responsibility question into focus. India's National Commission for Protection of Child Rights (NCPCR) has proposed age-based safeguards for AI chatbots, including switching chatbot access off by default for children aged 13–15 and allowing access for older teenagers with guardrails. In the United States, the Federal Trade Commission announced a proposed $1 billion resolution of allegations involving Google's default deployment of Gemini to children. Separately, 48 state attorneys general secured privacy and AI-safety commitments from the buyer of Character.AI's platform as part of its bankruptcy sale; a US bankruptcy judge subsequently approved the sale.
 
-  These developments are legally distinct. India's document is a draft open for public comment; the FTC matter remains pending; and the Character.AI sale order was still subject to final bankruptcy-court approval when the agreement was announced. But they point to a common principle: companies must anticipate foreseeable risks in products used by children. Age assurance, privacy controls and crisis responses matter, but so do the relationship patterns that conversational design can encourage.
+  These developments are legally distinct. India's document is a draft open for public comment; the FTC matter remains pending; and the Character.AI sale subsequently received bankruptcy-court approval, with the negotiated safeguards forming part of the sale process. But they point to a common principle: companies must anticipate foreseeable risks in products used by children. Age assurance, privacy controls and crisis responses matter, but so do the relationship patterns that conversational design can encourage.
 
   A 2026 nationally representative survey of 3,466 US teenagers found that more than 60% had used a conversational AI chatbot, and 47.1% of users reported at least one specified risky or harmful interaction. The evidence does not prove that chatbot use causes emotional distress. It does show why safety cannot be treated as an afterthought—or left entirely to families.
 ---
@@ -101,7 +101,7 @@ The terms also require the company to maintain age-assurance measures, remove ch
 
 It also requires user notification about the sale, the ability to delete accounts and personal information, and a way to download chat transcripts.
 
-The legal distinction is important: these protections were negotiated as part of the bankruptcy sale, and the sale order remained subject to final approval by the bankruptcy court when the agreement was announced.
+The legal distinction is important: these protections were negotiated as part of the bankruptcy sale. A US bankruptcy judge approved the sale on 16 December 2026; implementation of the negotiated privacy and safety commitments remains the practical test.
 
 The agreement followed investigations prompted by concerns about Character.AI's safety and privacy practices, including a 2024 wrongful-death lawsuit alleging that a chatbot had fostered an emotionally and sexually exploitative relationship with a 14-year-old boy who later died by suicide.
 
