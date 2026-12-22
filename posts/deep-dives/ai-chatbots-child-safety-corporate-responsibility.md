@@ -1,6 +1,6 @@
 ---
-title: "When a Chatbot Becomes a Child's Confidant: Who Is Responsible for Child Safety?"
-seoTitle: "AI Chatbots and Child Safety: Who Is Responsible? | PulseAI"
+title: "The Child-Safety Burden in Conversational AI: Who Is Accountable?"
+seoTitle: "AI Chatbot Child Safety: Who Is Accountable? | PulseAI"
 seoDescription: "India's proposed chatbot safeguards and US cases involving Google and Character.AI show why child safety must be built into AI products."
 date: "2026-12-22"
 dateModified: "2026-12-22"
