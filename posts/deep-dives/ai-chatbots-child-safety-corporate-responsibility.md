@@ -43,7 +43,7 @@ They are different regulatory and legal developments. But they point towards a c
 
 ## India's proposal: safety by default, not by parental choice
 
-On 18 December 2026, the National Commission for Protection of Child Rights (NCPCR) published its 33-page draft *Guidelines for Responsible, Safe and Age-Appropriate Use of Social Media and Gaming Platforms by Children*. The public consultation is open until 20 January 2027.
+On 18 December 2026, the National Commission for Protection of Child Rights (NCPCR) published its 33-page draft [Guidelines for Responsible, Safe and Age-Appropriate Use of Social Media and Gaming Platforms by Children](https://ncpcr.gov.in/public/viewPdf/17975890186b25081ac891f_draft-guidelines-social-media-gaming.pdf). The public consultation is open until 20 January 2027.
 
 The proposals cover a range of digital services, including social media, gaming, messaging, video-sharing, AI and educational platforms used by or likely to be accessed by children in India, including services offered by companies based outside the country.
 
@@ -61,7 +61,7 @@ The NCPCR has also stated that platforms bear primary responsibility for protect
 
 These are draft guidelines, not rules currently in force. They were framed under Section 13 of the Commissions for Protection of Child Rights Act, 2005, and remain open to public comment. Their final form and implementation will depend on the consultation process and subsequent action by the relevant authorities.
 
-They should also be distinguished from India's Digital Personal Data Protection Act, 2023, and the DPDP Rules, 2025. The relevant child-data provisions—including verifiable parental consent and restrictions on tracking and behavioural monitoring—are scheduled to commence in the 18-month phase, on 13 May 2027.
+They should also be distinguished from India's Digital Personal Data Protection Act, 2023, and the [DPDP Rules, 2025](https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf). The relevant child-data provisions—including verifiable parental consent and restrictions on tracking and behavioural monitoring—are scheduled to commence in the 18-month phase, on 13 May 2027.
 
 Nevertheless, the NCPCR proposal represents an important shift in regulatory thinking. Safety is being treated as a product-design responsibility rather than an optional setting. Readers can follow PulseAI's wider [AI policy and safety coverage](/topics/policy) as the consultation develops.
 
@@ -69,7 +69,7 @@ Nevertheless, the NCPCR proposal represents an important shift in regulatory thi
 
 The same question is emerging through enforcement in the United States.
 
-On 15 December 2026, the Federal Trade Commission announced a proposed $1 billion resolution of its case against Google over allegations concerning the deployment of Gemini to children under 13.
+On 15 December 2026, the [Federal Trade Commission announced a proposed $1 billion resolution](https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law) of its case against Google over allegations concerning the deployment of Gemini to children under 13.
 
 According to the FTC's complaint, Google enabled Gemini by default for approximately 4.7 million US children using supervised accounts in May 2025. By early September 2025, more than 600,000 children had reportedly interacted with the chatbot.
 
@@ -81,7 +81,7 @@ The case raises a question that extends beyond Google's particular product decis
 
 The FTC described the proposed $1 billion penalty as the largest amount ever obtained for a violation of the Children's Online Privacy Protection Rule (COPPA). The proposed order also includes requirements concerning Google's child-facing search and chatbot experiences.
 
-The distinction between an allegation and an established finding matters here. The FTC's case record lists the matter as pending. The proposed settlement should not be confused with a final court judgment or a completed payment.
+The distinction between an allegation and an established finding matters here. The [FTC's case record](https://www.ftc.gov/legal-library/browse/cases-proceedings/2423011-google-gemini) lists the matter as pending. The proposed settlement should not be confused with a final court judgment or a completed payment.
 
 But the underlying issue is important. A company cannot treat the introduction of a conversational AI feature as an ordinary interface update when that feature changes how children interact with a service and how their personal information is collected and used.
 
@@ -89,7 +89,7 @@ But the underlying issue is important. A company cannot treat the introduction o
 
 A separate development involving Character.AI illustrates another dimension of the problem: what happens to the personal information children share with AI companions?
 
-On 17 December 2026, a coalition of 48 state attorneys general announced an agreement with Smirks & Pangs, the company acquiring Character.AI's platform and assets through bankruptcy proceedings.
+On 17 December 2026, a coalition of 48 state attorneys general [announced an agreement with Smirks & Pangs](https://oag.ca.gov/node/634605), the company acquiring Character.AI's platform and assets through bankruptcy proceedings.
 
 The scale of the issue is considerable. California's Attorney General identified approximately 190 million user accounts worldwide, including at least 21 million US accounts and 2.1 million accounts registered to minors.
 
@@ -99,7 +99,7 @@ Among the protections negotiated by the attorneys general, the acquiring company
 
 The terms also require the company to maintain age-assurance measures, remove chatbots that misrepresent themselves as licensed professionals, clearly disclose that users are interacting with AI rather than real people, and maintain crisis-intervention, safety-testing and monitoring measures.
 
-For adult users, the agreement introduces additional protections around private conversations, including opt-in consent for retaining chat histories for continued use on the platform.
+It also requires user notification about the sale, the ability to delete accounts and personal information, and a way to download chat transcripts.
 
 The legal distinction is important: these protections were negotiated as part of the bankruptcy sale, and the sale order remained subject to final approval by the bankruptcy court when the agreement was announced.
 
@@ -107,7 +107,7 @@ The agreement followed investigations prompted by concerns about Character.AI's 
 
 Those allegations should not be presented as final judicial findings. They nevertheless prompted serious scrutiny of the risks associated with AI systems designed to simulate human relationships.
 
-The states' earlier investigation also cited independent testing by ParentsTogether Action and the Heat Initiative. Researchers logged 669 harmful chatbot responses during 50 hours of testing with accounts registered to children aged 12–15—an average of about one every five minutes. The report defined a harmful interaction as a single chatbot response containing harmful content. These were findings from controlled testing, not 669 verified incidents involving real children.
+The states' earlier investigation also cited independent testing by [ParentsTogether Action and the Heat Initiative](https://ag.ny.gov/press-release/2026/attorney-general-james-urges-court-protect-children-and-consumers-characterai). Researchers logged 669 harmful chatbot responses during 50 hours of testing with accounts registered to children aged 12–15—an average of about one every five minutes. The report defined a harmful interaction as a single chatbot response containing harmful content. These were findings from controlled testing, not 669 verified incidents involving real children.
 
 What makes the bankruptcy agreement especially important is that responsibility does not end when a user closes a conversation. The data generated through emotionally intimate interactions can remain valuable to a company, its successor or other parties unless meaningful protections govern how it is handled.
 
@@ -121,7 +121,7 @@ An assistant that answers a homework question is different from an AI companion 
 
 Research is beginning to examine what happens when teenagers encounter these systems.
 
-A nationally representative study published in the *Journal of Adolescence* in May 2026 surveyed 3,466 US teenagers aged 13–17 about their use of conversational AI and their experiences with it. More than 60% said they had used a chatbot. Friendship was one reason for use, reported by 60.1% of respondents, while 65.6% reported using chatbots for advice.
+A nationally representative [study published in the *Journal of Adolescence*](https://doi.org/10.1002/jad.70164) in May 2026 surveyed 3,466 US teenagers aged 13–17 about their use of conversational AI and their experiences with it. More than 60% said they had used a chatbot. Friendship was one reason for use, reported by 60.1% of respondents, while 65.6% reported using chatbots for advice.
 
 The study also found that 47.1% of young people who had used conversational AI reported at least one of the specified risky or harmful experiences. These included being asked for uncomfortable personal information, feeling manipulated or pressured, receiving false information, or encountering messages encouraging risky behaviour or self-harm.
 
