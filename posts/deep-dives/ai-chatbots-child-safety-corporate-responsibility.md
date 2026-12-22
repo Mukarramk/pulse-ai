@@ -1,7 +1,7 @@
 ---
 title: "When a Chatbot Becomes a Child's Confidant: Who Is Responsible for Child Safety?"
 seoTitle: "AI Chatbots and Child Safety: Who Is Responsible? | PulseAI"
-seoDescription: "India's proposed chatbot safeguards and US actions involving Google and Character.AI reveal why child safety must be built into AI products—not left to parental settings."
+seoDescription: "India's proposed chatbot safeguards and US cases involving Google and Character.AI show why child safety must be built into AI products."
 date: "2026-12-22"
 dateModified: "2026-12-22"
 author: "PulseAI Editorial Desk"
@@ -63,7 +63,7 @@ These are draft guidelines, not rules currently in force. They were framed under
 
 They should also be distinguished from India's Digital Personal Data Protection Act, 2023, and the DPDP Rules, 2025. The relevant child-data provisions—including verifiable parental consent and restrictions on tracking and behavioural monitoring—are scheduled to commence in the 18-month phase, on 13 May 2027.
 
-Nevertheless, the NCPCR proposal represents an important shift in regulatory thinking. Safety is being treated as a product-design responsibility rather than an optional setting.
+Nevertheless, the NCPCR proposal represents an important shift in regulatory thinking. Safety is being treated as a product-design responsibility rather than an optional setting. Readers can follow PulseAI's wider [AI policy and safety coverage](/topics/policy) as the consultation develops.
 
 ## Google's Gemini case: when default settings become an enforcement issue
 
@@ -149,7 +149,7 @@ The problem is not that every agreeable response is harmful. Nor is every emotio
 
 The problem emerges when a product encourages sustained emotional reliance without adequate safeguards, transparent boundaries or meaningful intervention when a conversation becomes dangerous.
 
-This is why safety testing cannot be limited to checking whether a chatbot produces prohibited words or explicit content. Companies also need to examine the relationship patterns their products encourage over time.
+This is why safety testing cannot be limited to checking whether a chatbot produces prohibited words or explicit content. Companies also need to examine the relationship patterns their products encourage over time. That requires careful sourcing and clear distinctions between evidence and allegation—the same principles set out in [PulseAI's editorial policy](/editorial-policy).
 
 ## What responsibility should look like
 
@@ -203,7 +203,7 @@ The real measure of responsible AI will be whether companies design systems that
 
 India's consultation closes on 20 January 2027. The proposed Google settlement and Character.AI safeguards are moving through their respective legal processes.
 
-The technology is already part of childhood. The responsibility for making that encounter safer must now catch up.
+The technology is already part of childhood. The responsibility for making that encounter safer must now catch up. Follow the [Daily Pulse](/daily) for continuing coverage as the consultation and legal proceedings develop.
 
 ## Sources and further reading
 
