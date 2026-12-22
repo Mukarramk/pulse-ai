@@ -4,11 +4,13 @@ import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
 import ReactMarkdown from 'react-markdown'
+import { ShareBar, RelatedReads } from '../../components/ShareAndRelated'
+import { getRelated } from '../../lib/related'
 import SignupBox from '../../components/SignupBox'
 import SiteChrome from '../../components/SiteChrome'
 import { formatDate } from '../../lib/format'
 
-export default function BlogPost({ frontmatter, content, slug }) {
+export default function BlogPost({ frontmatter, content, slug, related }) {
   const seoTitle = frontmatter.seoTitle || `${frontmatter.title} — PulseAI Blog`
   const seoDescription = frontmatter.seoDescription || frontmatter.excerpt || 'An original article published on the PulseAI Blog.'
   const canonicalUrl = `https://www.pulseaibrief.com/blog/${slug}`
@@ -67,7 +69,9 @@ export default function BlogPost({ frontmatter, content, slug }) {
           </figure>
         ) : null}
         <div className="article-body"><ReactMarkdown>{content}</ReactMarkdown></div>
+        <ShareBar url={canonicalUrl} title={frontmatter.title} />
         <SignupBox idPrefix="blog" />
+        <RelatedReads items={related} />
         <div className="card-footer" style={{ marginTop: '36px' }}>
           <Link href="/blog" className="read-more">Explore more from the PulseAI Blog →</Link>
         </div>
@@ -89,5 +93,5 @@ export async function getStaticProps({ params }) {
   const filePath = path.join(process.cwd(), 'posts', `${params.slug}.md`)
   const fileContents = fs.readFileSync(filePath, 'utf8')
   const { data, content } = matter(fileContents)
-  return { props: { frontmatter: JSON.parse(JSON.stringify(data)), content, slug: params.slug } }
+  return { props: { frontmatter: JSON.parse(JSON.stringify(data)), content, slug: params.slug, related: getRelated(`/blog/${params.slug}`) } }
 }

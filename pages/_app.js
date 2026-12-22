@@ -37,6 +37,7 @@ export default function App({ Component, pageProps }) {
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="canonical" href={canonical} />
+        <link rel="alternate" type="application/rss+xml" title="PulseAI" href={`${SITE_URL}/feed.xml`} />
         <meta name="theme-color" content="#2563eb" />
         <meta name="google-site-verification" content="wJGArdQFFxsvl_09GnEoAe-lIy6qLGGIXOgKmbovjYI" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
