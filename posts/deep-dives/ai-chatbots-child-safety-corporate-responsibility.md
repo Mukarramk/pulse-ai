@@ -16,7 +16,7 @@ tags:
   - Google Gemini
   - child online safety
 keywords: "AI chatbot child safety, AI companions, NCPCR child safety guidelines 2026, AI regulation India, Character.AI, Google Gemini, child online safety"
-imageAlt: "A young person seen from behind using a smartphone in a quiet home setting, illustrating concerns about children's relationships with AI chatbots."
+imageAlt: "A young person using a smartphone at home, illustrating concerns about AI chatbots and child safety."
 imageCaption: "As conversational AI becomes part of childhood, safety depends on more than parental settings."
 premium: true
 publicSummary: |
