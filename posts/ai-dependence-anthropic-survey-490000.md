@@ -6,6 +6,9 @@ date: "2026-12-24"
 dateModified: "2026-12-24"
 author: "PulseAI Editorial Desk"
 excerpt: "In Anthropic's interviews with nearly half a million Claude users, 215,038 independently raised concerns about relying on AI too much. The finding is striking—but its limits matter."
+image: "/images/Wide Dynapic Anthropic image.png"
+imageAlt: "Illustration accompanying PulseAI's analysis of AI overreliance and Anthropic's interviews with Claude users."
+imageCaption: "The question is not only what AI can do for us, but what we may stop doing for ourselves."
 method: "Independent PulseAI analysis based on Anthropic's primary study, peer-reviewed research in npj Digital Medicine, University of British Columbia research, and India's NCPCR draft guidelines. The Anthropic sample consists of Claude users who opted into an interview; it is not a representative sample of the global population."
 ---
 
