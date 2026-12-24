@@ -108,7 +108,7 @@ The goal should not be to make people use AI less for its own sake. It should be
 1. [Anthropic — What Half a Million People Want from AI (10 December 2026)](https://www.anthropic.com/institute/your-thoughts-on-ai/analysis/)
 2. [Business Insider — People confessed their fears of overreliance on AI to Anthropic (December 2026)](https://www.businessinsider.com/people-confessed-their-fears-of-overreliance-on-ai-to-anthropic-2026-12)
 3. [University of British Columbia — Are you addicted to your AI chatbot? It might be by design (27 April 2026)](https://news.ubc.ca/2026/04/are-you-addicted-to-your-ai-chatbot-it-might-be-by-design/)
-4. [ACM — The AI Genie Phenomenon and Three Types of AI Chatbot Addiction (2026)](https://arxiv.org/abs/2601.13348)
+4. [ACM — The AI Genie Phenomenon and Three Types of AI Chatbot Addiction (2026)](https://doi.org/10.1145/3772318.3790896)
 5. [npj Digital Medicine — A scoping review on the mental health harms of LLM-based chatbots (20 August 2026)](https://www.nature.com/articles/s41746-026-03054-x)
 6. [Press Information Bureau — Public comments invited on draft child-safety guidelines for social media and gaming platforms (19 December 2026)](https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2351929&lang=1&reg=1)
 
