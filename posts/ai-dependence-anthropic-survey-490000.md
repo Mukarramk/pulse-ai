@@ -7,9 +7,6 @@ dateModified: "2026-12-24"
 author: "PulseAI Editorial Desk"
 excerpt: "In Anthropic's interviews with nearly half a million Claude users, 215,038 independently raised concerns about relying on AI too much. The finding is striking—but its limits matter."
 method: "Independent PulseAI analysis based on Anthropic's primary study, peer-reviewed research in npj Digital Medicine, University of British Columbia research, and India's NCPCR draft guidelines. The Anthropic sample consists of Claude users who opted into an interview; it is not a representative sample of the global population."
-image: "/images/ai-overreliance-human-agency.png"
-imageAlt: "A woman considers an AI interface as a glowing digital neural network represents the relationship between human thinking and artificial intelligence."
-imageCaption: "The question is no longer only what AI can do for us, but what we may stop doing for ourselves."
 ---
 
 *In interviews with nearly half a million Claude users, 215,038 raised concerns about relying on AI too much—even though Anthropic says it did not ask about overreliance directly. The finding is striking. It is also easy to overstate.*
