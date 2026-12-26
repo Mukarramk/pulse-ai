@@ -41,12 +41,18 @@ jobs:
       - name: Discover official source updates
         run: node scripts/tracker-intake.js
 
-      - name: Upload candidate-only inbox
+      - name: Write discovery manifest
+        run: |
+          node -e 'const fs=require("fs"); const dir="data/trackers/inbox"; const names=fs.existsSync(dir)?fs.readdirSync(dir).filter(name=>name.endsWith(".json")):[]; fs.mkdirSync("data",{recursive:true}); fs.writeFileSync("data/tracker-intake-manifest.json", JSON.stringify({schemaVersion:1,generatedAt:new Date().toISOString(),candidateCount:names.length},null,2)+"\\n")'
+
+      - name: Upload candidate-only inbox and manifest
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: tracker-candidates
-          path: data/trackers/inbox/*.json
-          if-no-files-found: ignore
+          path: |
+            data/trackers/inbox/*.json
+            data/tracker-intake-manifest.json
+          if-no-files-found: error
           retention-days: 1
 
   editorial-review-pr:
@@ -69,12 +75,10 @@ jobs:
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: tracker-candidates
-          path: data/trackers/inbox
-        continue-on-error: true
+          path: .
 
       - name: Validate candidate-only artifact
         run: |
-          mkdir -p data/trackers/inbox
           node scripts/validate-tracker-inbox.js
 
       - name: Open or update editorial review pull request
