@@ -45,7 +45,7 @@ export default function IndiaPolicyTracker() {
           <p className={styles.methodNote}>The tracker is selective, not an exhaustive legal database. Always consult the linked official document and the latest official notification before making a compliance or legal decision.</p>
         </section>
         <div id="tracker-subscribe" className={styles.signupWrap}>
-          <SignupBox idPrefix="india-policy" heading="Stay informed as this tracker changes" sub="Receive PulseAI's daily AI brief and important updates on new records, status changes, policy deadlines and corrections. Free, with confirmation by email." />
+          <SignupBox idPrefix="india-policy" heading="Stay informed as this tracker changes" sub="Get PulseAI's daily AI brief. Selected India AI policy developments may be covered in the brief; this signup does not create separate tracker alerts." />
         </div>
       </div>
     </SiteChrome>
