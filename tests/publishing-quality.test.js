@@ -5,7 +5,8 @@ const {
   normalizeItem,
   extractImageUrls,
   extractArticleText,
-  isAllowedSourceHost
+  isAllowedSourceHost,
+  isAllowedFeedContentType
 } = require('../lib/rss')
 const { cleanSourceContent, verifyArticle } = require('../lib/gemini')
 const { storyTitleSimilarity, newsletterPublisherKey, batchDeliveryIdempotencyKey, isAmbiguousProviderError, sendChunk } = require('../lib/newsletter')
@@ -229,4 +230,11 @@ test('Resend webhook validation rejects malformed payloads, timestamps and deliv
  assert.equal(validateResendEvent({type:'email.delivered',data:{tags:{pulseai_delivery:'not-a-uuid'}},created_at:'2026-12-26T10:00:00.000Z'}).valid,false)
  const valid=validateResendEvent({type:'email.delivered',data:{email_id:'mail_123',tags:{pulseai_delivery:'123e4567-e89b-12d3-a456-426614174000'}},created_at:'2026-12-26T10:00:00.000Z'})
  assert.equal(valid.valid,true);assert.equal(valid.providerMessageId,'mail_123');assert.equal(valid.deliveryToken,'123e4567-e89b-12d3-a456-426614174000')
+})
+
+test('feed content types are strict by default with explicit source-specific exceptions', () => {
+  assert.equal(isAllowedFeedContentType('application/rss+xml; charset=utf-8'), true)
+  assert.equal(isAllowedFeedContentType('text/plain; charset=utf-8'), false)
+  assert.equal(isAllowedFeedContentType('text/plain; charset=utf-8', ['text/plain']), true)
+  assert.equal(isAllowedFeedContentType('text/html', ['text/plain']), false)
 })
