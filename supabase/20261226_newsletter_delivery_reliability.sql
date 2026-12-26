@@ -34,9 +34,6 @@ CREATE TABLE IF NOT EXISTS public.newsletter_deliveries (
 
 CREATE INDEX IF NOT EXISTS newsletter_deliveries_status_idx
   ON public.newsletter_deliveries (edition_id, status, updated_at);
-CREATE INDEX IF NOT EXISTS newsletter_deliveries_provider_id_idx
-  ON public.newsletter_deliveries (provider_message_id)
-  WHERE provider_message_id IS NOT NULL;
 CREATE UNIQUE INDEX IF NOT EXISTS newsletter_deliveries_delivery_token_uidx
   ON public.newsletter_deliveries (delivery_token);
 
@@ -183,57 +180,6 @@ COMMENT ON TABLE public.newsletter_deliveries IS
 COMMENT ON TABLE public.resend_webhook_events IS
   'Idempotency ledger for verified Resend webhook events.';
 
-CREATE OR REPLACE FUNCTION public.apply_resend_webhook_event(
-  p_event_id text,
-  p_event_type text,
-  p_provider_message_id text,
-  p_status text,
-  p_event_at timestamptz DEFAULT now()
-)
-RETURNS boolean
-LANGUAGE plpgsql
-SECURITY DEFINER
-SET search_path = public
-AS $$
-DECLARE
-  inserted_rows integer;
-BEGIN
-  INSERT INTO public.resend_webhook_events (event_id, event_type, provider_message_id)
-  VALUES (p_event_id, p_event_type, p_provider_message_id)
-  ON CONFLICT (event_id) DO NOTHING;
-  GET DIAGNOSTICS inserted_rows = ROW_COUNT;
-  IF inserted_rows = 0 THEN RETURN false; END IF;
-
-  IF p_provider_message_id IS NOT NULL AND p_status IS NOT NULL THEN
-    UPDATE public.newsletter_deliveries
-       SET status = CASE
-         WHEN status = 'complained' THEN 'complained'
-         WHEN status = 'bounced' AND p_status NOT IN ('delivered') THEN 'bounced'
-         WHEN p_status = 'complained' THEN 'complained'
-         WHEN p_status = 'bounced' THEN 'bounced'
-         WHEN status = 'delivered' THEN 'delivered'
-         WHEN p_status = 'delivered' THEN 'delivered'
-         WHEN p_status = 'delayed' THEN 'delayed'
-         WHEN p_status = 'accepted' AND status = 'pending' THEN 'accepted'
-         ELSE status
-       END,
-       delivered_at = CASE WHEN p_status = 'delivered' THEN COALESCE(delivered_at, p_event_at) ELSE delivered_at END,
-       updated_at = now()
-     WHERE provider_message_id = p_provider_message_id;
-  END IF;
-  RETURN true;
-END;
-$$;
-
-REVOKE ALL ON FUNCTION public.apply_resend_webhook_event(text, text, text, text, timestamptz) FROM PUBLIC, anon, authenticated;
-GRANT EXECUTE ON FUNCTION public.apply_resend_webhook_event(text, text, text, text, timestamptz) TO service_role;
-
--- Ensure provider message IDs map to exactly one recipient row.
-CREATE UNIQUE INDEX IF NOT EXISTS newsletter_deliveries_provider_id_uidx
-  ON public.newsletter_deliveries (provider_message_id)
-  WHERE provider_message_id IS NOT NULL;
-
--- Idempotently reconcile signed provider events and maintain true delivery counts.
 CREATE OR REPLACE FUNCTION public.apply_resend_webhook_event(
   p_event_id text,
   p_event_type text,
