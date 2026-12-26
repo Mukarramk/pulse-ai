@@ -78,8 +78,8 @@ CREATE OR REPLACE FUNCTION public.reserve_newsletter_edition(
 )
 RETURNS SETOF public.newsletter_editions
 LANGUAGE sql
-SECURITY DEFINER
-SET search_path = pg_catalog, public
+SECURITY INVOKER
+SET search_path = ''
 AS $$
   INSERT INTO public.newsletter_editions (
     edition_date, story_ids, selected_stories, lease_token, lease_expires_at
@@ -109,7 +109,7 @@ DROP FUNCTION IF EXISTS public.claim_newsletter_deliveries(uuid, integer, intege
 
 CREATE OR REPLACE FUNCTION public.claim_newsletter_deliveries(p_edition_id uuid, p_lease_token uuid, p_limit integer DEFAULT 10, p_lease_seconds integer DEFAULT 90)
 RETURNS SETOF public.newsletter_deliveries
-LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public
+LANGUAGE plpgsql SECURITY INVOKER SET search_path = ''
 AS $$
 BEGIN
   PERFORM 1 FROM public.newsletter_editions
@@ -145,8 +145,8 @@ CREATE OR REPLACE FUNCTION public.finish_newsletter_edition(
 )
 RETURNS boolean
 LANGUAGE plpgsql
-SECURITY DEFINER
-SET search_path = pg_catalog, public
+SECURITY INVOKER
+SET search_path = ''
 AS $$
 BEGIN
   IF p_status NOT IN ('partial', 'completed', 'failed') THEN
@@ -203,7 +203,7 @@ CREATE FUNCTION public.apply_resend_webhook_event(
  p_event_id text, p_event_type text, p_provider_message_id text, p_status text,
  p_event_at timestamptz DEFAULT now(), p_delivery_token uuid DEFAULT NULL
 )
-RETURNS text LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public
+RETURNS text LANGUAGE plpgsql SECURITY INVOKER SET search_path = ''
 AS $$
 DECLARE inserted_rows integer; affected_edition uuid;
 BEGIN
@@ -251,8 +251,8 @@ GRANT EXECUTE ON FUNCTION public.apply_resend_webhook_event(text, text, text, te
 CREATE OR REPLACE FUNCTION public.sync_newsletter_story_delivery_counts(p_edition_id uuid)
 RETURNS integer
 LANGUAGE plpgsql
-SECURITY DEFINER
-SET search_path = pg_catalog, public
+SECURITY INVOKER
+SET search_path = ''
 AS $$
 DECLARE
   updated_rows integer;
@@ -276,7 +276,7 @@ GRANT EXECUTE ON FUNCTION public.sync_newsletter_story_delivery_counts(uuid) TO 
 
 DROP FUNCTION IF EXISTS public.finalize_newsletter_edition(uuid, uuid, text);
 CREATE OR REPLACE FUNCTION public.finalize_newsletter_edition(p_edition_id uuid,p_lease_token uuid,p_status text)
-RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public
+RETURNS jsonb LANGUAGE plpgsql SECURITY INVOKER SET search_path = ''
 AS $$
 DECLARE
  v_edition public.newsletter_editions%ROWTYPE;
@@ -326,7 +326,7 @@ REVOKE ALL ON FUNCTION public.finalize_newsletter_edition(uuid,uuid,text) FROM P
 GRANT EXECUTE ON FUNCTION public.finalize_newsletter_edition(uuid,uuid,text) TO service_role;
 
 CREATE OR REPLACE FUNCTION public.reconcile_resend_webhook_events(p_edition_id uuid)
-RETURNS integer LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public
+RETURNS integer LANGUAGE plpgsql SECURITY INVOKER SET search_path = ''
 AS $$
 DECLARE e public.resend_webhook_events%ROWTYPE; affected uuid; matched_count integer:=0; mapped_status text;
 BEGIN
