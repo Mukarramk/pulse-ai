@@ -39,7 +39,7 @@ The archive retains the source excerpt, SHA-256 content hash, source fetch times
 
 The system may use only image URLs declared in the publisher's RSS item (media metadata, enclosure or article-body image tags). It extracts up to three distinct images, rejects obvious tracking/decorative assets and tiny images, and keeps the publisher link and source attribution visible.
 
-Do not use unrelated stock imagery, hotlink arbitrary search results or invent an image credit. If a source provides no suitable image, the story may publish without one rather than displaying a misleading visual.
+Do not use unrelated stock imagery, hotlink arbitrary search results or invent an image credit. If a source provides no suitable image, the story may publish without one rather than displaying a misleading visual. RSS inclusion alone does not grant republication rights: confirm each publisher's feed/image reuse terms before enabling its images in production, and disable image display for sources whose terms do not permit reuse.
 
 Image alt text should describe the story context; captions identify the publisher supplying the image when that information is available.
 
