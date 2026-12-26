@@ -24,6 +24,7 @@ export default function ArticlePage({ article }) {
   }
 
   const paragraphs = (article.story || '').split(/\n\s*\n/).filter(Boolean)
+  const additionalImages = (article.imageUrls || []).filter(url => url && url !== article.imageUrl).slice(0, 2)
   return (
     <>
       <Head>
@@ -39,7 +40,7 @@ export default function ArticlePage({ article }) {
           description: article.description || article.title,
           datePublished: article.publishedIso || undefined,
           dateModified: article.publishedIso || undefined,
-          image: article.imageUrl ? [article.imageUrl] : undefined,
+          image: article.imageUrls && article.imageUrls.length ? article.imageUrls : (article.imageUrl ? [article.imageUrl] : undefined),
           articleSection: article.category,
           isAccessibleForFree: !article.isLocked,
           author: { '@type': 'Organization', name: 'PulseAI Editorial Desk', url: SITE_URL },
@@ -57,9 +58,12 @@ export default function ArticlePage({ article }) {
           </p>
 
           {article.imageUrl ? (
-            <div style={{ width: '100%', maxHeight: '400px', overflow: 'hidden', borderRadius: '12px', marginBottom: '32px', background: '#f1f5f9' }}>
-              <img src={article.imageUrl} alt="" style={{ width: '100%', height: 'auto', display: 'block', objectFit: 'cover' }} />
-            </div>
+            <figure style={{ margin: '0 0 32px', width: '100%' }}>
+              <div style={{ width: '100%', maxHeight: '480px', overflow: 'hidden', borderRadius: '12px', background: '#f1f5f9' }}>
+                <img src={article.imageUrl} alt={article.title} style={{ width: '100%', height: 'auto', display: 'block', objectFit: 'cover' }} />
+              </div>
+              {article.source ? <figcaption className="meta" style={{ marginTop: '8px', fontSize: '12px' }}>Image supplied via {article.source}.</figcaption> : null}
+            </figure>
           ) : null}
 
           {article.isLocked ? (
@@ -82,6 +86,17 @@ export default function ArticlePage({ article }) {
               {article.legacySummary ? <p>{article.legacySummary}</p> : <p>The original story details are being reviewed for the permanent archive.</p>}
             </section>
           )}
+
+          {additionalImages.length ? (
+            <section className="article-image-gallery" aria-label="Additional story images">
+              {additionalImages.map((url, index) => (
+                <figure key={url} style={{ margin: 0 }}>
+                  <img src={url} alt={article.title + ' — additional image ' + (index + 1)} loading="lazy" />
+                  {article.source ? <figcaption>Image supplied via {article.source}.</figcaption> : null}
+                </figure>
+              ))}
+            </section>
+          ) : null}
 
           {article.sourceUrl ? (
             <section style={{ marginTop: '48px', paddingTop: '24px', borderTop: '1px solid var(--border)' }}>
@@ -108,7 +123,7 @@ export async function getServerSideProps({ params, req, res }) {
     const supabase = getServerSupabase()
     const { data, error } = await supabase
       .from('pulse_articles')
-      .select('article_id, article_title, source, source_url, category, story, take_email, image_url, published_at, generated_at')
+      .select('article_id, article_title, source, source_url, category, story, take_email, image_url, image_urls, published_at, generated_at')
       .eq('article_id', slug)
       .maybeSingle()
 
@@ -133,6 +148,7 @@ export async function getServerSideProps({ params, req, res }) {
           legacySummary: !isLocked && !data.story ? (data.take_email || null) : null,
           description: visibleStory ? visibleStory.slice(0, 180) : 'A curated PulseAI news story.',
           imageUrl: safeUrl(data.image_url) || null,
+          imageUrls: Array.isArray(data.image_urls) ? data.image_urls.map(safeUrl).filter(Boolean).slice(0, 3) : (safeUrl(data.image_url) ? [safeUrl(data.image_url)] : []),
           dateLabel: new Date(data.published_at || data.generated_at).toLocaleDateString('en-IN', {
             weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Kolkata'
           }),
