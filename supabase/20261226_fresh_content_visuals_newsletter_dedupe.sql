@@ -7,15 +7,28 @@ ALTER TABLE public.pulse_articles
 ALTER TABLE public.pulse_takes
   ADD COLUMN IF NOT EXISTS image_urls jsonb NOT NULL DEFAULT '[]'::jsonb;
 
-ALTER TABLE public.pulse_articles
-  ADD CONSTRAINT pulse_articles_image_urls_is_array
-  CHECK (jsonb_typeof(image_urls) = 'array')
-  NOT VALID;
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conname = 'pulse_articles_image_urls_is_array'
+      AND conrelid = 'public.pulse_articles'::regclass
+  ) THEN
+    ALTER TABLE public.pulse_articles
+      ADD CONSTRAINT pulse_articles_image_urls_is_array
+      CHECK (jsonb_typeof(image_urls) = 'array') NOT VALID;
+  END IF;
 
-ALTER TABLE public.pulse_takes
-  ADD CONSTRAINT pulse_takes_image_urls_is_array
-  CHECK (jsonb_typeof(image_urls) = 'array')
-  NOT VALID;
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conname = 'pulse_takes_image_urls_is_array'
+      AND conrelid = 'public.pulse_takes'::regclass
+  ) THEN
+    ALTER TABLE public.pulse_takes
+      ADD CONSTRAINT pulse_takes_image_urls_is_array
+      CHECK (jsonb_typeof(image_urls) = 'array') NOT VALID;
+  END IF;
+END $$;
 
 CREATE TABLE IF NOT EXISTS public.newsletter_story_history (
   article_id text PRIMARY KEY,
