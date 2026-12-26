@@ -12,7 +12,7 @@ module.exports = [
 
   // Primary sources: useful for announcements, but company claims must remain attributed.
   { title: "OpenAI News", url: "https://openai.com/news/rss.xml", allowedFeedHosts: ["openai.com"], kind: "primary" },
-  { title: "Anthropic News", url: "https://raw.githubusercontent.com/Olshansk/rss-feeds/refs/heads/main/feeds/feed_anthropic_news.xml", allowedFeedHosts: ["raw.githubusercontent.com"], kind: "primary", articleHosts: ["anthropic.com"] },
+  { title: "Anthropic News", url: "https://raw.githubusercontent.com/Olshansk/rss-feeds/refs/heads/main/feeds/feed_anthropic_news.xml", allowedFeedHosts: ["raw.githubusercontent.com"], allowedFeedContentTypes: ["text/plain"], kind: "primary", articleHosts: ["anthropic.com"] },
   { title: "Hugging Face Blog", url: "https://huggingface.co/blog/feed.xml", allowedFeedHosts: ["huggingface.co"], kind: "primary" },
   { title: "Google DeepMind", url: "https://deepmind.google/blog/rss.xml", allowedFeedHosts: ["deepmind.google"], kind: "primary" },
   { title: "Google AI Blog", url: "https://blog.google/innovation-and-ai/technology/ai/rss/", allowedFeedHosts: ["blog.google"], kind: "primary" },
