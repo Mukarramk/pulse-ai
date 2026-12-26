@@ -93,3 +93,16 @@ Store the webhook signing secret in the deployment environment as `RESEND_WEBHOO
 ### Dependency audit note
 
 The Resend Node SDK is pinned to `6.51.2`. The full lockfile audit still reports four high-severity advisories through Resend's optional `@react-email/render` peer chain (`html-to-text`, `htmlparser2` and `domutils`). On Node 24, `npm ci` reported zero vulnerabilities in the installed dependency tree; the full audit continues to report the optional peer packages recorded in the lockfile. PulseAI sends prebuilt HTML strings and does not import or invoke React Email rendering. The audit's forced remediation proposes downgrading the optional peer to `0.0.3`; that forced graph change is not accepted without compatibility evidence. Keep this residual finding visible, monitor upstream fixes, and rerun the full audit before release. Do not describe the dependency tree as vulnerability-free.
+
+
+## Newsletter delivery recovery controls
+
+Recipient claims require the active edition lease token. The database finalisation RPC locks the edition and its recipient rows, derives the final state from those rows, writes the story-history ledger and releases the lease in one transaction. The application treats a missing/false finalisation result as lost ownership and stops.
+
+Verified Resend events are recorded in `resend_webhook_events`. The `processing_status` field distinguishes `matched`, `unmatched` and `ignored` events. Unmatched events are retained rather than silently treated as processed; the sender attempts reconciliation after provider message IDs have been persisted. An unmatched event or a recipient with status `unknown` must be reviewed against the Resend event log before any manual state change. Never automatically resend an ambiguous `unknown` delivery.
+
+The two database migrations must be applied in timestamp order on an isolated staging database first:
+1. `20261226_fresh_content_visuals_newsletter_dedupe.sql`
+2. `20261226_newsletter_delivery_reliability.sql`
+
+Apply each migration twice in staging to verify idempotency. Validate RLS, grants, function ownership/search paths, event ordering, lease expiry and recovery before requesting production approval. These migrations are not applied by the application and must not be run against production without separate explicit approval.
