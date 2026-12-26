@@ -350,8 +350,8 @@ BEGIN
        delivered_at = CASE WHEN p_status = 'delivered' THEN COALESCE(delivered_at, p_event_at) ELSE delivered_at END,
        lease_expires_at = NULL,
        updated_at = now()
-     WHERE (p_provider_message_id IS NOT NULL AND provider_message_id = p_provider_message_id)
-        OR (p_delivery_token IS NOT NULL AND delivery_token = p_delivery_token)
+     WHERE (p_delivery_token IS NOT NULL AND delivery_token = p_delivery_token)
+        OR (p_delivery_token IS NULL AND p_provider_message_id IS NOT NULL AND provider_message_id = p_provider_message_id)
      RETURNING edition_id INTO affected_edition;
 
     IF affected_edition IS NOT NULL THEN
