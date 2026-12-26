@@ -7,6 +7,14 @@ ALTER TABLE public.pulse_articles
 ALTER TABLE public.pulse_takes
   ADD COLUMN IF NOT EXISTS image_urls jsonb NOT NULL DEFAULT '[]'::jsonb;
 
+ALTER TABLE public.pulse_articles
+  ADD COLUMN IF NOT EXISTS source_excerpt text,
+  ADD COLUMN IF NOT EXISTS source_content_hash text,
+  ADD COLUMN IF NOT EXISTS source_fetched_at timestamptz,
+  ADD COLUMN IF NOT EXISTS verification_status text,
+  ADD COLUMN IF NOT EXISTS verification_details jsonb,
+  ADD COLUMN IF NOT EXISTS generation_model text;
+
 DO $$
 BEGIN
   IF NOT EXISTS (
