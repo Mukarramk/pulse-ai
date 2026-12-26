@@ -104,6 +104,20 @@ test('rejects an approved or published candidate', () => {
   }
 })
 
+test('rejects a candidate ID that does not match its canonical source URL', () => {
+  const { root, inbox } = fixture(1)
+  try {
+    fs.writeFileSync(path.join(inbox, id + '.json'), JSON.stringify(validCandidate({
+      sourceUrl: 'https://pib.gov.in/a-different-source',
+    })))
+    const result = run(root)
+    assert.notEqual(result.status, 0)
+    assert.match(result.stderr, /ID does not match the canonical source URL/)
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true })
+  }
+})
+
 test('rejects a source URL outside the shared allow-list', () => {
   const { root, inbox } = fixture(1)
   try {
