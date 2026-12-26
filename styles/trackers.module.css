@@ -58,7 +58,8 @@
   max-width: 850px; margin: 14px 0 7px; font-family: Georgia, 'Times New Roman', serif;
   font-size: clamp(24px, 3vw, 34px); font-weight: 500; letter-spacing: -.025em; line-height: 1.18;
 }
-.authority { margin: 0 0 14px; color: var(--muted); font-size: 13px; font-weight: 700; }
+.authority { margin: 0 0 3px; color: var(--muted); font-size: 13px; font-weight: 700; }
+.stage { margin: 0 0 14px; color: var(--muted); font-size: 12px; }
 .summary, .impact p:last-child { color: var(--muted); font-size: 14px; line-height: 1.8; }
 .impact { margin: 20px 0; padding: 17px 18px; border-left: 2px solid var(--primary); background: var(--card); }
 .impact p:last-child { margin: 0; color: var(--fg); }
