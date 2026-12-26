@@ -55,3 +55,23 @@ The accountable reviewer is the PulseAI editorial desk. A named editor must be a
 A later AI-assisted triage stage may extract candidate entities, dates, document types, relevant passages and suggested status labels, each linked to source evidence. It must label uncertainty and abstain when evidence is insufficient. AI output remains a draft recommendation; it cannot approve, merge or publish. Any hosted model/API integration requires an explicit cost, privacy and provider review before activation.
 
 The workflow currently monitors the approved PIB and FTC RSS feeds only. It is not yet comprehensive coverage of every regulator, court, company notice or jurisdiction. Additional official feeds should be added in reviewed batches, with feed reliability and host allow-lists tested.
+
+
+## Security hardening baseline
+
+The tracker intake workflow separates unprivileged discovery from the write-enabled editorial-PR step. Repository-wide workflow permissions default to read-only; only the PR job receives contents and pull-request write permissions. Candidate JSON crosses the job boundary as a short-lived artifact and is schema-checked before Git operations. The write-enabled job does not execute candidate content as code.
+
+The workflow checks out source with persisted credentials disabled. GitHub CLI supplies Git authentication through its credential helper; the workflow does not embed the token in the remote URL. Third-party Actions are pinned to reviewed commit SHAs.
+
+Feed retrieval uses HTTPS only, exact host allow-lists, manual redirect handling with a three-hop cap, a 15-second timeout and a 1 MiB response limit. Redirect destinations are revalidated before requesting them. Item URLs are resolved and validated against the same source allow-list. Invalid publication dates are rejected rather than silently treated as current. Candidate files are bounded and remain explicitly unpublished and unapproved.
+
+Public tracker validation requires a real calendar date and an HTTPS URL on the maintained primary-source host allow-list. This is a technical gate, not proof that a source document supports every editorial claim; a human editor must still open and verify the primary document.
+
+Run `npm test`, `node scripts/validate-trackers.js` and `node scripts/validate-tracker-inbox.js` during review. Tests cover URL allow-list boundaries, credentials, ports, malformed dates and URL normalization. No AI model, public publishing permission, production credential or database access is added by this hardening change.
+
+## Remaining review items
+
+- Confirm the exact source-host allow-list whenever feeds or public primary sources are added.
+- Review GitHub repository rulesets and Vercel preview protection separately; this code change does not modify either setting.
+- Test the workflow in an isolated preview/Actions run before considering merge.
+- Keep AI-assisted evidence extraction, independent verification and dedicated tracker-alert subscriptions as separate future work items; none is implied by this intake hardening.
