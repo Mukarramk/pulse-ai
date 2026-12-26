@@ -1,5 +1,5 @@
 import { createClient } from '@supabase/supabase-js'
-import { verifyResendWebhook, resendEventStatus } from '../../../lib/resend-webhook'
+import { verifyResendWebhook, resendEventStatus, validateResendEvent } from '../../../lib/resend-webhook'
 
 export const config = { api: { bodyParser: false } }
 
@@ -8,7 +8,7 @@ async function readRawBody(req, maxBytes = 64 * 1024) {
   let size = 0
   for await (const chunk of req) {
     size += chunk.length
-    if (size > maxBytes) throw new Error('Webhook payload too large')
+    if (size > maxBytes) { const error = new Error('Webhook payload too large'); error.code = 'PAYLOAD_TOO_LARGE'; throw error }
     chunks.push(chunk)
   }
   return Buffer.concat(chunks)
@@ -26,8 +26,8 @@ export default async function handler(req, res) {
   let rawBody
   try {
     rawBody = await readRawBody(req)
-  } catch (_) {
-    return res.status(413).json({ error: 'Webhook payload too large' })
+  } catch (error) {
+    return res.status(error?.code === 'PAYLOAD_TOO_LARGE' ? 413 : 400).json({ error: error?.code === 'PAYLOAD_TOO_LARGE' ? 'Webhook payload too large' : 'Webhook body could not be read' })
   }
 
   if (!verifyResendWebhook(rawBody, req.headers, secret)) {
@@ -40,16 +40,13 @@ export default async function handler(req, res) {
   }
 
   const eventId = req.headers['svix-id']
-  const eventType = typeof event.type === 'string' ? event.type : ''
-  const providerMessageId = event.data && (event.data.email_id || event.data.id)
+  const validation = validateResendEvent(event)
+  if (!validation.valid || typeof eventId !== 'string' || !eventId.trim()) return res.status(400).json({ error: 'Invalid webhook event structure' })
+  const eventType = validation.eventType
+  const providerMessageId = validation.providerMessageId
+  const deliveryToken = validation.deliveryToken
+  const eventAt = validation.eventAt
   const status = resendEventStatus(eventType)
-  const rawTags = event.data && event.data.tags
-  const deliveryToken = Array.isArray(rawTags)
-    ? (rawTags.find(tag => tag && tag.name === 'pulseai_delivery') || {}).value
-    : rawTags && rawTags.pulseai_delivery
-  const eventAt = event.created_at && !Number.isNaN(Date.parse(event.created_at))
-    ? new Date(event.created_at).toISOString()
-    : new Date().toISOString()
 
   try {
     const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY)
