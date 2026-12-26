@@ -1,0 +1,74 @@
+name: PulseAI Tracker Source Intake
+
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: pulseai-tracker-intake
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Validate published tracker records
+        run: node scripts/validate-trackers.js
+
+      - name: Prepare intake branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "PulseAI Tracker Intake"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code --heads origin automation/tracker-intake >/dev/null 2>&1; then
+            git fetch origin automation/tracker-intake
+            git checkout -B automation/tracker-intake origin/automation/tracker-intake
+            git merge origin/main --no-edit
+          else
+            git checkout -b automation/tracker-intake
+          fi
+
+      - name: Discover official source updates
+        run: node scripts/tracker-intake.js
+
+      - name: Open or update review pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain -- data/trackers/inbox)" ]; then
+            echo "No new source candidates."
+            exit 0
+          fi
+          git add data/trackers/inbox
+          git commit -m "chore: collect tracker source candidates"
+          git push origin automation/tracker-intake
+          PR_STATE="$(gh pr view automation/tracker-intake --repo "${GITHUB_REPOSITORY}" --json state --jq .state 2>/dev/null || true)"
+          if [ "$PR_STATE" = "OPEN" ]; then
+            gh pr edit automation/tracker-intake --repo "${GITHUB_REPOSITORY}" --title "Tracker source intake — editorial review required" --body "Automated discovery has added source candidates to data/trackers/inbox. These are not published tracker entries. Editors must open each primary source, verify claims and legal status, check for duplicates, and manually promote approved records into the public tracker data."
+          else
+            gh pr create --repo "${GITHUB_REPOSITORY}" --base main --head automation/tracker-intake --title "Tracker source intake — editorial review required" --body "Automated discovery has added source candidates to data/trackers/inbox. These are not published tracker entries. Editors must open each primary source, verify claims and legal status, check for duplicates, and manually promote approved records into the public tracker data."
+          fi
