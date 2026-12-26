@@ -44,6 +44,10 @@ function isFresh(pubDate, nowMs) {
   return age >= -FUTURE_DATE_TOLERANCE_MS && age <= MAX_SOURCE_AGE_MS
 }
 
+function publisherKey(url, fallback) {
+  try { return new URL(url).hostname.toLowerCase().replace(/^www\\./, '') } catch (_) { return String(fallback || '').toLowerCase() }
+}
+
 function isNearDuplicate(candidate, recent) {
   return recent.some(item =>
     item.article_id === candidate.id ||
@@ -69,7 +73,7 @@ export default async function handler(req, res) {
     const [feedResult, recentResult] = await Promise.all([
       fetchAllFeeds(),
       supabase.from('pulse_articles')
-        .select('article_id, article_title, source, generated_at')
+        .select('article_id, article_title, source, source_url, generated_at')
         .gte('generated_at', duplicateSince)
         .order('generated_at', { ascending: false })
         .limit(500)
@@ -86,7 +90,7 @@ export default async function handler(req, res) {
     const recentSourceCounts = new Map()
     for (const item of recent) {
       if (!item.source || !item.generated_at || new Date(item.generated_at).getTime() < new Date(sourceWindowSince).getTime()) continue
-      const key = item.source.toLowerCase()
+      const key = publisherKey(item.source_url, item.source)
       recentSourceCounts.set(key, (recentSourceCounts.get(key) || 0) + 1)
     }
 
@@ -105,7 +109,7 @@ export default async function handler(req, res) {
         continue
       }
 
-      const sourceKey = String(candidate.source || '').toLowerCase()
+      const sourceKey = publisherKey(candidate.link, candidate.source)
       if (sourceKey && (recentSourceCounts.get(sourceKey) || 0) >= SOURCE_DAILY_LIMIT) {
         skipped.push({ headline: candidate.title, publisher: candidate.source, reason: 'publisher diversity limit reached' })
         continue
