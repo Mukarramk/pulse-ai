@@ -44,7 +44,7 @@ export default function AccountabilityTracker() {
           <p className={styles.methodNote}>Coverage is selective and limited by the availability of reliable public documentation. Absence from this tracker does not mean that no incident or investigation exists.</p>
         </section>
         <div id="tracker-subscribe" className={styles.signupWrap}>
-          <SignupBox idPrefix="accountability" heading="Stay informed as this tracker changes" sub="Receive PulseAI's daily AI brief and important updates on new records, status changes, policy deadlines and corrections. Free, with confirmation by email." />
+          <SignupBox idPrefix="accountability" heading="Stay informed as this tracker changes" sub="Get PulseAI's daily AI brief. Selected accountability developments may be covered in the brief; this signup does not create separate tracker alerts." />
         </div>
       </div>
     </SiteChrome>
