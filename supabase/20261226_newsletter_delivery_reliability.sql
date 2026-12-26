@@ -56,6 +56,8 @@ CREATE TABLE IF NOT EXISTS public.resend_webhook_events (
   event_type text NOT NULL,
   provider_message_id text,
   delivery_token uuid,
+  processing_status text NOT NULL DEFAULT 'unmatched' CHECK (processing_status IN ('unmatched', 'matched', 'ignored')),
+  matched_at timestamptz,
   received_at timestamptz NOT NULL DEFAULT now()
 );
 
@@ -77,7 +79,7 @@ CREATE OR REPLACE FUNCTION public.reserve_newsletter_edition(
 RETURNS SETOF public.newsletter_editions
 LANGUAGE sql
 SECURITY DEFINER
-SET search_path = public
+SET search_path = pg_catalog, public
 AS $$
   INSERT INTO public.newsletter_editions (
     edition_date, story_ids, selected_stories, lease_token, lease_expires_at
@@ -103,48 +105,35 @@ AS $$
   RETURNING *;
 $$;
 
-CREATE OR REPLACE FUNCTION public.claim_newsletter_deliveries(
-  p_edition_id uuid,
-  p_limit integer DEFAULT 10,
-  p_lease_seconds integer DEFAULT 90
-)
+DROP FUNCTION IF EXISTS public.claim_newsletter_deliveries(uuid, integer, integer);
+
+CREATE OR REPLACE FUNCTION public.claim_newsletter_deliveries(p_edition_id uuid, p_lease_token uuid, p_limit integer DEFAULT 10, p_lease_seconds integer DEFAULT 90)
 RETURNS SETOF public.newsletter_deliveries
-LANGUAGE plpgsql
-SECURITY DEFINER
-SET search_path = public
+LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public
 AS $$
 BEGIN
-  -- A process that disappeared while sending has an ambiguous provider outcome.
-  -- Do not resend automatically; require provider-event reconciliation.
+  PERFORM 1 FROM public.newsletter_editions
+   WHERE id = p_edition_id AND lease_token = p_lease_token AND lease_expires_at > now() AND status = 'sending'
+   FOR UPDATE;
+  IF NOT FOUND THEN RETURN; END IF;
+
   UPDATE public.newsletter_deliveries
-     SET status = 'unknown',
-         lease_expires_at = NULL,
-         last_error = COALESCE(last_error, 'Execution lease expired; provider outcome requires reconciliation'),
-         updated_at = now()
-   WHERE edition_id = p_edition_id
-     AND status = 'sending'
-     AND lease_expires_at <= now();
+     SET status = 'unknown', lease_expires_at = NULL,
+         last_error = COALESCE(last_error, 'Execution lease expired; provider outcome requires reconciliation'), updated_at = now()
+   WHERE edition_id = p_edition_id AND status = 'sending' AND lease_expires_at <= now();
 
   RETURN QUERY
   WITH picked AS (
-    SELECT edition_id, recipient_email
-      FROM public.newsletter_deliveries
-     WHERE edition_id = p_edition_id
-       AND status IN ('pending', 'failed')
-       AND attempts < 3
-     ORDER BY recipient_email
-     FOR UPDATE SKIP LOCKED
-     LIMIT GREATEST(1, LEAST(p_limit, 100))
+    SELECT edition_id, recipient_email FROM public.newsletter_deliveries
+     WHERE edition_id = p_edition_id AND status IN ('pending', 'failed') AND attempts < 3
+     ORDER BY recipient_email FOR UPDATE SKIP LOCKED LIMIT GREATEST(1, LEAST(p_limit, 100))
   )
   UPDATE public.newsletter_deliveries AS d
-     SET status = 'sending',
-         attempts = d.attempts + 1,
+     SET status = 'sending', attempts = d.attempts + 1,
          lease_expires_at = now() + make_interval(secs => GREATEST(30, LEAST(p_lease_seconds, 300))),
-         last_error = NULL,
-         updated_at = now()
+         last_error = NULL, updated_at = now()
     FROM picked
-   WHERE d.edition_id = picked.edition_id
-     AND d.recipient_email = picked.recipient_email
+   WHERE d.edition_id = picked.edition_id AND d.recipient_email = picked.recipient_email
   RETURNING d.*;
 END;
 $$;
@@ -157,7 +146,7 @@ CREATE OR REPLACE FUNCTION public.finish_newsletter_edition(
 RETURNS boolean
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = public
+SET search_path = pg_catalog, public
 AS $$
 BEGIN
   IF p_status NOT IN ('partial', 'completed', 'failed') THEN
@@ -170,16 +159,18 @@ BEGIN
          updated_at = now(),
          completed_at = CASE WHEN p_status = 'completed' THEN now() ELSE completed_at END
    WHERE id = p_edition_id
-     AND lease_token = p_lease_token;
+     AND lease_token = p_lease_token
+     AND lease_expires_at > now()
+     AND status = 'sending';
   RETURN FOUND;
 END;
 $$;
 
 REVOKE ALL ON FUNCTION public.reserve_newsletter_edition(date, text[], jsonb, uuid, integer) FROM PUBLIC, anon, authenticated;
-REVOKE ALL ON FUNCTION public.claim_newsletter_deliveries(uuid, integer, integer) FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.claim_newsletter_deliveries(uuid, uuid, integer, integer) FROM PUBLIC, anon, authenticated;
 REVOKE ALL ON FUNCTION public.finish_newsletter_edition(uuid, uuid, text) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.reserve_newsletter_edition(date, text[], jsonb, uuid, integer) TO service_role;
-GRANT EXECUTE ON FUNCTION public.claim_newsletter_deliveries(uuid, integer, integer) TO service_role;
+GRANT EXECUTE ON FUNCTION public.claim_newsletter_deliveries(uuid, uuid, integer, integer) TO service_role;
 GRANT EXECUTE ON FUNCTION public.finish_newsletter_edition(uuid, uuid, text) TO service_role;
 
 COMMENT ON TABLE public.newsletter_editions IS
@@ -200,69 +191,52 @@ ALTER TABLE public.newsletter_story_history
 
 ALTER TABLE public.resend_webhook_events
   ADD COLUMN IF NOT EXISTS delivery_token uuid;
+ALTER TABLE public.resend_webhook_events
+  ADD COLUMN IF NOT EXISTS processing_status text NOT NULL DEFAULT 'unmatched';
+ALTER TABLE public.resend_webhook_events
+  ADD COLUMN IF NOT EXISTS matched_at timestamptz;
+ALTER TABLE public.resend_webhook_events DROP CONSTRAINT IF EXISTS resend_webhook_events_processing_status_check;
+ALTER TABLE public.resend_webhook_events ADD CONSTRAINT resend_webhook_events_processing_status_check CHECK (processing_status IN ('unmatched', 'matched', 'ignored'));
 
 CREATE OR REPLACE FUNCTION public.apply_resend_webhook_event(
-  p_event_id text,
-  p_event_type text,
-  p_provider_message_id text,
-  p_status text,
-  p_event_at timestamptz DEFAULT now(),
-  p_delivery_token uuid DEFAULT NULL
+ p_event_id text, p_event_type text, p_provider_message_id text, p_status text,
+ p_event_at timestamptz DEFAULT now(), p_delivery_token uuid DEFAULT NULL
 )
-RETURNS boolean
-LANGUAGE plpgsql
-SECURITY DEFINER
-SET search_path = public
+RETURNS boolean LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public
 AS $$
-DECLARE
-  inserted_rows integer;
-  affected_edition uuid;
+DECLARE inserted_rows integer; affected_edition uuid;
 BEGIN
-  INSERT INTO public.resend_webhook_events (event_id, event_type, provider_message_id, delivery_token)
-  VALUES (p_event_id, p_event_type, p_provider_message_id, p_delivery_token)
-  ON CONFLICT (event_id) DO NOTHING;
-  GET DIAGNOSTICS inserted_rows = ROW_COUNT;
-  IF inserted_rows = 0 THEN RETURN false; END IF;
+ INSERT INTO public.resend_webhook_events(event_id,event_type,provider_message_id,delivery_token,processing_status)
+ VALUES(p_event_id,p_event_type,p_provider_message_id,p_delivery_token,CASE WHEN p_status IS NULL THEN 'ignored' ELSE 'unmatched' END)
+ ON CONFLICT(event_id) DO NOTHING;
+ GET DIAGNOSTICS inserted_rows = ROW_COUNT;
+ IF inserted_rows = 0 THEN RETURN false; END IF;
 
-  IF (p_provider_message_id IS NOT NULL OR p_delivery_token IS NOT NULL) AND p_status IS NOT NULL THEN
-    UPDATE public.newsletter_deliveries
-       SET status = CASE
-         WHEN status = 'complained' THEN 'complained'
-         WHEN status = 'bounced' THEN 'bounced'
-         WHEN p_status = 'complained' THEN 'complained'
-         WHEN p_status = 'bounced' THEN 'bounced'
-         WHEN p_status = 'delivered' THEN 'delivered'
-         WHEN status = 'delivered' THEN 'delivered'
-         WHEN p_status = 'delayed' THEN 'delayed'
-         WHEN p_status = 'accepted' AND status IN ('pending', 'sending', 'failed', 'unknown') THEN 'accepted'
-         WHEN p_status = 'failed' AND status IN ('pending', 'sending', 'accepted', 'unknown') THEN 'failed'
-         ELSE status
-       END,
-       provider_message_id = COALESCE(provider_message_id, p_provider_message_id),
-       accepted_at = CASE WHEN p_status IN ('accepted', 'delivered', 'delayed', 'bounced', 'complained') THEN COALESCE(accepted_at, p_event_at) ELSE accepted_at END,
-       delivered_at = CASE WHEN p_status = 'delivered' THEN COALESCE(delivered_at, p_event_at) ELSE delivered_at END,
-       last_error = CASE WHEN p_status IN ('accepted', 'delivered', 'delayed', 'bounced', 'complained') THEN NULL ELSE last_error END,
-       lease_expires_at = NULL,
-       updated_at = now()
-     WHERE (p_delivery_token IS NOT NULL AND delivery_token = p_delivery_token)
-        OR (p_delivery_token IS NULL AND p_provider_message_id IS NOT NULL AND provider_message_id = p_provider_message_id)
-     RETURNING edition_id INTO affected_edition;
-
-    IF affected_edition IS NOT NULL THEN
-      UPDATE public.newsletter_story_history h
-         SET delivered_count = (
-               SELECT count(*)::integer FROM public.newsletter_deliveries d
-                WHERE d.edition_id = affected_edition AND d.status = 'delivered'
-             ),
-             accepted_count = (
-               SELECT count(*)::integer FROM public.newsletter_deliveries d
-                WHERE d.edition_id = affected_edition
-                  AND d.status IN ('accepted', 'delivered', 'delayed', 'bounced', 'complained')
-             )
-       WHERE h.edition_id = affected_edition;
-    END IF;
+ IF p_status IS NOT NULL AND (p_provider_message_id IS NOT NULL OR p_delivery_token IS NOT NULL) THEN
+  UPDATE public.newsletter_deliveries SET
+   status=CASE WHEN status='complained' THEN 'complained' WHEN status='bounced' THEN 'bounced'
+    WHEN p_status='complained' THEN 'complained' WHEN p_status='bounced' THEN 'bounced'
+    WHEN p_status='delivered' THEN 'delivered' WHEN status='delivered' THEN 'delivered'
+    WHEN p_status='delayed' THEN 'delayed'
+    WHEN p_status='accepted' AND status IN ('pending','sending','failed','unknown') THEN 'accepted'
+    WHEN p_status='failed' AND status IN ('pending','sending','accepted','unknown') THEN 'failed' ELSE status END,
+   provider_message_id=COALESCE(provider_message_id,p_provider_message_id),
+   accepted_at=CASE WHEN p_status IN ('accepted','delivered','delayed','bounced','complained') THEN COALESCE(accepted_at,p_event_at) ELSE accepted_at END,
+   delivered_at=CASE WHEN p_status='delivered' THEN COALESCE(delivered_at,p_event_at) ELSE delivered_at END,
+   last_error=CASE WHEN p_status IN ('accepted','delivered','delayed','bounced','complained') THEN NULL ELSE last_error END,
+   lease_expires_at=NULL,updated_at=now()
+   WHERE (p_delivery_token IS NOT NULL AND delivery_token=p_delivery_token)
+      OR (p_delivery_token IS NULL AND p_provider_message_id IS NOT NULL AND provider_message_id=p_provider_message_id)
+   RETURNING edition_id INTO affected_edition;
+  IF affected_edition IS NOT NULL THEN
+   UPDATE public.resend_webhook_events SET processing_status='matched',matched_at=now() WHERE event_id=p_event_id;
+   UPDATE public.newsletter_story_history h SET
+    delivered_count=(SELECT count(*)::integer FROM public.newsletter_deliveries d WHERE d.edition_id=affected_edition AND d.status='delivered'),
+    accepted_count=(SELECT count(*)::integer FROM public.newsletter_deliveries d WHERE d.edition_id=affected_edition AND d.status IN ('accepted','delivered','delayed','bounced','complained'))
+    WHERE h.edition_id=affected_edition;
   END IF;
-  RETURN true;
+ END IF;
+ RETURN true;
 END;
 $$;
 
@@ -275,7 +249,7 @@ CREATE OR REPLACE FUNCTION public.sync_newsletter_story_delivery_counts(p_editio
 RETURNS integer
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = public
+SET search_path = pg_catalog, public
 AS $$
 DECLARE
   updated_rows integer;
@@ -297,3 +271,81 @@ END;
 $$;
 REVOKE ALL ON FUNCTION public.sync_newsletter_story_delivery_counts(uuid) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.sync_newsletter_story_delivery_counts(uuid) TO service_role;
+
+CREATE OR REPLACE FUNCTION public.finalize_newsletter_edition(p_edition_id uuid,p_lease_token uuid,p_status text)
+RETURNS boolean LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public
+AS $$
+DECLARE v_edition public.newsletter_editions%ROWTYPE; v_accepted integer; v_delivered integer;
+BEGIN
+ IF p_status NOT IN ('partial','completed','failed') THEN RAISE EXCEPTION 'Invalid newsletter edition status'; END IF;
+ SELECT * INTO v_edition FROM public.newsletter_editions
+  WHERE id=p_edition_id AND lease_token=p_lease_token AND lease_expires_at>now() AND status='sending' FOR UPDATE;
+ IF NOT FOUND THEN RETURN false; END IF;
+
+ PERFORM 1 FROM public.newsletter_deliveries WHERE edition_id=p_edition_id FOR UPDATE;
+ SELECT count(*) FILTER(WHERE status IN ('accepted','delivered','delayed','bounced','complained'))::integer,
+        count(*) FILTER(WHERE status='delivered')::integer
+   INTO v_accepted,v_delivered FROM public.newsletter_deliveries WHERE edition_id=p_edition_id;
+
+ IF v_accepted>0 THEN
+  INSERT INTO public.newsletter_story_history(article_id,article_title,source,source_url,newsletter_date,sent_at,delivery_status,delivered_count,accepted_count,edition_id)
+  SELECT s.article_id,s.article_title,s.source,s.source_url,v_edition.edition_date,now(),
+         CASE WHEN p_status='completed' THEN 'sent' ELSE 'partial' END,v_delivered,v_accepted,p_edition_id
+    FROM jsonb_to_recordset(v_edition.selected_stories) AS s(article_id text,article_title text,source text,source_url text)
+   WHERE s.article_id IS NOT NULL AND s.article_title IS NOT NULL
+  ON CONFLICT(article_id) DO NOTHING;
+ END IF;
+
+ UPDATE public.newsletter_story_history SET delivered_count=v_delivered,accepted_count=v_accepted WHERE edition_id=p_edition_id;
+ UPDATE public.newsletter_editions SET status=p_status,lease_token=NULL,lease_expires_at=NULL,updated_at=now(),
+   completed_at=CASE WHEN p_status='completed' THEN now() ELSE completed_at END
+  WHERE id=p_edition_id AND lease_token=p_lease_token;
+ RETURN FOUND;
+END;
+$$;
+REVOKE ALL ON FUNCTION public.finalize_newsletter_edition(uuid,uuid,text) FROM PUBLIC,anon,authenticated;
+GRANT EXECUTE ON FUNCTION public.finalize_newsletter_edition(uuid,uuid,text) TO service_role;
+
+CREATE OR REPLACE FUNCTION public.reconcile_resend_webhook_events(p_edition_id uuid)
+RETURNS integer LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public
+AS $$
+DECLARE e public.resend_webhook_events%ROWTYPE; affected uuid; matched_count integer:=0; mapped_status text;
+BEGIN
+ FOR e IN SELECT * FROM public.resend_webhook_events
+   WHERE processing_status='unmatched'
+    AND event_type IN ('email.sent','email.delivered','email.delivery_delayed','email.bounced','email.complained','email.failed','email.suppressed')
+   ORDER BY received_at FOR UPDATE SKIP LOCKED
+ LOOP
+  mapped_status:=CASE e.event_type WHEN 'email.sent' THEN 'accepted' WHEN 'email.delivered' THEN 'delivered'
+   WHEN 'email.delivery_delayed' THEN 'delayed' WHEN 'email.bounced' THEN 'bounced' WHEN 'email.complained' THEN 'complained' ELSE 'failed' END;
+  UPDATE public.newsletter_deliveries SET
+   status=CASE WHEN status='complained' THEN 'complained' WHEN status='bounced' THEN 'bounced'
+    WHEN mapped_status='complained' THEN 'complained' WHEN mapped_status='bounced' THEN 'bounced'
+    WHEN mapped_status='delivered' THEN 'delivered' WHEN status='delivered' THEN 'delivered'
+    WHEN mapped_status='delayed' THEN 'delayed'
+    WHEN mapped_status='accepted' AND status IN ('pending','sending','failed','unknown') THEN 'accepted'
+    WHEN mapped_status='failed' AND status IN ('pending','sending','accepted','unknown') THEN 'failed' ELSE status END,
+   provider_message_id=COALESCE(provider_message_id,e.provider_message_id),
+   accepted_at=CASE WHEN mapped_status IN ('accepted','delivered','delayed','bounced','complained') THEN COALESCE(accepted_at,e.received_at) ELSE accepted_at END,
+   delivered_at=CASE WHEN mapped_status='delivered' THEN COALESCE(delivered_at,e.received_at) ELSE delivered_at END,
+   lease_expires_at=NULL,updated_at=now()
+   WHERE ((e.delivery_token IS NOT NULL AND delivery_token=e.delivery_token)
+       OR (e.delivery_token IS NULL AND e.provider_message_id IS NOT NULL AND provider_message_id=e.provider_message_id))
+    AND (p_edition_id IS NULL OR edition_id=p_edition_id)
+   RETURNING edition_id INTO affected;
+  IF affected IS NOT NULL THEN
+   UPDATE public.resend_webhook_events SET processing_status='matched',matched_at=now() WHERE event_id=e.event_id;
+   UPDATE public.newsletter_story_history h SET
+    delivered_count=(SELECT count(*)::integer FROM public.newsletter_deliveries d WHERE d.edition_id=affected AND d.status='delivered'),
+    accepted_count=(SELECT count(*)::integer FROM public.newsletter_deliveries d WHERE d.edition_id=affected AND d.status IN ('accepted','delivered','delayed','bounced','complained'))
+    WHERE h.edition_id=affected;
+   matched_count:=matched_count+1;
+  END IF;
+  affected:=NULL;
+ END LOOP;
+ RETURN matched_count;
+END;
+$$;
+REVOKE ALL ON FUNCTION public.reconcile_resend_webhook_events(uuid) FROM PUBLIC,anon,authenticated;
+GRANT EXECUTE ON FUNCTION public.reconcile_resend_webhook_events(uuid) TO service_role;
+
