@@ -67,7 +67,7 @@ test('accepts a valid zero-candidate manifest', () => {
 })
 
 test('rejects a candidate count that differs from the manifest', () => {
-  const { root, inbox } = fixture(1)
+  const { root, inbox } = fixture(2)
   try {
     fs.writeFileSync(path.join(inbox, id + '.json'), JSON.stringify(validCandidate()))
     const result = run(root)
