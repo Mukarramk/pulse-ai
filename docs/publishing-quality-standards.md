@@ -45,7 +45,7 @@ Image alt text should describe the story context; captions identify the publishe
 
 ## Newsletter deduplication
 
-The newsletter selects only recent, eligible archive stories that have not previously been recorded in the newsletter story history table. The table uses article_id as a permanent unique key, so a story already included in a successfully sent edition is not selected again.
+The newsletter selects only recent, eligible archive stories that have not previously been recorded in the newsletter story history table. The table uses article_id as a permanent unique key, so a story already included in a successfully sent edition is not selected again. Because the previous system did not retain a send ledger, the migration conservatively marks every archive story generated in the preceding 30 days as legacy-suppressed; this avoids accidental repeats at rollout, even if some of those stories were never actually emailed.
 
 Within an edition, only one story per category is selected, near-duplicate headlines are filtered, and no publisher may contribute more than two stories. If no new eligible stories exist, the newsletter is skipped rather than repeating yesterday's content.
 
