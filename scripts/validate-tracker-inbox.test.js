@@ -6,7 +6,8 @@ const path = require('path')
 const { spawnSync } = require('child_process')
 
 const validator = path.join(__dirname, 'validate-tracker-inbox.js')
-const id = '0123456789abcdefabcd'
+const sourceUrl = 'https://pib.gov.in/press-release'
+const id = require('crypto').createHash('sha256').update(sourceUrl).digest('hex').slice(0, 20)
 
 function fixture(candidateCount = 0) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'pulseai-tracker-inbox-'))
@@ -31,7 +32,7 @@ function validCandidate(overrides = {}) {
     category: 'india-policy',
     title: 'Official policy consultation notice',
     publisher: 'Press Information Bureau — Government of India',
-    sourceUrl: 'https://pib.gov.in/press-release',
+    sourceUrl,
     sourcePublishedAt: '2026-12-24T00:00:00.000Z',
     sourceExcerpt: 'Official source excerpt.',
     sourceType: 'official-source-feed',
