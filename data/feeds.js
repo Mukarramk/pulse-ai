@@ -1,6 +1,7 @@
 module.exports = [
   // Independent reporting: prioritize original reporting over repeated company announcements.
   { title: "The Verge AI", url: "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml", kind: "reporting" },
+  { title: "TechCrunch AI", url: "https://techcrunch.com/category/artificial-intelligence/feed/", kind: "reporting" },
   { title: "MIT Technology Review AI", url: "https://www.technologyreview.com/topic/artificial-intelligence/feed", kind: "reporting" },
   { title: "Ars Technica AI", url: "https://arstechnica.com/ai/feed/", kind: "reporting" },
   { title: "WIRED AI", url: "https://www.wired.com/feed/tag/ai/latest/rss", kind: "reporting" },
