@@ -10,6 +10,8 @@ const {
 const { cleanSourceContent, verifyArticle } = require('../lib/gemini')
 const { storyTitleSimilarity, newsletterPublisherKey } = require('../lib/newsletter')
 const { isPublicAddress, hostAllowed } = require('../lib/safe-fetch')
+const { verifyResendWebhook, resendEventStatus } = require('../lib/resend-webhook')
+const crypto = require('crypto')
 
 test('missing RSS publication dates remain unknown', () => {
   const item = normalizeItem({
@@ -119,4 +121,27 @@ test('Anthropic article host can be explicitly allowed without broadening feed h
   const { isAllowedSourceHost } = require('../lib/rss')
   assert.equal(isAllowedSourceHost('https://www.anthropic.com/news', ['raw.githubusercontent.com','anthropic.com']), true)
   assert.equal(isAllowedSourceHost('https://evil.example/news', ['raw.githubusercontent.com','anthropic.com']), false)
+})
+
+test('newsletter edition uses the India calendar date and recipient idempotency is stable', () => {
+  const { newsletterEditionDate, deliveryIdempotencyKey } = require('../lib/newsletter')
+  assert.equal(newsletterEditionDate(new Date('2026-12-25T19:00:00.000Z')), '2026-12-26')
+  assert.equal(deliveryIdempotencyKey('edition-1', 'Reader@example.com'), deliveryIdempotencyKey('edition-1', 'reader@example.com'))
+  assert.notEqual(deliveryIdempotencyKey('edition-1', 'reader@example.com'), deliveryIdempotencyKey('edition-2', 'reader@example.com'))
+})
+
+test('Resend webhook signatures are verified, time-bounded and tamper evident', () => {
+  const key = crypto.randomBytes(32)
+  const secret = 'whsec_' + key.toString('base64')
+  const body = Buffer.from(JSON.stringify({ type: 'email.delivered', data: { email_id: 'mail_123' } }))
+  const timestamp = String(Math.floor(Date.now() / 1000))
+  const id = 'evt_test_1'
+  const signed = id + '.' + timestamp + '.' + body.toString('utf8')
+  const signature = crypto.createHmac('sha256', key).update(signed).digest('base64')
+  const headers = { 'svix-id': id, 'svix-timestamp': timestamp, 'svix-signature': 'v1,' + signature }
+  assert.equal(verifyResendWebhook(body, headers, secret), true)
+  assert.equal(verifyResendWebhook(Buffer.from(body.toString() + ' '), headers, secret), false)
+  assert.equal(verifyResendWebhook(body, { ...headers, 'svix-timestamp': '1' }, secret), false)
+  assert.equal(resendEventStatus('email.delivered'), 'delivered')
+  assert.equal(resendEventStatus('email.opened'), null)
 })
