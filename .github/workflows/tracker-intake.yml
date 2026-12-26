@@ -112,7 +112,7 @@ jobs:
           fi
 
           CANDIDATE_COUNT="$(find data/trackers/inbox -maxdepth 1 -type f -name '*.json' | wc -l | tr -d ' ')"
-          node -e 'const fs=require("fs"); fs.writeFileSync(process.argv[1], JSON.stringify({schemaVersion:1,generatedAt:new Date().toISOString(),candidateCount:Number(process.argv[2])},null,2)+"\\n")' "$RUNNER_TEMP/tracker-branch-manifest.json" "$CANDIDATE_COUNT"
+          node -e 'const fs=require("fs"); fs.writeFileSync(process.argv[1], JSON.stringify({schemaVersion:1,generatedAt:new Date().toISOString(),candidateCount:Number(process.argv[2])},null,2)+"\n")' "$RUNNER_TEMP/tracker-branch-manifest.json" "$CANDIDATE_COUNT"
           TRACKER_INBOX_DIR="$GITHUB_WORKSPACE/data/trackers/inbox" TRACKER_MANIFEST_PATH="$RUNNER_TEMP/tracker-branch-manifest.json" node scripts/validate-tracker-inbox.js
 
           if [ -z "$(git status --porcelain -- data/trackers/inbox)" ]; then
