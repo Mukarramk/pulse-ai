@@ -12,7 +12,7 @@ module.exports = [
   { title: "Anthropic News", url: "https://raw.githubusercontent.com/Olshansk/rss-feeds/refs/heads/main/feeds/feed_anthropic_news.xml", kind: "primary" },
   { title: "Hugging Face Blog", url: "https://huggingface.co/blog/feed.xml", kind: "primary" },
   { title: "Google DeepMind", url: "https://deepmind.google/blog/rss.xml", kind: "primary" },
-  { title: "Google AI Blog", url: "https://blog.google/technology/ai/rss/", kind: "primary" },
+  { title: "Google AI Blog", url: "https://blog.google/innovation-and-ai/technology/ai/rss/", kind: "primary" },
   { title: "AWS Machine Learning Blog", url: "https://aws.amazon.com/blogs/machine-learning/feed/", kind: "primary" },
 
   // Research discovery: papers require careful interpretation and should not be treated as peer-reviewed by default.
