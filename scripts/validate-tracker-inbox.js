@@ -3,8 +3,8 @@ const path = require('path')
 const { isAllowedHttpsUrl, isIsoDateTime } = require('./tracker-security')
 
 const ROOT = path.join(process.cwd(), 'data')
-const INBOX = path.join(ROOT, 'trackers', 'inbox')
-const MANIFEST = path.join(ROOT, 'tracker-intake-manifest.json')
+const INBOX = process.env.TRACKER_INBOX_DIR || path.join(ROOT, 'trackers', 'inbox')
+const MANIFEST = process.env.TRACKER_MANIFEST_PATH || path.join(ROOT, 'tracker-intake-manifest.json')
 const SOURCE_HOSTS = require('../data/tracker-primary-hosts.json')
 const REQUIRED_REVIEW_STATE = 'needs_editorial_review'
 const MAX_CANDIDATE_BYTES = 64 * 1024
@@ -27,6 +27,8 @@ if (manifest.schemaVersion !== 1 ||
 }
 
 if (!fs.existsSync(INBOX)) fs.mkdirSync(INBOX, { recursive: true })
+const inboxStat = fs.lstatSync(INBOX)
+if (!inboxStat.isDirectory() || inboxStat.isSymbolicLink()) throw new Error('Tracker inbox path must be a real directory.')
 const names = fs.readdirSync(INBOX)
 if (names.some(name => !/^[a-f0-9]{20}\.json$/.test(name))) {
   throw new Error('Inbox contains a filename outside the expected candidate format.')
