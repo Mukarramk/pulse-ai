@@ -64,13 +64,14 @@ export default function TrackerExplorer({ entries = [], emptyTitle, emptyText, a
       {visible.length ? (
         <div className={styles.records}>
           {visible.map(entry => (
-            <article className={styles.record} key={entry.id}>
+            <article className={styles.record} key={entry.id} id={entry.id}>
               <div className={styles.recordTop}>
                 <span className={styles.status}>{statusLabel(entry)}</span>
                 <span className={styles.date}>{formatDate(entry.announcedAt)}</span>
               </div>
               <h2 className={styles.recordTitle}>{entry.title}</h2>
               <p className={styles.authority}>{entry.authority}</p>
+              {entry.stage ? <p className={styles.stage}>{entry.stage}</p> : null}
               <p className={styles.summary}>{entry.summary}</p>
               {entry.whyItMatters ? (
                 <div className={styles.impact}>
