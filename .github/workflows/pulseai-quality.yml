@@ -30,7 +30,7 @@ jobs:
       - name: One-time Resend SDK security upgrade
         if: github.event_name == 'push' && hashFiles('.github/workflows/upgrade-resend.yml') != ''
         run: |
-          npm install --save-exact resend@6.51.2
+          npm install --save-exact resend@6.51.2 @react-email/render@2.3.2
           npm audit fix
           rm .github/workflows/upgrade-resend.yml
           git config user.name 'github-actions[bot]'
