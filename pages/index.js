@@ -318,7 +318,7 @@ export default function Home({ articles, pulse, deepDives = [] }) {
                       <article className="card">
                       {a.imageUrl && (
                         <div className="card-image-wrapper">
-                          <img src={a.imageUrl} alt="" loading="lazy" className="card-image" />
+                          <img src={a.imageUrl} alt={a.title} loading="lazy" className="card-image" />
                         </div>
                       )}
                       <div className="category-badge">{a.category}</div>
