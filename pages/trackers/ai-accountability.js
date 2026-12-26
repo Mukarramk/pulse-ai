@@ -22,7 +22,7 @@ export default function AccountabilityTracker() {
           <h1 className={styles.title}>AI Accountability Tracker</h1>
           <p className={styles.lede}>{tracker.description}</p>
           <p className={styles.note}>We distinguish allegations, investigations, formal findings, settlements and resolved matters. Inclusion is not a finding of wrongdoing.</p>
-          <a className={styles.subscribeCta} href="#tracker-subscribe">Subscribe to tracker updates ↓</a>
+          <a className={styles.subscribeCta} href="#tracker-subscribe">Get the daily AI brief ↓</a>
         </header>
         <TrackerExplorer entries={tracker.entries} accountability
           emptyTitle="The first records are being verified."
