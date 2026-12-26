@@ -6,9 +6,9 @@ This document describes the quality gates used by the automated daily publishing
 
 Sources are grouped by role:
 
-- **Independent reporting:** The Verge AI, TechCrunch AI, MIT Technology Review AI, Ars Technica AI, WIRED AI, IEEE Spectrum AI and The Decoder.
-- **Primary sources:** OpenAI, Anthropic, Hugging Face, Google DeepMind, Google AI, AWS Machine Learning, MIT News AI, NVIDIA and Microsoft Research.
-- **Research discovery:** arXiv cs.AI, Google Research and MarkTechPost.
+- **Independent reporting:** The Verge AI, TechCrunch AI, MIT Technology Review AI, Ars Technica AI, WIRED AI, IEEE Spectrum AI, The Decoder and ZDNET AI.
+- **Primary sources:** OpenAI, Anthropic, Hugging Face, Google DeepMind, Google AI, AWS Machine Learning, Mistral AI, MIT News AI and NVIDIA.
+- **Research discovery:** arXiv cs.AI, Google Research and Microsoft Research.
 
 Primary-source announcements must be attributed as company or research-team statements. Research papers must not be described as peer-reviewed unless the source establishes that status. A source list is a candidate network, not an endorsement of every item it publishes.
 
