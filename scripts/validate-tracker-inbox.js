@@ -28,7 +28,7 @@ if (manifest.schemaVersion !== 1 ||
 
 if (!fs.existsSync(INBOX)) fs.mkdirSync(INBOX, { recursive: true })
 const names = fs.readdirSync(INBOX)
-if (names.some(name => !/^[a-f0-9]{20}\\.json$/.test(name))) {
+if (names.some(name => !/^[a-f0-9]{20}\.json$/.test(name))) {
   throw new Error('Inbox contains a filename outside the expected candidate format.')
 }
 if (names.length !== manifest.candidateCount) {
