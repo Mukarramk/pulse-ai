@@ -22,7 +22,7 @@ export default function IndiaPolicyTracker() {
           <h1 className={styles.title}>India AI Policy Tracker</h1>
           <p className={styles.lede}>{tracker.description}</p>
           <p className={styles.note}>A consultation paper is not a law. A proposal is not an enacted rule. Each entry carries its procedural stage and links to the underlying primary document.</p>
-          <a className={styles.subscribeCta} href="#tracker-subscribe">Subscribe to tracker updates ↓</a>
+          <a className={styles.subscribeCta} href="#tracker-subscribe">Get the daily AI brief ↓</a>
         </header>
         <TrackerExplorer entries={tracker.entries}
           emptyTitle="No verified policy records yet."
