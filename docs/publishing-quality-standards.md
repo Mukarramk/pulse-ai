@@ -88,3 +88,8 @@ Store the webhook signing secret in the deployment environment as `RESEND_WEBHOO
 - Verify a test edition with a small controlled recipient set, including one unsubscribe, one provider rejection, one delivery webhook, a duplicate webhook, and a simulated timeout/unknown outcome.
 - Confirm a second cron invocation resumes only unresolved recipients and does not resend accepted or delivered recipients.
 - Do not enable production sending until migration, webhook configuration and these recovery tests are complete.
+
+
+### Dependency audit note
+
+The Resend Node SDK is pinned to `6.51.2`. The full npm audit still reports four high-severity advisories through Resend's optional `@react-email/render` peer chain (`html-to-text`, `htmlparser2` and `domutils`). PulseAI sends prebuilt HTML strings and does not import or invoke React Email rendering. The audit's forced remediation proposes downgrading the optional peer to `0.0.3`; that forced graph change is not accepted without compatibility evidence. Keep this residual finding visible, monitor upstream fixes, and rerun the full audit before release. Do not describe the dependency tree as vulnerability-free.
