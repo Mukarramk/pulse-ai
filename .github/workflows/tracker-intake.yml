@@ -66,7 +66,8 @@ jobs:
           git add data/trackers/inbox
           git commit -m "chore: collect tracker source candidates"
           git push origin automation/tracker-intake
-          if gh pr view automation/tracker-intake --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
+          PR_STATE="$(gh pr view automation/tracker-intake --repo "${GITHUB_REPOSITORY}" --json state --jq .state 2>/dev/null || true)"
+          if [ "$PR_STATE" = "OPEN" ]; then
             gh pr edit automation/tracker-intake --repo "${GITHUB_REPOSITORY}" --title "Tracker source intake — editorial review required" --body "Automated discovery has added source candidates to data/trackers/inbox. These are not published tracker entries. Editors must open each primary source, verify claims and legal status, check for duplicates, and manually promote approved records into the public tracker data."
           else
             gh pr create --repo "${GITHUB_REPOSITORY}" --base main --head automation/tracker-intake --title "Tracker source intake — editorial review required" --body "Automated discovery has added source candidates to data/trackers/inbox. These are not published tracker entries. Editors must open each primary source, verify claims and legal status, check for duplicates, and manually promote approved records into the public tracker data."
