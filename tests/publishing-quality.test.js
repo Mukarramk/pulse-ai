@@ -8,7 +8,7 @@ const {
   isAllowedSourceHost,
   isAllowedFeedContentType
 } = require('../lib/rss')
-const { cleanSourceContent, verifyArticle } = require('../lib/gemini')
+const { cleanSourceContent, verifyArticle, fetchGeminiWithRetry } = require('../lib/gemini')
 const { storyTitleSimilarity, newsletterPublisherKey, batchDeliveryIdempotencyKey, isAmbiguousProviderError, sendChunk } = require('../lib/newsletter')
 const { isPublicAddress, hostAllowed, safeFetchTextWithRequest } = require('../lib/safe-fetch')
 const { verifyResendWebhook, resendEventStatus, validateResendEvent } = require('../lib/resend-webhook')
@@ -94,6 +94,34 @@ test('claim verification fails closed when a factual excerpt is absent', async (
   } finally {
     global.fetch = previousFetch
     delete process.env.GEMINI_API_KEY
+  }
+})
+
+test('Gemini retries one transient capacity response and then succeeds', async () => {
+  const statuses = [503, 200]
+  const delays = []
+  let calls = 0
+  const response = await fetchGeminiWithRetry('https://gemini.example/generate', {}, {
+    fetchImpl: async () => new Response('ok', { status: statuses[calls++] }),
+    sleep: async ms => { delays.push(ms) }
+  })
+  assert.equal(response.status, 200)
+  assert.equal(calls, 2)
+  assert.deepEqual(delays, [500])
+})
+
+test('Gemini does not retry permanent errors or long provider cooldowns', async () => {
+  for (const response of [
+    new Response('bad request', { status: 400 }),
+    new Response('busy', { status: 429, headers: { 'retry-after': '10' } })
+  ]) {
+    let calls = 0
+    const result = await fetchGeminiWithRetry('https://gemini.example/generate', {}, {
+      fetchImpl: async () => { calls += 1; return response },
+      sleep: async () => { assert.fail('should not sleep') }
+    })
+    assert.equal(result.status, response.status)
+    assert.equal(calls, 1)
   }
 })
 
