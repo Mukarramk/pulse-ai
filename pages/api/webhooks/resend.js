@@ -59,7 +59,9 @@ export default async function handler(req, res) {
       p_delivery_token: typeof deliveryToken === 'string' ? deliveryToken : null
     })
     if (error) throw error
-    return res.status(200).json({ received: true, duplicate: data === false })
+    if (!['duplicate', 'matched', 'unmatched', 'ignored'].includes(data)) throw new Error('Webhook RPC returned an unknown processing status')
+    if (data === 'unmatched') console.warn('Resend webhook event stored for reconciliation:', { eventId, eventType })
+    return res.status(200).json({ received: true, duplicate: data === 'duplicate', processing_status: data })
   } catch (error) {
     console.error('Resend webhook processing failed:', error?.message || 'unknown error')
     return res.status(500).json({ error: 'Webhook processing failed' })
