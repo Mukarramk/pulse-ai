@@ -231,8 +231,8 @@ BEGIN
   IF affected_edition IS NOT NULL THEN
    UPDATE public.resend_webhook_events SET processing_status='matched',matched_at=now() WHERE event_id=p_event_id;
    UPDATE public.newsletter_story_history h SET
-    delivered_count=(SELECT count(*)::integer FROM public.newsletter_deliveries d WHERE d.edition_id=affected_edition AND d.status='delivered'),
-    accepted_count=(SELECT count(*)::integer FROM public.newsletter_deliveries d WHERE d.edition_id=affected_edition AND d.status IN ('accepted','delivered','delayed','bounced','complained'))
+    delivered_count=(SELECT count(*)::integer FROM public.newsletter_deliveries d WHERE d.edition_id=affected_edition AND d.delivered_at IS NOT NULL),
+    accepted_count=(SELECT count(*)::integer FROM public.newsletter_deliveries d WHERE d.edition_id=affected_edition AND d.accepted_at IS NOT NULL)
     WHERE h.edition_id=affected_edition;
   END IF;
  END IF;
@@ -257,12 +257,11 @@ BEGIN
   UPDATE public.newsletter_story_history h
      SET delivered_count = (
            SELECT count(*)::integer FROM public.newsletter_deliveries d
-            WHERE d.edition_id = p_edition_id AND d.status = 'delivered'
+            WHERE d.edition_id = p_edition_id AND d.delivered_at IS NOT NULL
          ),
          accepted_count = (
            SELECT count(*)::integer FROM public.newsletter_deliveries d
-            WHERE d.edition_id = p_edition_id
-              AND d.status IN ('accepted', 'delivered', 'delayed', 'bounced', 'complained')
+            WHERE d.edition_id = p_edition_id AND d.accepted_at IS NOT NULL
          )
    WHERE h.edition_id = p_edition_id;
   GET DIAGNOSTICS updated_rows = ROW_COUNT;
@@ -290,8 +289,8 @@ BEGIN
 
  -- Serialize against webhook updates and calculate the final state from locked rows.
  PERFORM 1 FROM public.newsletter_deliveries WHERE edition_id=p_edition_id FOR UPDATE;
- SELECT count(*) FILTER(WHERE status IN ('accepted','delivered','delayed','bounced','complained'))::integer,
-        count(*) FILTER(WHERE status='delivered')::integer,
+ SELECT count(*) FILTER(WHERE accepted_at IS NOT NULL)::integer,
+        count(*) FILTER(WHERE delivered_at IS NOT NULL)::integer,
         count(*) FILTER(WHERE status IN ('pending','sending','unknown') OR (status='failed' AND attempts<3))::integer,
         count(*) FILTER(WHERE status='failed' AND attempts>=3)::integer
    INTO v_accepted,v_delivered,v_pending,v_exhausted
@@ -352,8 +351,8 @@ BEGIN
   IF affected IS NOT NULL THEN
    UPDATE public.resend_webhook_events SET processing_status='matched',matched_at=now() WHERE event_id=e.event_id;
    UPDATE public.newsletter_story_history h SET
-    delivered_count=(SELECT count(*)::integer FROM public.newsletter_deliveries d WHERE d.edition_id=affected AND d.status='delivered'),
-    accepted_count=(SELECT count(*)::integer FROM public.newsletter_deliveries d WHERE d.edition_id=affected AND d.status IN ('accepted','delivered','delayed','bounced','complained'))
+    delivered_count=(SELECT count(*)::integer FROM public.newsletter_deliveries d WHERE d.edition_id=affected AND d.delivered_at IS NOT NULL),
+    accepted_count=(SELECT count(*)::integer FROM public.newsletter_deliveries d WHERE d.edition_id=affected AND d.accepted_at IS NOT NULL)
     WHERE h.edition_id=affected;
    matched_count:=matched_count+1;
   END IF;
