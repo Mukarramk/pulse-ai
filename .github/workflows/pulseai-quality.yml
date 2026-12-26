@@ -31,6 +31,8 @@ jobs:
         run: |
           npm audit --json > npm-audit.json || true
           node -e 'try { const a=JSON.parse(require("fs").readFileSync("npm-audit.json","utf8")); for (const [name,v] of Object.entries(a.vulnerabilities || {})) console.log(`${v.severity}: ${name}; range=${v.range}; direct=${v.isDirect}; fix=${JSON.stringify(v.fixAvailable)}`) } catch (_) { console.log("npm audit report unavailable") }'
+      - name: Audit required dependency graph
+        run: npm audit --omit=optional --audit-level=high
       - name: Run automated tests
         run: npm test
       - name: Build production bundle
