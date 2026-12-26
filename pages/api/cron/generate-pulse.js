@@ -4,13 +4,12 @@ import { getServerSupabase } from '../../../lib/supabase'
 import { fetchAllFeeds, fetchSourceMaterial } from '../../../lib/rss'
 import { rewriteArticle, verifyArticle, cleanSourceContent, GEMINI_MODEL } from '../../../lib/gemini'
 import { alertOwner } from '../../../lib/alert'
+import { isFresh } from '../../../lib/publishing-quality'
 
 export const config = { maxDuration: 60 }
 
 const CATEGORIES = ['Models', 'Tools', 'Money', 'Policy']
 const INSUFFICIENT_SOURCE_ERROR = 'Source feed content is too short for a reliable full story'
-const MAX_SOURCE_AGE_MS = 48 * 60 * 60 * 1000
-const FUTURE_DATE_TOLERANCE_MS = 5 * 60 * 1000
 const DUPLICATE_LOOKBACK_MS = 30 * 24 * 60 * 60 * 1000
 const SOURCE_DAILY_LIMIT = 2
 const MIN_SOURCE_WORDS = 180
@@ -35,14 +34,6 @@ function titleSimilarity(left, right) {
   let intersection = 0
   for (const token of a) if (b.has(token)) intersection += 1
   return intersection / (a.size + b.size - intersection)
-}
-
-function isFresh(pubDate, nowMs) {
-  if (!pubDate) return false
-  const timestamp = new Date(pubDate).getTime()
-  if (!Number.isFinite(timestamp)) return false
-  const age = nowMs - timestamp
-  return age >= -FUTURE_DATE_TOLERANCE_MS && age <= MAX_SOURCE_AGE_MS
 }
 
 function publisherKey(url, fallback) {
