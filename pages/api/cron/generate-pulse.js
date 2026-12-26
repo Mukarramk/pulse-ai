@@ -1,7 +1,7 @@
 import { createHash } from 'crypto'
 import { requireCron } from '../../../lib/auth'
 import { getServerSupabase } from '../../../lib/supabase'
-import { fetchAllFeeds } from '../../../lib/rss'
+import { fetchAllFeeds, fetchSourceMaterial } from '../../../lib/rss'
 import { rewriteArticle, verifyArticle, cleanSourceContent, GEMINI_MODEL } from '../../../lib/gemini'
 import { alertOwner } from '../../../lib/alert'
 
@@ -80,7 +80,6 @@ export default async function handler(req, res) {
     ])
 
     if (recentResult.error) throw new Error('Recent story lookup failed: ' + recentResult.error.message)
-    const sourceFetchedAt = new Date().toISOString()
     const feedItems = feedResult.items || []
     const feedHealth = feedResult.feedHealth || []
     const failedFeedCount = feedHealth.filter(feed => feed.status !== 'ok').length
@@ -102,6 +101,10 @@ export default async function handler(req, res) {
     let selected = null
     let data = null
     let verificationDetails = null
+    let selectedSourceContent = null
+    let selectedSourceFetchedAt = null
+    let selectedSourceFetchMethod = null
+    let selectedSourceWordCount = 0
 
     for (const candidate of candidates) {
       if (recentIds.has(candidate.id) || isNearDuplicate(candidate, recent)) {
@@ -115,21 +118,23 @@ export default async function handler(req, res) {
         continue
       }
 
-      const cleanedSource = cleanSourceContent(candidate.content)
+      const sourceMaterial = await fetchSourceMaterial(candidate)
+      const cleanedSource = cleanSourceContent(sourceMaterial.content)
       const sourceWordCount = cleanedSource.split(/\s+/).filter(Boolean).length
       if (sourceWordCount < MIN_SOURCE_WORDS) {
         skipped.push({
           headline: candidate.title,
           publisher: candidate.source || 'Unknown publisher',
           source_words: sourceWordCount,
-          reason: 'source material below minimum word count'
+          reason: 'source material below minimum word count',
+          source_fetch_error: sourceMaterial.error || null
         })
         continue
       }
 
       const result = await rewriteArticle({
         title: candidate.title,
-        content: candidate.content,
+        content: sourceMaterial.content,
         category: targetCategory,
         source: candidate.source,
         sourceKind: candidate.sourceKind
@@ -153,7 +158,7 @@ export default async function handler(req, res) {
 
       const verification = await verifyArticle({
         title: candidate.title,
-        content: candidate.content,
+        content: sourceMaterial.content,
         story: result.data.story,
         sourceKind: candidate.sourceKind
       })
@@ -180,6 +185,10 @@ export default async function handler(req, res) {
       selected = candidate
       data = result.data
       verificationDetails = verification.data
+      selectedSourceContent = sourceMaterial.content
+      selectedSourceFetchedAt = sourceMaterial.fetchedAt
+      selectedSourceFetchMethod = sourceMaterial.method
+      selectedSourceWordCount = sourceWordCount
       break
     }
 
@@ -205,7 +214,7 @@ export default async function handler(req, res) {
     }
 
     const generatedAt = new Date().toISOString()
-    const sourceExcerpt = cleanSourceContent(selected.content)
+    const sourceExcerpt = cleanSourceContent(selectedSourceContent)
     const sourceContentHash = createHash('sha256').update(sourceExcerpt).digest('hex')
     const imageUrls = Array.isArray(selected.imageUrls) ? selected.imageUrls.slice(0, 3) : (selected.imageUrl ? [selected.imageUrl] : [])
     const heroImage = imageUrls[0] || selected.imageUrl || null
@@ -222,7 +231,9 @@ export default async function handler(req, res) {
       image_urls: imageUrls,
       source_excerpt: sourceExcerpt,
       source_content_hash: sourceContentHash,
-      source_fetched_at: sourceFetchedAt,
+      source_fetched_at: selectedSourceFetchedAt,
+      source_fetch_method: selectedSourceFetchMethod,
+      source_word_count: selectedSourceWordCount,
       verification_status: 'passed',
       verification_details: verificationDetails,
       generation_model: GEMINI_MODEL,
