@@ -241,7 +241,7 @@ BEGIN
  IF affected_edition IS NOT NULL THEN RETURN 'matched'; END IF;
  RETURN 'unmatched';
 END;
-$;
+$$;
 
 REVOKE ALL ON FUNCTION public.apply_resend_webhook_event(text, text, text, text, timestamptz, uuid) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.apply_resend_webhook_event(text, text, text, text, timestamptz, uuid) TO service_role;
