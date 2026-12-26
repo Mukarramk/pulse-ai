@@ -1,6 +1,7 @@
 const fs = require('fs')
 const path = require('path')
-const { isAllowedHttpsUrl, isIsoDateTime } = require('./tracker-security')
+const crypto = require('crypto')
+const { isAllowedHttpsUrl, isIsoDateTime, canonicalUrl } = require('./tracker-security')
 
 const ROOT = path.join(process.cwd(), 'data')
 const INBOX = process.env.TRACKER_INBOX_DIR || path.join(ROOT, 'trackers', 'inbox')
@@ -59,6 +60,10 @@ for (const name of names) {
   }
   if (!isAllowedHttpsUrl(candidate.sourceUrl, SOURCE_HOSTS)) {
     throw new Error('Candidate source URL is not on the shared approved primary-host list: ' + name)
+  }
+  const expectedId = crypto.createHash('sha256').update(canonicalUrl(candidate.sourceUrl)).digest('hex').slice(0, 20)
+  if (candidate.id !== expectedId) {
+    throw new Error('Candidate ID does not match the canonical source URL: ' + name)
   }
   if (candidate.sourcePublishedAt !== null && !isIsoDateTime(candidate.sourcePublishedAt)) {
     throw new Error('Candidate publication timestamp is invalid: ' + name)
