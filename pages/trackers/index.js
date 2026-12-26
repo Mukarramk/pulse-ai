@@ -52,7 +52,7 @@ export default function TrackersIndex() {
           <p className={styles.methodNote}>These trackers are selective editorial resources, not exhaustive databases or legal advice. Coverage depends on reliable public documentation and the scope of sources currently monitored.</p>
         </section>
         <div id="tracker-subscribe" className={styles.signupWrap}>
-          <SignupBox idPrefix="tracker-hub" heading="Follow the developments that matter" sub="Get PulseAI's daily AI brief, including important tracker developments, policy changes and corrections. Free, with confirmation by email." />
+          <SignupBox idPrefix="tracker-hub" heading="Follow the developments that matter" sub="Get PulseAI's daily AI brief. Selected tracker developments may be covered in the brief; this signup does not create separate tracker alerts." />
         </div>
       </div>
     </SiteChrome>
