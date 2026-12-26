@@ -15,6 +15,22 @@ on:
       - 'pages/sitemap.xml.js'
       - 'package.json'
       - 'package-lock.json'
+  push:
+    branches:
+      - 'security/tracker-intake-workflow-reliability'
+    paths:
+      - 'components/TrackerExplorer.js'
+      - 'data/trackers/**'
+      - 'data/tracker-sources.json'
+      - 'pages/trackers/**'
+      - 'scripts/tracker-*.js'
+      - 'scripts/validate-trackers.js'
+      - 'styles/trackers.module.css'
+      - '.github/workflows/*.yml'
+      - 'components/SiteChrome.js'
+      - 'pages/sitemap.xml.js'
+      - 'package.json'
+      - 'package-lock.json'
   workflow_dispatch:
 
 permissions:
@@ -36,6 +52,9 @@ jobs:
           cache: npm
       - name: Install locked dependencies
         run: npm ci
+      - name: Validate tracker intake workflow YAML syntax
+        run: >-
+          ruby -e 'require "yaml"; YAML.load_file(".github/workflows/tracker-intake.yml", aliases: true)'
       - name: Run tracker security tests
         run: npm test
       - name: Validate published tracker data

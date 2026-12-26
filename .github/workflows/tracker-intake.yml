@@ -14,6 +14,7 @@ concurrency:
 
 jobs:
   discover:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -41,12 +42,18 @@ jobs:
       - name: Discover official source updates
         run: node scripts/tracker-intake.js
 
-      - name: Upload candidate-only inbox
+      - name: Write discovery manifest
+        run: |
+          node -e 'const fs=require("fs"); const dir="data/trackers/inbox"; const names=fs.existsSync(dir)?fs.readdirSync(dir).filter(name=>name.endsWith(".json")):[]; fs.mkdirSync("data",{recursive:true}); fs.writeFileSync("data/tracker-intake-manifest.json", JSON.stringify({schemaVersion:1,generatedAt:new Date().toISOString(),candidateCount:names.length},null,2)+"\n")'
+
+      - name: Upload candidate-only inbox and manifest
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: tracker-candidates
-          path: data/trackers/inbox/*.json
-          if-no-files-found: ignore
+          path: |
+            data/trackers/inbox/*.json
+            data/tracker-intake-manifest.json
+          if-no-files-found: error
           retention-days: 1
 
   editorial-review-pr:
@@ -69,34 +76,43 @@ jobs:
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: tracker-candidates
-          path: data/trackers/inbox
-        continue-on-error: true
+          path: ${{ runner.temp }}/tracker-artifact
 
-      - name: Validate candidate-only artifact
-        run: |
-          mkdir -p data/trackers/inbox
-          node scripts/validate-tracker-inbox.js
+      - name: Validate downloaded candidate artifact
+        env:
+          TRACKER_INBOX_DIR: ${{ runner.temp }}/tracker-artifact/trackers/inbox
+          TRACKER_MANIFEST_PATH: ${{ runner.temp }}/tracker-artifact/tracker-intake-manifest.json
+        run: node scripts/validate-tracker-inbox.js
 
-      - name: Open or update editorial review pull request
+      - name: Prepare editorial branch and add new candidates
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          git config user.name "PulseAI Tracker Intake"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          gh auth setup-git
+          git fetch origin main
+          if git ls-remote --exit-code --heads origin automation/tracker-intake >/dev/null 2>&1; then
+            git fetch origin automation/tracker-intake
+            git checkout -B automation/tracker-intake origin/automation/tracker-intake
+            git merge origin/main --no-edit
+          else
+            git checkout -b automation/tracker-intake origin/main
+          fi
+
+          CANDIDATE_DIR="${{ runner.temp }}/tracker-artifact/trackers/inbox"
+          node scripts/merge-tracker-candidates.js "$CANDIDATE_DIR" data/trackers/inbox
+
+          CANDIDATE_COUNT="$(find data/trackers/inbox -maxdepth 1 -type f -name '*.json' | wc -l | tr -d ' ')"
+          node -e 'const fs=require("fs"); fs.writeFileSync(process.argv[1], JSON.stringify({schemaVersion:1,generatedAt:new Date().toISOString(),candidateCount:Number(process.argv[2])},null,2)+"\n")' "$RUNNER_TEMP/tracker-branch-manifest.json" "$CANDIDATE_COUNT"
+          TRACKER_INBOX_DIR="$GITHUB_WORKSPACE/data/trackers/inbox" TRACKER_MANIFEST_PATH="$RUNNER_TEMP/tracker-branch-manifest.json" node scripts/validate-tracker-inbox.js
+
           if [ -z "$(git status --porcelain -- data/trackers/inbox)" ]; then
             echo "No new source candidates."
             exit 0
           fi
-          git config user.name "PulseAI Tracker Intake"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          gh auth setup-git
           git add data/trackers/inbox
           git commit -m "chore: collect tracker source candidates"
-          if git ls-remote --exit-code --heads origin automation/tracker-intake >/dev/null 2>&1; then
-            git fetch origin automation/tracker-intake
-            git checkout -B automation/tracker-intake origin/automation/tracker-intake
-            git merge main --no-edit
-          else
-            git checkout -b automation/tracker-intake
-          fi
           git push origin automation/tracker-intake
           PR_STATE="$(gh pr view automation/tracker-intake --repo "${GITHUB_REPOSITORY}" --json state --jq .state 2>/dev/null || true)"
           PR_BODY="Automated discovery has added source candidates to data/trackers/inbox. These are not published tracker entries. Editors must open each primary source, verify claims and legal status, check for duplicates, and manually promote approved records into the public tracker data."

@@ -74,4 +74,14 @@ Run `npm test`, `node scripts/validate-trackers.js` and `node scripts/validate-t
 - Confirm the exact source-host allow-list whenever feeds or public primary sources are added.
 - Review GitHub repository rulesets and Vercel preview protection separately; this code change does not modify either setting.
 - Test the workflow in an isolated preview/Actions run before considering merge.
+- The candidate artifact must include a discovery manifest so a valid zero-candidate run is distinguishable from a missing or failed artifact; artifact download failures must fail closed.
+
+- Discovery must fail closed if any configured source feed fails or if no feeds are configured. A partial scan must never produce a successful zero-candidate manifest; this is enforced by `scripts/tracker-intake-status.js` and its regression tests.
+- Candidate validation must use the shared primary-source host allow-list and validate provenance fields and timestamps.
+- The write-enabled job must check out the existing intake branch before adding artifact candidates. New candidate files are added only when their stable ID is absent; do not commit candidates on `main` and then merge them into an intake branch, which can create add/add conflicts on repeated runs. The copy operation is implemented in `scripts/merge-tracker-candidates.js` with regression tests for repeat runs, missing candidate directories, invalid names and symlinks.
 - Keep AI-assisted evidence extraction, independent verification and dedicated tracker-alert subscriptions as separate future work items; none is implied by this intake hardening.
+
+
+## Additional workflow trust and candidate identity controls
+
+The scheduled/manual discovery job is restricted to the `main` ref. A `workflow_dispatch` request targeting another branch must skip the discovery job and therefore cannot reach the write-enabled editorial PR job. Candidate IDs are recomputed as the first 20 hexadecimal characters of SHA-256 over the canonical HTTPS source URL; matching only the filename and embedded ID is insufficient. These checks complement, rather than replace, the source-host allow-list and editorial approval requirements.

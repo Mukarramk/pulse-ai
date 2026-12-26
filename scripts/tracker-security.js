@@ -20,6 +20,12 @@ function isStrictDate(value) {
   return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value
 }
 
+function isIsoDateTime(value) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(value)) return false
+  const date = new Date(value)
+  return Number.isFinite(date.getTime()) && date.toISOString() === value
+}
+
 function canonicalUrl(value) {
   const url = new URL(value)
   url.hash = ''
@@ -38,4 +44,4 @@ function parsePublishedDate(value) {
   return date
 }
 
-module.exports = { isAllowedHttpsUrl, isStrictDate, canonicalUrl, parsePublishedDate }
+module.exports = { isAllowedHttpsUrl, isStrictDate, isIsoDateTime, canonicalUrl, parsePublishedDate }
