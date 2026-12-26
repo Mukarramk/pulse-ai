@@ -36,6 +36,8 @@ jobs:
           cache: npm
       - name: Install locked dependencies
         run: npm ci
+      - name: Validate tracker intake workflow YAML syntax
+        run: ruby -e 'require "yaml"; YAML.load_file(".github/workflows/tracker-intake.yml", aliases: true)'
       - name: Run tracker security tests
         run: npm test
       - name: Validate published tracker data
