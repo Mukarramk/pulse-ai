@@ -1,0 +1,54 @@
+name: PulseAI quality checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [feat/fresh-content-visuals-newsletter-dedupe]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pulseai-quality-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: pulseai_test
+        options: >-
+          --health-cmd "pg_isready -U postgres -d pulseai_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Test newsletter migrations in isolated PostgreSQL
+        env:
+          POSTGRES_CONTAINER_ID: ${{ job.services.postgres.id }}
+        run: bash scripts/test-newsletter-migrations.sh
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Report dependency vulnerabilities
+        run: |
+          npm audit --json > npm-audit.json || true
+          node -e 'try { const a=JSON.parse(require("fs").readFileSync("npm-audit.json","utf8")); for (const [name,v] of Object.entries(a.vulnerabilities || {})) console.log(`${v.severity}: ${name}; range=${v.range}; direct=${v.isDirect}; fix=${JSON.stringify(v.fixAvailable)}`) } catch (_) { console.log("npm audit report unavailable") }'
+      - name: Audit required dependency graph
+        run: npm audit --audit-level=high
+      - name: Run automated tests
+        run: npm test
+      - name: Build production bundle
+        run: npm run build

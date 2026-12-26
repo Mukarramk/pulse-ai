@@ -9,7 +9,7 @@ export default async function handler(req, res) {
 
   try {
     const result = await sendDailyNewsletter()
-    if (result.status === 'partial' || (result.status === 'skipped' && /stale/.test(result.reason || ''))) {
+    if (result.status === 'partial' || result.status === 'failed' || (result.status === 'skipped' && /stale/.test(result.reason || ''))) {
       await alertOwner('Daily newsletter problem', result)
     }
     return res.status(200).json(result)

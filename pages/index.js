@@ -213,7 +213,7 @@ export default function Home({ articles, pulse, deepDives = [] }) {
         <div className="broadsheet-cover">
           {articles[0] ? (
             <>
-              {articles[0].imageUrl && <img src={articles[0].imageUrl} alt="" className="broadsheet-cover-img" />}
+              {articles[0].imageUrl && <img src={articles[0].imageUrl} alt={articles[0].title} className="broadsheet-cover-img" />}
               <span className="broadsheet-cover-kicker">Latest story &bull; {articles[0].category}</span>
               <h2 className="broadsheet-cover-title"><Link href={`/article/${articles[0].id}`}>{articles[0].title}</Link></h2>
               {articles[0].snippet && articles[0].snippet.trim().toLowerCase() !== articles[0].title.trim().toLowerCase() && (
@@ -264,9 +264,14 @@ export default function Home({ articles, pulse, deepDives = [] }) {
                     <div className="pulse-card" key={cat}>
                       {item.imageUrl && (
                         <div className="card-image-wrapper">
-                          <img src={item.imageUrl} alt="" loading="lazy" className="card-image" />
+                          <img src={item.imageUrl} alt={item.articleTitle} loading="lazy" className="card-image" />
                         </div>
                       )}
+                      {Array.isArray(item.imageUrls) && item.imageUrls.length > 1 ? (
+                        <div className="pulse-image-strip">
+                          {item.imageUrls.slice(1, 3).map(url => <img key={url} src={url} alt={item.articleTitle + ' — additional image'} loading="lazy" />)}
+                        </div>
+                      ) : null}
                       <div className="pulse-card-header"><div className="category-badge">{cat}</div></div>
                       <h3 className="pulse-title">
                         <Link href={`/article/${item.articleId}`}>{item.articleTitle}</Link>
@@ -313,7 +318,7 @@ export default function Home({ articles, pulse, deepDives = [] }) {
                       <article className="card">
                       {a.imageUrl && (
                         <div className="card-image-wrapper">
-                          <img src={a.imageUrl} alt="" loading="lazy" className="card-image" />
+                          <img src={a.imageUrl} alt={a.title} loading="lazy" className="card-image" />
                         </div>
                       )}
                       <div className="category-badge">{a.category}</div>
@@ -401,6 +406,7 @@ export async function getStaticProps() {
         take_pm: row.take_pm,
         take_founder: row.take_founder,
         imageUrl: row.image_url || null,
+        imageUrls: Array.isArray(row.image_urls) ? row.image_urls.slice(0, 3) : (row.image_url ? [row.image_url] : []),
       }
     })
   } catch (err) {
