@@ -47,7 +47,7 @@
 }
 .filterActive { border-color: var(--fg); background: var(--fg); color: var(--bg); }
 .records { display: grid; gap: 18px; padding-top: 22px; }
-.record { padding: 25px; border: 1px solid var(--border); background: var(--bg); }
+.record { padding: 25px; border: 1px solid var(--border); background: var(--bg); scroll-margin-top: 24px; }
 .recordTop, .recordMeta, .source { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; }
 .status {
   color: var(--primary); font-family: 'JetBrains Mono', 'Courier New', monospace;
