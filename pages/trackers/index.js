@@ -23,7 +23,7 @@ export default function TrackersIndex() {
           <h1 className={styles.title}>The record behind the headlines.</h1>
           <p className={styles.lede}>Two source-led trackers make consequential AI developments easier to follow: what happened, who is responsible, what stage a decision has reached, and what the primary documents actually say.</p>
           <p className={styles.note}>Every public entry links to a primary source. Proposals, consultations, investigations and enacted rules are labelled distinctly. Discovery is automated; publication remains editorially approved.</p>
-          <a className={styles.subscribeCta} href="#tracker-subscribe">Subscribe to tracker updates ↓</a>
+          <a className={styles.subscribeCta} href="#tracker-subscribe">Subscribe to PulseAI’s daily brief ↓</a>
         </header>
         <section className={styles.cards} aria-label="PulseAI trackers">
           <Link href="/trackers/ai-accountability" className={styles.card}>
