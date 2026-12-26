@@ -12,6 +12,7 @@ const { cleanSourceContent, verifyArticle, fetchGeminiWithRetry } = require('../
 const { storyTitleSimilarity, newsletterPublisherKey, batchDeliveryIdempotencyKey, isAmbiguousProviderError, sendChunk } = require('../lib/newsletter')
 const { isPublicAddress, hostAllowed, safeFetchTextWithRequest } = require('../lib/safe-fetch')
 const { verifyResendWebhook, resendEventStatus, validateResendEvent } = require('../lib/resend-webhook')
+const { isFresh, MAX_SOURCE_AGE_MS, FUTURE_DATE_TOLERANCE_MS } = require('../lib/publishing-quality')
 const crypto = require('crypto')
 
 test('missing RSS publication dates remain unknown', () => {
@@ -22,6 +23,30 @@ test('missing RSS publication dates remain unknown', () => {
   }, 'Publisher', 'publisher.example')
   assert.ok(item)
   assert.equal(item.pubDate, null)
+})
+
+test('source freshness accepts a story within the 48-hour window', () => {
+  const now = Date.parse('2026-12-26T12:00:00.000Z')
+  assert.equal(isFresh(new Date(now - MAX_SOURCE_AGE_MS).toISOString(), now), true)
+  assert.equal(isFresh(new Date(now - MAX_SOURCE_AGE_MS + 1).toISOString(), now), true)
+})
+
+test('source freshness rejects stories older than 48 hours', () => {
+  const now = Date.parse('2026-12-26T12:00:00.000Z')
+  assert.equal(isFresh(new Date(now - MAX_SOURCE_AGE_MS - 1).toISOString(), now), false)
+})
+
+test('source freshness rejects missing and invalid publication dates', () => {
+  const now = Date.parse('2026-12-26T12:00:00.000Z')
+  assert.equal(isFresh(null, now), false)
+  assert.equal(isFresh('', now), false)
+  assert.equal(isFresh('not-a-date', now), false)
+})
+
+test('source freshness allows only a five-minute future-date tolerance', () => {
+  const now = Date.parse('2026-12-26T12:00:00.000Z')
+  assert.equal(isFresh(new Date(now + FUTURE_DATE_TOLERANCE_MS).toISOString(), now), true)
+  assert.equal(isFresh(new Date(now + FUTURE_DATE_TOLERANCE_MS + 1).toISOString(), now), false)
 })
 
 test('publisher images are disabled unless reuse is explicitly allowed', () => {
