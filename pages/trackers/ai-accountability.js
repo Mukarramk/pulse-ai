@@ -11,7 +11,6 @@ export default function AccountabilityTracker() {
       <Head>
         <title>AI Accountability Tracker: Incidents & Enforcement — PulseAI</title>
         <meta name="description" content="Follow documented AI incidents, investigations, enforcement actions, settlements and corrections. Each PulseAI record links to primary evidence and states what is—and is not—established." />
-        <meta property="og:type" content="article" />
         <meta property="og:title" content="AI Accountability Tracker — PulseAI" />
         <meta property="og:description" content={tracker.description} />
         <meta name="twitter:title" content="AI Accountability Tracker — PulseAI" />
