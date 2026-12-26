@@ -266,7 +266,7 @@ BEGIN
          WHEN p_status = 'delivered' THEN 'delivered'
          WHEN status = 'delivered' THEN 'delivered'
          WHEN p_status = 'delayed' THEN 'delayed'
-         WHEN p_status = 'accepted' AND status IN ('pending', 'sending', 'failed', 'unknown') THEN 'accepted'
+         WHEN p_status = 'accepted' AND status IN ('pending', 'sending', 'failed', 'unknown', 'skipped') THEN 'accepted'
          WHEN p_status = 'failed' AND status IN ('pending', 'sending', 'accepted', 'unknown') THEN 'failed'
          ELSE status
        END,
@@ -276,6 +276,8 @@ BEGIN
      RETURNING edition_id INTO affected_edition;
 
     IF affected_edition IS NOT NULL THEN
+      UPDATE public.newsletter_editions SET status = 'partial', updated_at = now()
+       WHERE id = affected_edition AND status = 'failed';
       UPDATE public.newsletter_story_history h
          SET delivered_count = (
                SELECT count(*)::integer FROM public.newsletter_deliveries d
