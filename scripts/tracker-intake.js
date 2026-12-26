@@ -39,7 +39,7 @@ function matches(item, keywords) {
 function canonicalUrl(value) {
   const url = new URL(value)
   url.hash = ''
-  if (url.pathname.length > 1) url.pathname = url.pathname.replace(/\\/+$/, '')
+  while (url.pathname.length > 1 && url.pathname.endsWith('/')) url.pathname = url.pathname.slice(0, -1)
   return url.toString()
 }
 
