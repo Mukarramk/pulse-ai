@@ -79,8 +79,8 @@ jobs:
 
       - name: Validate downloaded candidate artifact
         env:
-          TRACKER_INBOX_DIR: ${{ runner.temp }}/tracker-artifact/data/trackers/inbox
-          TRACKER_MANIFEST_PATH: ${{ runner.temp }}/tracker-artifact/data/tracker-intake-manifest.json
+          TRACKER_INBOX_DIR: ${{ runner.temp }}/tracker-artifact/trackers/inbox
+          TRACKER_MANIFEST_PATH: ${{ runner.temp }}/tracker-artifact/tracker-intake-manifest.json
         run: node scripts/validate-tracker-inbox.js
 
       - name: Prepare editorial branch and add new candidates
