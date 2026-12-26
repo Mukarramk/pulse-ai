@@ -64,8 +64,21 @@ async function fetchFeed(source) {
       const declaredLength = Number(response.headers.get('content-length') || 0)
       if (declaredLength > MAX_FEED_BYTES) throw new Error('Feed exceeds maximum allowed size')
 
-      const body = await response.text()
-      if (Buffer.byteLength(body, 'utf8') > MAX_FEED_BYTES) throw new Error('Feed exceeds maximum allowed size')
+      if (!response.body) throw new Error('Feed response has no body')
+      const reader = response.body.getReader()
+      const chunks = []
+      let totalBytes = 0
+      while (true) {
+        const part = await reader.read()
+        if (part.done) break
+        totalBytes += part.value.byteLength
+        if (totalBytes > MAX_FEED_BYTES) {
+          await reader.cancel()
+          throw new Error('Feed exceeds maximum allowed size')
+        }
+        chunks.push(Buffer.from(part.value))
+      }
+      const body = Buffer.concat(chunks).toString('utf8')
       return parser.parseString(body)
     } finally {
       clearTimeout(timeout)
