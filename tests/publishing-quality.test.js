@@ -8,7 +8,7 @@ const {
   isAllowedSourceHost
 } = require('../lib/rss')
 const { cleanSourceContent, verifyArticle } = require('../lib/gemini')
-const { storyTitleSimilarity, newsletterPublisherKey } = require('../lib/newsletter')
+const { storyTitleSimilarity, newsletterPublisherKey, batchDeliveryIdempotencyKey, isAmbiguousProviderError } = require('../lib/newsletter')
 const { isPublicAddress, hostAllowed } = require('../lib/safe-fetch')
 const { verifyResendWebhook, resendEventStatus } = require('../lib/resend-webhook')
 const crypto = require('crypto')
@@ -144,4 +144,17 @@ test('Resend webhook signatures are verified, time-bounded and tamper evident', 
   assert.equal(verifyResendWebhook(body, { ...headers, 'svix-timestamp': '1' }, secret), false)
   assert.equal(resendEventStatus('email.delivered'), 'delivered')
   assert.equal(resendEventStatus('email.opened'), null)
+})
+
+test('newsletter batch idempotency is stable for the same ordered recipient chunk', () => {
+  const key = batchDeliveryIdempotencyKey('edition-1', ['a@example.com', 'b@example.com'])
+  assert.equal(key, batchDeliveryIdempotencyKey('edition-1', ['a@example.com', 'b@example.com']))
+  assert.notEqual(key, batchDeliveryIdempotencyKey('edition-1', ['b@example.com', 'a@example.com']))
+})
+
+test('ambiguous Resend failures are never marked as safely retryable rejections', () => {
+  assert.equal(isAmbiguousProviderError({ statusCode: 500 }), true)
+  assert.equal(isAmbiguousProviderError({ name: 'idempotency_error', statusCode: 409 }), true)
+  assert.equal(isAmbiguousProviderError({ statusCode: 429 }), false)
+  assert.equal(isAmbiguousProviderError({ statusCode: 422, name: 'validation_error' }), false)
 })
