@@ -289,3 +289,12 @@ BEGIN
   RETURN true;
 END;
 $$;
+
+-- Keep the schema aligned with the sender's explicit unsubscribe outcome and metrics.
+ALTER TABLE public.newsletter_deliveries
+  DROP CONSTRAINT IF EXISTS newsletter_deliveries_status_check;
+ALTER TABLE public.newsletter_deliveries
+  ADD CONSTRAINT newsletter_deliveries_status_check
+  CHECK (status IN ('pending', 'sending', 'accepted', 'delivered', 'delayed', 'bounced', 'complained', 'failed', 'unknown', 'skipped'));
+ALTER TABLE public.newsletter_story_history
+  ADD COLUMN IF NOT EXISTS accepted_count integer NOT NULL DEFAULT 0 CHECK (accepted_count >= 0);
