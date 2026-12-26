@@ -14,6 +14,10 @@ ALTER TABLE public.pulse_articles
   ADD COLUMN IF NOT EXISTS verification_status text,
   ADD COLUMN IF NOT EXISTS verification_details jsonb,
   ADD COLUMN IF NOT EXISTS generation_model text;
+ALTER TABLE public.pulse_articles
+  ADD COLUMN IF NOT EXISTS source_fetch_method text,
+  ADD COLUMN IF NOT EXISTS source_word_count integer;
+
 
 DO $$
 BEGIN
