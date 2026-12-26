@@ -7,7 +7,7 @@ on:
     branches: [feat/fresh-content-visuals-newsletter-dedupe]
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: pulseai-quality-${{ github.ref }}-${{ github.event_name }}
@@ -23,22 +23,10 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
       - name: Install locked dependencies
         run: npm ci
-      - name: One-time Resend SDK security upgrade
-        if: github.event_name == 'push' && hashFiles('.github/workflows/upgrade-resend.yml') != ''
-        run: |
-          npm install --save-exact resend@6.51.2 @react-email/render@2.3.2
-          npm audit fix
-          rm .github/workflows/upgrade-resend.yml
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add package.json package-lock.json .github/workflows/upgrade-resend.yml
-          git commit -m 'Upgrade Resend SDK to patched 6.51.2'
-          git pull --rebase origin feat/fresh-content-visuals-newsletter-dedupe
-          git push origin HEAD:refs/heads/feat/fresh-content-visuals-newsletter-dedupe
       - name: Report dependency vulnerabilities
         run: |
           npm audit --json > npm-audit.json || true
