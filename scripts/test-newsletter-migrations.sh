@@ -161,6 +161,30 @@ BEGIN
   ) THEN
     RAISE EXCEPTION 'matched webhook did not update delivery milestones';
   END IF;
+  INSERT INTO public.newsletter_story_history (
+    article_id, article_title, newsletter_date, sent_at, delivery_status,
+    delivered_count, accepted_count, edition_id
+  ) VALUES (
+    'webhook-story', 'Webhook complaint ordering test', current_date + 1,
+    now(), 'sent', 1, 1, webhook_edition
+  );
+  event_result := public.apply_resend_webhook_event(
+    'evt-complained', 'email.complained', 'resend-matched', 'complained', now(), token
+  );
+  IF event_result <> 'matched' THEN RAISE EXCEPTION 'complaint webhook returned %', event_result; END IF;
+  IF NOT EXISTS (
+    SELECT 1 FROM public.newsletter_deliveries
+     WHERE edition_id = webhook_edition AND recipient_email = 'matched@example.test'
+       AND status = 'complained' AND accepted_at IS NOT NULL AND delivered_at IS NOT NULL
+  ) THEN
+    RAISE EXCEPTION 'complaint state erased an earlier delivery milestone';
+  END IF;
+  IF NOT EXISTS (
+    SELECT 1 FROM public.newsletter_story_history
+     WHERE article_id = 'webhook-story' AND delivered_count = 1 AND accepted_count = 1
+  ) THEN
+    RAISE EXCEPTION 'complaint state erased delivery metrics';
+  END IF;
   event_result := public.apply_resend_webhook_event(
     'evt-matched', 'email.delivered', 'resend-matched', 'delivered', now(), token
   );
