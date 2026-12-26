@@ -1,0 +1,38 @@
+name: PulseAI Tracker Checks
+
+on:
+  pull_request:
+    paths:
+      - 'components/TrackerExplorer.js'
+      - 'data/trackers/**'
+      - 'pages/trackers/**'
+      - 'scripts/tracker-*.js'
+      - 'styles/trackers.module.css'
+      - '.github/workflows/tracker-*.yml'
+      - 'components/SiteChrome.js'
+      - 'pages/sitemap.xml.js'
+      - 'package.json'
+      - 'package-lock.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Validate published tracker data
+        run: node scripts/validate-trackers.js
+      - name: Build the site
+        run: npm run build
