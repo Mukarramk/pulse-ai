@@ -8,7 +8,7 @@ const {
   isAllowedSourceHost
 } = require('../lib/rss')
 const { cleanSourceContent, verifyArticle } = require('../lib/gemini')
-const { storyTitleSimilarity, newsletterPublisherKey, batchDeliveryIdempotencyKey, isAmbiguousProviderError } = require('../lib/newsletter')
+const { storyTitleSimilarity, newsletterPublisherKey, batchDeliveryIdempotencyKey, isAmbiguousProviderError, sendChunk } = require('../lib/newsletter')
 const { isPublicAddress, hostAllowed } = require('../lib/safe-fetch')
 const { verifyResendWebhook, resendEventStatus } = require('../lib/resend-webhook')
 const crypto = require('crypto')
@@ -150,6 +150,28 @@ test('newsletter batch idempotency is stable for the same ordered recipient chun
   const key = batchDeliveryIdempotencyKey('edition-1', ['a@example.com', 'b@example.com'])
   assert.equal(key, batchDeliveryIdempotencyKey('edition-1', ['a@example.com', 'b@example.com']))
   assert.notEqual(key, batchDeliveryIdempotencyKey('edition-1', ['b@example.com', 'a@example.com']))
+})
+
+test('newsletter batch uses strict atomic validation and only falls back after validation rejection', async () => {
+  const optionsSeen = []
+  const individualCalls = []
+  const resend = {
+    batch: { send: async (_payload, options) => {
+      optionsSeen.push(options)
+      return { data: null, error: { statusCode: 422, name: 'validation_error', message: 'one recipient is invalid' } }
+    } },
+    emails: { send: async (payload, options) => {
+      individualCalls.push({ payload, options })
+      return { data: { id: 'mail_' + individualCalls.length } }
+    } }
+  }
+  const payload = [{ to: ['valid@example.com'] }, { to: ['invalid'] }]
+  const result = await sendChunk(resend, payload, { dayKey: '2026-12-26', batchIndex: 0, deadline: Date.now() + 5000 })
+  assert.equal(optionsSeen[0].batchValidation, 'strict')
+  assert.equal(result.sent, 2)
+  assert.equal(result.failed, 0)
+  assert.equal(individualCalls.length, 2)
+  assert.ok(individualCalls.every(call => Boolean(call.options.idempotencyKey)))
 })
 
 test('ambiguous Resend failures are never marked as safely retryable rejections', () => {
