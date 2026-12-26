@@ -35,5 +35,6 @@ test('canonicalizes URL fragments and trailing path slashes', () => {
 test('distinguishes absent dates from invalid dates', () => {
   assert.equal(parsePublishedDate(''), null)
   assert.equal(parsePublishedDate('not-a-date'), undefined)
+  assert.equal(parsePublishedDate('2026-02-30'), undefined)
   assert.equal(parsePublishedDate('2026-12-24T00:00:00Z').toISOString(), '2026-12-24T00:00:00.000Z')
 })
