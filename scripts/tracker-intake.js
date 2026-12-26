@@ -45,32 +45,31 @@ async function fetchFeed(source) {
 
     const controller = new AbortController()
     const timeout = setTimeout(() => controller.abort(), TIMEOUT_MS)
-    let response
     try {
-      response = await fetch(currentUrl, {
+      const response = await fetch(currentUrl, {
         method: 'GET',
         redirect: 'manual',
         signal: controller.signal,
         headers: { accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml' }
       })
+
+      if ([301, 302, 303, 307, 308].includes(response.status)) {
+        const location = response.headers.get('location')
+        if (!location || redirects === MAX_REDIRECTS) throw new Error('Feed redirect limit exceeded or Location missing')
+        currentUrl = new URL(location, currentUrl).toString()
+        continue
+      }
+      if (!response.ok) throw new Error('Feed returned HTTP ' + response.status)
+
+      const declaredLength = Number(response.headers.get('content-length') || 0)
+      if (declaredLength > MAX_FEED_BYTES) throw new Error('Feed exceeds maximum allowed size')
+
+      const body = await response.text()
+      if (Buffer.byteLength(body, 'utf8') > MAX_FEED_BYTES) throw new Error('Feed exceeds maximum allowed size')
+      return parser.parseString(body)
     } finally {
       clearTimeout(timeout)
     }
-
-    if ([301, 302, 303, 307, 308].includes(response.status)) {
-      const location = response.headers.get('location')
-      if (!location || redirects === MAX_REDIRECTS) throw new Error('Feed redirect limit exceeded or Location missing')
-      currentUrl = new URL(location, currentUrl).toString()
-      continue
-    }
-    if (!response.ok) throw new Error('Feed returned HTTP ' + response.status)
-
-    const declaredLength = Number(response.headers.get('content-length') || 0)
-    if (declaredLength > MAX_FEED_BYTES) throw new Error('Feed exceeds maximum allowed size')
-
-    const body = await response.text()
-    if (Buffer.byteLength(body, 'utf8') > MAX_FEED_BYTES) throw new Error('Feed exceeds maximum allowed size')
-    return parser.parseString(body)
   }
 
   throw new Error('Feed redirect limit exceeded')
