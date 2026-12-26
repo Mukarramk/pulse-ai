@@ -198,11 +198,12 @@ ALTER TABLE public.resend_webhook_events
 ALTER TABLE public.resend_webhook_events DROP CONSTRAINT IF EXISTS resend_webhook_events_processing_status_check;
 ALTER TABLE public.resend_webhook_events ADD CONSTRAINT resend_webhook_events_processing_status_check CHECK (processing_status IN ('unmatched', 'matched', 'ignored'));
 
-CREATE OR REPLACE FUNCTION public.apply_resend_webhook_event(
+DROP FUNCTION IF EXISTS public.apply_resend_webhook_event(text, text, text, text, timestamptz, uuid);
+CREATE FUNCTION public.apply_resend_webhook_event(
  p_event_id text, p_event_type text, p_provider_message_id text, p_status text,
  p_event_at timestamptz DEFAULT now(), p_delivery_token uuid DEFAULT NULL
 )
-RETURNS boolean LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public
+RETURNS text LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public
 AS $$
 DECLARE inserted_rows integer; affected_edition uuid;
 BEGIN
@@ -210,7 +211,7 @@ BEGIN
  VALUES(p_event_id,p_event_type,p_provider_message_id,p_delivery_token,CASE WHEN p_status IS NULL THEN 'ignored' ELSE 'unmatched' END)
  ON CONFLICT(event_id) DO NOTHING;
  GET DIAGNOSTICS inserted_rows = ROW_COUNT;
- IF inserted_rows = 0 THEN RETURN false; END IF;
+ IF inserted_rows = 0 THEN RETURN 'duplicate'; END IF;
 
  IF p_status IS NOT NULL AND (p_provider_message_id IS NOT NULL OR p_delivery_token IS NOT NULL) THEN
   UPDATE public.newsletter_deliveries SET
@@ -236,9 +237,11 @@ BEGIN
     WHERE h.edition_id=affected_edition;
   END IF;
  END IF;
- RETURN true;
+ IF p_status IS NULL THEN RETURN 'ignored'; END IF;
+ IF affected_edition IS NOT NULL THEN RETURN 'matched'; END IF;
+ RETURN 'unmatched';
 END;
-$$;
+$;
 
 REVOKE ALL ON FUNCTION public.apply_resend_webhook_event(text, text, text, text, timestamptz, uuid) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.apply_resend_webhook_event(text, text, text, text, timestamptz, uuid) TO service_role;
