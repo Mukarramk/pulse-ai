@@ -9,6 +9,7 @@ const {
 } = require('../lib/rss')
 const { cleanSourceContent, verifyArticle } = require('../lib/gemini')
 const { storyTitleSimilarity, newsletterPublisherKey } = require('../lib/newsletter')
+const { isPublicAddress, hostAllowed } = require('../lib/safe-fetch')
 
 test('missing RSS publication dates remain unknown', () => {
   const item = normalizeItem({
@@ -98,4 +99,24 @@ test('source cleanup removes markup and preserves usable words', () => {
   assert.equal(clean.includes('<p>'), false)
   assert.equal(clean.includes('tracking'), false)
   assert.ok(clean.includes('Verified AI research details.'))
+})
+
+test('safe fetch rejects private, loopback, link-local and documentation IP ranges', () => {
+  for (const ip of ['127.0.0.1','10.0.0.2','172.16.0.1','192.168.1.2','169.254.10.1','100.64.0.1','198.18.0.1','203.0.113.4','::1','fc00::1','fe80::1','2001:db8::1']) {
+    assert.equal(isPublicAddress(ip), false, ip)
+  }
+  assert.equal(isPublicAddress('8.8.8.8'), true)
+  assert.equal(isPublicAddress('2606:4700:4700::1111'), true)
+})
+
+test('safe fetch host allowlist matches exact hosts and subdomains only', () => {
+  assert.equal(hostAllowed('www.anthropic.com', ['anthropic.com']), true)
+  assert.equal(hostAllowed('anthropic.com.evil.example', ['anthropic.com']), false)
+  assert.equal(hostAllowed('evil-anthropic.com', ['anthropic.com']), false)
+})
+
+test('Anthropic article host can be explicitly allowed without broadening feed host trust', () => {
+  const { isAllowedSourceHost } = require('../lib/rss')
+  assert.equal(isAllowedSourceHost('https://www.anthropic.com/news', ['raw.githubusercontent.com','anthropic.com']), true)
+  assert.equal(isAllowedSourceHost('https://evil.example/news', ['raw.githubusercontent.com','anthropic.com']), false)
 })
