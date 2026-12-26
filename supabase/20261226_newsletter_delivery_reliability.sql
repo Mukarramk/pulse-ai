@@ -239,7 +239,9 @@ BEGIN
          ELSE status
        END,
        provider_message_id = COALESCE(provider_message_id, p_provider_message_id),
+       accepted_at = CASE WHEN p_status IN ('accepted', 'delivered', 'delayed', 'bounced', 'complained') THEN COALESCE(accepted_at, p_event_at) ELSE accepted_at END,
        delivered_at = CASE WHEN p_status = 'delivered' THEN COALESCE(delivered_at, p_event_at) ELSE delivered_at END,
+       last_error = CASE WHEN p_status IN ('accepted', 'delivered', 'delayed', 'bounced', 'complained') THEN NULL ELSE last_error END,
        lease_expires_at = NULL,
        updated_at = now()
      WHERE (p_delivery_token IS NOT NULL AND delivery_token = p_delivery_token)
