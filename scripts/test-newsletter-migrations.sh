@@ -10,19 +10,19 @@ DO $roles$
 BEGIN
   CREATE ROLE anon NOLOGIN;
 EXCEPTION WHEN duplicate_object THEN NULL;
-END
+END;
 $roles$;
 DO $roles$
 BEGIN
   CREATE ROLE authenticated NOLOGIN;
 EXCEPTION WHEN duplicate_object THEN NULL;
-END
+END;
 $roles$;
 DO $roles$
 BEGIN
   CREATE ROLE service_role NOLOGIN;
 EXCEPTION WHEN duplicate_object THEN NULL;
-END
+END;
 $roles$;
 
 CREATE TABLE public.pulse_articles (
@@ -211,7 +211,7 @@ BEGIN
   EXCEPTION WHEN check_violation THEN
     NULL;
   END;
-END
+END;
 $test$;
 SQL
 
