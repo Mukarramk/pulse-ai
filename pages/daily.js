@@ -28,6 +28,11 @@ export default function DailyPulse({ articles, isPremium }) {
           <div className="grid">
             {articles.map(article => (
               <article className="card" key={article.id}>
+                {article.imageUrl ? (
+                  <div className="card-image-wrapper">
+                    <img src={article.imageUrl} alt={article.title} loading="lazy" className="card-image" />
+                  </div>
+                ) : null}
                 <div className="category-badge">{article.category}</div>
                 <h3 className="card-title"><Link href={'/article/' + encodeURIComponent(article.id)}>{article.title}</Link></h3>
                 <p className="meta">PulseAI News{article.source ? ' · Source: ' + article.source : ''}{article.date ? ' · ' + article.date : ''}</p>
@@ -50,7 +55,7 @@ export async function getServerSideProps({ req, res }) {
     const { isPremium } = await getPremiumSession(req)
     const supabase = getServerSupabase()
     let query = supabase.from('pulse_articles')
-      .select('article_id, article_title, source, category, take_email, published_at, generated_at')
+      .select('article_id, article_title, source, category, take_email, image_url, published_at, generated_at')
       .order('published_at', { ascending: false })
       .limit(24)
 
