@@ -20,8 +20,8 @@ The audit paths are rooted at `node_modules/resend`, with transitive findings th
 ## Advisory context
 
 The high-severity `domutils` advisories include:
-- GHSA-42h4-gpjh-8xhf: inefficient processing in `removeSubsets()`; affected through 4.0.2, fixed in 4.1.0.
-- GHSA-67qx-9g9r-35qr: nested RSS/Atom feed items can cause excessive media-object allocation in `getFeed()`; affected through 4.0.2, fixed in 4.1.0.
+- [GHSA-42h4-gpjh-8xhf](https://github.com/advisories/GHSA-42h4-gpjh-8xhf): inefficient processing in `removeSubsets()`; affected through 4.0.2, fixed in 4.1.0.
+- [GHSA-67qx-9g9r-35qr](https://github.com/advisories/GHSA-67qx-9g9r-35qr): nested RSS/Atom feed items can cause excessive media-object allocation in `getFeed()`; affected through 4.0.2, fixed in 4.1.0.
 
 The package audit also marks the dependent `htmlparser2`, `html-to-text`, `@react-email/render` and `resend` nodes because they resolve the affected chain. Review the advisory's actual call-path applicability before describing the production app as exploitable.
 
