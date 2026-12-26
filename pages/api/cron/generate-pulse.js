@@ -76,6 +76,7 @@ export default async function handler(req, res) {
     ])
 
     if (recentResult.error) throw new Error('Recent story lookup failed: ' + recentResult.error.message)
+    const sourceFetchedAt = new Date().toISOString()
     const recent = recentResult.data || []
     const recentIds = new Set(recent.map(item => item.article_id))
     const recentSourceCounts = new Map()
@@ -208,7 +209,7 @@ export default async function handler(req, res) {
       image_urls: imageUrls,
       source_excerpt: sourceExcerpt,
       source_content_hash: sourceContentHash,
-      source_fetched_at: generatedAt,
+      source_fetched_at: sourceFetchedAt,
       verification_status: 'passed',
       verification_details: verificationDetails,
       generation_model: GEMINI_MODEL,
