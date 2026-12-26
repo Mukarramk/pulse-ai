@@ -273,34 +273,50 @@ REVOKE ALL ON FUNCTION public.sync_newsletter_story_delivery_counts(uuid) FROM P
 GRANT EXECUTE ON FUNCTION public.sync_newsletter_story_delivery_counts(uuid) TO service_role;
 
 CREATE OR REPLACE FUNCTION public.finalize_newsletter_edition(p_edition_id uuid,p_lease_token uuid,p_status text)
-RETURNS boolean LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public
+RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public
 AS $$
-DECLARE v_edition public.newsletter_editions%ROWTYPE; v_accepted integer; v_delivered integer;
+DECLARE
+ v_edition public.newsletter_editions%ROWTYPE;
+ v_accepted integer;
+ v_delivered integer;
+ v_pending integer;
+ v_exhausted integer;
+ v_final_status text;
 BEGIN
  IF p_status NOT IN ('partial','completed','failed') THEN RAISE EXCEPTION 'Invalid newsletter edition status'; END IF;
  SELECT * INTO v_edition FROM public.newsletter_editions
   WHERE id=p_edition_id AND lease_token=p_lease_token AND lease_expires_at>now() AND status='sending' FOR UPDATE;
- IF NOT FOUND THEN RETURN false; END IF;
+ IF NOT FOUND THEN RETURN NULL; END IF;
 
+ -- Serialize against webhook updates and calculate the final state from locked rows.
  PERFORM 1 FROM public.newsletter_deliveries WHERE edition_id=p_edition_id FOR UPDATE;
  SELECT count(*) FILTER(WHERE status IN ('accepted','delivered','delayed','bounced','complained'))::integer,
-        count(*) FILTER(WHERE status='delivered')::integer
-   INTO v_accepted,v_delivered FROM public.newsletter_deliveries WHERE edition_id=p_edition_id;
+        count(*) FILTER(WHERE status='delivered')::integer,
+        count(*) FILTER(WHERE status IN ('pending','sending','unknown') OR (status='failed' AND attempts<3))::integer,
+        count(*) FILTER(WHERE status='failed' AND attempts>=3)::integer
+   INTO v_accepted,v_delivered,v_pending,v_exhausted
+   FROM public.newsletter_deliveries WHERE edition_id=p_edition_id;
+ v_final_status:=CASE WHEN v_pending>0 THEN 'partial' WHEN v_exhausted>0 THEN 'failed' ELSE 'completed' END;
 
  IF v_accepted>0 THEN
   INSERT INTO public.newsletter_story_history(article_id,article_title,source,source_url,newsletter_date,sent_at,delivery_status,delivered_count,accepted_count,edition_id)
   SELECT s.article_id,s.article_title,s.source,s.source_url,v_edition.edition_date,now(),
-         CASE WHEN p_status='completed' THEN 'sent' ELSE 'partial' END,v_delivered,v_accepted,p_edition_id
+         CASE WHEN v_final_status='completed' THEN 'sent' ELSE 'partial' END,v_delivered,v_accepted,p_edition_id
     FROM jsonb_to_recordset(v_edition.selected_stories) AS s(article_id text,article_title text,source text,source_url text)
    WHERE s.article_id IS NOT NULL AND s.article_title IS NOT NULL
   ON CONFLICT(article_id) DO NOTHING;
  END IF;
 
- UPDATE public.newsletter_story_history SET delivered_count=v_delivered,accepted_count=v_accepted WHERE edition_id=p_edition_id;
- UPDATE public.newsletter_editions SET status=p_status,lease_token=NULL,lease_expires_at=NULL,updated_at=now(),
-   completed_at=CASE WHEN p_status='completed' THEN now() ELSE completed_at END
+ UPDATE public.newsletter_story_history
+    SET delivered_count=v_delivered,accepted_count=v_accepted,
+        delivery_status=CASE WHEN v_final_status='completed' THEN 'sent' ELSE 'partial' END
+  WHERE edition_id=p_edition_id;
+ UPDATE public.newsletter_editions
+    SET status=v_final_status,lease_token=NULL,lease_expires_at=NULL,updated_at=now(),
+        completed_at=CASE WHEN v_final_status='completed' THEN now() ELSE completed_at END
   WHERE id=p_edition_id AND lease_token=p_lease_token;
- RETURN FOUND;
+ IF NOT FOUND THEN RAISE EXCEPTION 'Newsletter edition lease ownership changed during finalisation'; END IF;
+ RETURN jsonb_build_object('status',v_final_status,'accepted_count',v_accepted,'delivered_count',v_delivered);
 END;
 $$;
 REVOKE ALL ON FUNCTION public.finalize_newsletter_edition(uuid,uuid,text) FROM PUBLIC,anon,authenticated;
