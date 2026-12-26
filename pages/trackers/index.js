@@ -6,14 +6,22 @@ import accountability from '../../data/trackers/accountability.json'
 import policy from '../../data/trackers/india-policy.json'
 import styles from '../../styles/trackers.module.css'
 
+const canonical = 'https://www.pulseaibrief.com/trackers'
+
 export default function TrackersIndex() {
   return (
     <SiteChrome active="/trackers">
       <Head>
-        <title>AI Accountability & Policy Trackers — PulseAI</title>
-        <meta name="description" content="Follow documented AI accountability developments and India's evolving AI policy landscape through source-led PulseAI trackers." />
-        <meta property="og:title" content="AI Accountability & Policy Trackers — PulseAI" />
+        <title>AI Accountability &amp; India Policy Trackers — PulseAI</title>
+        <meta name="description" content="Explore PulseAI's source-led AI accountability and India AI policy trackers. Follow investigations, regulatory actions, consultations and official decisions with clear status and primary sources." />
+        <link rel="canonical" href={canonical} />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:title" content="AI Accountability &amp; India Policy Trackers — PulseAI" />
         <meta property="og:description" content="Source-led records of AI accountability developments and India's evolving AI policy landscape." />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content="AI Accountability &amp; India Policy Trackers — PulseAI" />
+        <meta name="twitter:description" content="Source-led records of AI accountability developments and India's evolving AI policy landscape." />
       </Head>
       <div className={styles.page}>
         <header className={styles.intro}>
@@ -36,6 +44,13 @@ export default function TrackersIndex() {
             <p className={styles.cardText}>{policy.description}</p>
             <span className={styles.cardFooter}><span>{policy.entries.length} verified records</span><span>Explore tracker →</span></span>
           </Link>
+        </section>
+        <section className={styles.hubMethod} aria-labelledby="tracker-editorial-standard">
+          <p className={styles.kicker}>Our editorial standard</p>
+          <h2 id="tracker-editorial-standard" className={styles.sectionTitle}>Useful context, traceable evidence</h2>
+          <p>PulseAI trackers are structured research pages, not automated headline feeds. We use automated source discovery to identify candidate developments, then require editorial review of the underlying document, dates, wording and status before anything is added to the public record.</p>
+          <p>Each tracker explains its scope, evidence approach, status labels and correction principles. Coverage is selective rather than exhaustive; where a primary source is unavailable or the procedural position is unclear, we do not present an unverified conclusion as fact.</p>
+          <p><Link href="/trackers/ai-accountability">Read the AI accountability methodology</Link> · <Link href="/trackers/india-ai-policy">Read the India AI policy methodology</Link></p>
         </section>
         <div id="tracker-subscribe" className={styles.signupWrap}>
           <SignupBox idPrefix="tracker-hub" heading="Follow the developments that matter" sub="Get PulseAI's daily AI brief, including important tracker developments, policy changes and corrections. Free, with confirmation by email." />
