@@ -43,6 +43,10 @@ export default async function handler(req, res) {
   const eventType = typeof event.type === 'string' ? event.type : ''
   const providerMessageId = event.data && (event.data.email_id || event.data.id)
   const status = resendEventStatus(eventType)
+  const rawTags = event.data && event.data.tags
+  const deliveryToken = Array.isArray(rawTags)
+    ? (rawTags.find(tag => tag && tag.name === 'pulseai_delivery') || {}).value
+    : rawTags && rawTags.pulseai_delivery
   const eventAt = event.created_at && !Number.isNaN(Date.parse(event.created_at))
     ? new Date(event.created_at).toISOString()
     : new Date().toISOString()
@@ -54,7 +58,8 @@ export default async function handler(req, res) {
       p_event_type: eventType || 'unknown',
       p_provider_message_id: typeof providerMessageId === 'string' ? providerMessageId : null,
       p_status: status,
-      p_event_at: eventAt
+      p_event_at: eventAt,
+      p_delivery_token: typeof deliveryToken === 'string' ? deliveryToken : null
     })
     if (error) throw error
     return res.status(200).json({ received: true, duplicate: data === false })

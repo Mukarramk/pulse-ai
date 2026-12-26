@@ -37,6 +37,8 @@ CREATE INDEX IF NOT EXISTS newsletter_deliveries_status_idx
 CREATE INDEX IF NOT EXISTS newsletter_deliveries_provider_id_idx
   ON public.newsletter_deliveries (provider_message_id)
   WHERE provider_message_id IS NOT NULL;
+CREATE UNIQUE INDEX IF NOT EXISTS newsletter_deliveries_delivery_token_uidx
+  ON public.newsletter_deliveries (delivery_token);
 
 ALTER TABLE public.newsletter_story_history
   ADD COLUMN IF NOT EXISTS edition_id uuid REFERENCES public.newsletter_editions(id);
@@ -47,6 +49,7 @@ CREATE TABLE IF NOT EXISTS public.resend_webhook_events (
   event_id text PRIMARY KEY,
   event_type text NOT NULL,
   provider_message_id text,
+  delivery_token uuid,
   received_at timestamptz NOT NULL DEFAULT now()
 );
 
@@ -298,3 +301,76 @@ ALTER TABLE public.newsletter_deliveries
   CHECK (status IN ('pending', 'sending', 'accepted', 'delivered', 'delayed', 'bounced', 'complained', 'failed', 'unknown', 'skipped'));
 ALTER TABLE public.newsletter_story_history
   ADD COLUMN IF NOT EXISTS accepted_count integer NOT NULL DEFAULT 0 CHECK (accepted_count >= 0);
+
+ALTER TABLE public.newsletter_deliveries
+  ADD COLUMN IF NOT EXISTS delivery_token uuid DEFAULT gen_random_uuid();
+ALTER TABLE public.newsletter_deliveries
+  ALTER COLUMN delivery_token SET NOT NULL;
+ALTER TABLE public.resend_webhook_events
+  ADD COLUMN IF NOT EXISTS delivery_token uuid;
+
+CREATE OR REPLACE FUNCTION public.apply_resend_webhook_event(
+  p_event_id text,
+  p_event_type text,
+  p_provider_message_id text,
+  p_status text,
+  p_event_at timestamptz DEFAULT now(),
+  p_delivery_token uuid DEFAULT NULL
+)
+RETURNS boolean
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+DECLARE
+  inserted_rows integer;
+  affected_edition uuid;
+BEGIN
+  INSERT INTO public.resend_webhook_events (event_id, event_type, provider_message_id, delivery_token)
+  VALUES (p_event_id, p_event_type, p_provider_message_id, p_delivery_token)
+  ON CONFLICT (event_id) DO NOTHING;
+  GET DIAGNOSTICS inserted_rows = ROW_COUNT;
+  IF inserted_rows = 0 THEN RETURN false; END IF;
+
+  IF (p_provider_message_id IS NOT NULL OR p_delivery_token IS NOT NULL) AND p_status IS NOT NULL THEN
+    UPDATE public.newsletter_deliveries
+       SET status = CASE
+         WHEN status = 'complained' THEN 'complained'
+         WHEN status = 'bounced' THEN 'bounced'
+         WHEN p_status = 'complained' THEN 'complained'
+         WHEN p_status = 'bounced' THEN 'bounced'
+         WHEN p_status = 'delivered' THEN 'delivered'
+         WHEN status = 'delivered' THEN 'delivered'
+         WHEN p_status = 'delayed' THEN 'delayed'
+         WHEN p_status = 'accepted' AND status IN ('pending', 'sending', 'failed', 'unknown') THEN 'accepted'
+         WHEN p_status = 'failed' AND status IN ('pending', 'sending', 'accepted', 'unknown') THEN 'failed'
+         ELSE status
+       END,
+       provider_message_id = COALESCE(provider_message_id, p_provider_message_id),
+       delivered_at = CASE WHEN p_status = 'delivered' THEN COALESCE(delivered_at, p_event_at) ELSE delivered_at END,
+       lease_expires_at = NULL,
+       updated_at = now()
+     WHERE (p_provider_message_id IS NOT NULL AND provider_message_id = p_provider_message_id)
+        OR (p_delivery_token IS NOT NULL AND delivery_token = p_delivery_token)
+     RETURNING edition_id INTO affected_edition;
+
+    IF affected_edition IS NOT NULL THEN
+      UPDATE public.newsletter_story_history h
+         SET delivered_count = (
+               SELECT count(*)::integer FROM public.newsletter_deliveries d
+                WHERE d.edition_id = affected_edition AND d.status = 'delivered'
+             ),
+             accepted_count = (
+               SELECT count(*)::integer FROM public.newsletter_deliveries d
+                WHERE d.edition_id = affected_edition
+                  AND d.status IN ('accepted', 'delivered', 'delayed', 'bounced', 'complained')
+             )
+       WHERE h.edition_id = affected_edition;
+    END IF;
+  END IF;
+  RETURN true;
+END;
+$$;
+
+REVOKE ALL ON FUNCTION public.apply_resend_webhook_event(text, text, text, text, timestamptz, uuid) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.apply_resend_webhook_event(text, text, text, text, timestamptz, uuid) TO service_role;
