@@ -1,7 +1,7 @@
 [
   {
-    "name": "Press Information Bureau — MeitY",
-    "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
+    "name": "Press Information Bureau — Government of India",
+    "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=1",
     "allowedHosts": ["pib.gov.in", "www.pib.gov.in"],
     "category": "india-policy",
     "keywords": ["artificial intelligence", "AI governance", "AI policy", "AI regulation", "AI safety", "MeitY", "IndiaAI"]
