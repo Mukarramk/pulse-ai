@@ -11,7 +11,6 @@ export default function IndiaPolicyTracker() {
       <Head>
         <title>India AI Policy Tracker: Consultations & Rules — PulseAI</title>
         <meta name="description" content="Track India's AI policy consultations, proposals, guidelines, rules and decisions. PulseAI labels each development by its official source, date and actual procedural or legal status." />
-        <meta property="og:type" content="article" />
         <meta property="og:title" content="India AI Policy Tracker — PulseAI" />
         <meta property="og:description" content={tracker.description} />
         <meta name="twitter:title" content="India AI Policy Tracker — PulseAI" />
