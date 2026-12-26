@@ -58,7 +58,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet -- data/trackers/inbox; then
+          if [ -z "$(git status --porcelain -- data/trackers/inbox)" ]; then
             echo "No new source candidates."
             exit 0
           fi
