@@ -55,3 +55,21 @@ The accountable reviewer is the PulseAI editorial desk. A named editor must be a
 A later AI-assisted triage stage may extract candidate entities, dates, document types, relevant passages and suggested status labels, each linked to source evidence. It must label uncertainty and abstain when evidence is insufficient. AI output remains a draft recommendation; it cannot approve, merge or publish. Any hosted model/API integration requires an explicit cost, privacy and provider review before activation.
 
 The workflow currently monitors the approved PIB and FTC RSS feeds only. It is not yet comprehensive coverage of every regulator, court, company notice or jurisdiction. Additional official feeds should be added in reviewed batches, with feed reliability and host allow-lists tested.
+
+
+## Tracker page discoverability and editorial depth
+
+The three tracker routes remain Next.js Pages Router pages using local JSON imports and no `getServerSideProps` or request-time data dependency. They therefore qualify for automatic static HTML generation during the site build. Do not add request-time rendering solely to make these pages indexable.
+
+The global application shell emits a canonical URL based on the production site URL, and the sitemap explicitly includes the tracker hub and both detail routes. The robots route permits crawling and references the sitemap. Page-level title and description metadata are authored in each route; tracker pages also provide Open Graph and Twitter title/description values. Keep preview deployment URLs out of canonical metadata and sitemap output.
+
+The tracker pages now explain scope, inclusion criteria, status distinctions, source verification, correction handling and coverage limitations. These sections are editorial methodology, not fabricated tracker entries. The accountability dataset may legitimately remain empty until a qualifying primary-source record has passed review.
+
+SEO acceptance checks before release:
+- Inspect built HTML for each route and confirm the main heading, explanatory copy, record state, canonical URL, title and description are present without client-side interaction.
+- Confirm all three routes appear in the production sitemap and are crawlable under robots.txt.
+- Check internal navigation, mobile layout, accessibility landmarks and all primary-source links.
+- Validate page titles/descriptions and social metadata in rendered output; do not add keyword stuffing or unsupported structured data.
+- Submit the production URLs in Search Console only after the separately approved production release. Indexing and ranking remain search-engine decisions, not guarantees.
+
+The existing signup forms still subscribe to the daily PulseAI newsletter. They do not imply a separate tracker-alert product or instant notifications.
