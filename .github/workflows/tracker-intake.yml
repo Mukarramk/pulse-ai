@@ -47,6 +47,7 @@ jobs:
           if git ls-remote --exit-code --heads origin automation/tracker-intake >/dev/null 2>&1; then
             git fetch origin automation/tracker-intake
             git checkout -B automation/tracker-intake origin/automation/tracker-intake
+            git merge origin/main --no-edit
           else
             git checkout -b automation/tracker-intake
           fi
