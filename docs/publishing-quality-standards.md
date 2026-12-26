@@ -19,7 +19,7 @@ A candidate must:
 1. Have a valid publisher URL and a real publication date.
 2. Be no more than 48 hours old at selection time; dates more than five minutes in the future are rejected.
 3. Pass the AI/technology relevance filter.
-4. Contain at least 180 usable source words after cleanup.
+4. Contain at least 180 usable source words after cleanup. If the RSS excerpt is thinner, fetch and extract the original publisher article page; skip the candidate if that still does not provide enough substantive text.
 5. Not match an archived story ID or a near-duplicate headline from the preceding 30 days.
 6. Respect the rolling publisher-diversity limit of two stories per publisher in 24 hours.
 
@@ -33,7 +33,7 @@ A separate verification pass checks factual claims, names, dates, numbers, attri
 
 If verification fails or the verifier is unavailable, the candidate is skipped or publishing stops. This is an automated source-consistency control, not a guarantee of truth or a substitute for primary-source review on high-impact matters.
 
-The archive retains the source excerpt, SHA-256 content hash, source fetch timestamp, verification result and generation model to support later audits.
+The archive retains the source excerpt, SHA-256 content hash, source fetch timestamp and method, usable word count, verification result and generation model to support later audits.
 
 ## Images
 
