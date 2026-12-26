@@ -20,7 +20,7 @@ The pages use the existing Next.js Pages Router, shared SiteChrome, and the curr
 
 ## Automation
 
-The GitHub Actions workflow runs daily and on manual dispatch. It checks the public RSS feeds in data/tracker-sources.json, filters relevant AI policy/accountability items, validates that each URL belongs to the approved source host, deduplicates by canonical source URL, and stores candidates in data/trackers/inbox/.
+The GitHub Actions workflow runs daily and on manual dispatch. It checks the public RSS feeds in data/tracker-sources.json, filters relevant AI policy/accountability items, validates that each URL belongs to the approved source host, deduplicates by a stable hash of the normalized source URL, and stores candidates in data/trackers/inbox/.
 
 The workflow opens or updates a pull request. It does not write to the public tracker datasets, merge its own pull request, deploy, or publish a record. Editorial review is required before a candidate can be promoted to a public dataset.
 
