@@ -6,7 +6,7 @@ This document describes the quality gates used by the automated daily publishing
 
 Sources are grouped by role:
 
-- **Independent reporting:** The Verge AI, MIT Technology Review AI, Ars Technica AI, WIRED AI, IEEE Spectrum AI and The Decoder.
+- **Independent reporting:** The Verge AI, TechCrunch AI, MIT Technology Review AI, Ars Technica AI, WIRED AI, IEEE Spectrum AI and The Decoder.
 - **Primary sources:** OpenAI, Anthropic, Hugging Face, Google DeepMind, Google AI, AWS Machine Learning, MIT News AI, NVIDIA and Microsoft Research.
 - **Research discovery:** arXiv cs.AI, Google Research and MarkTechPost.
 
