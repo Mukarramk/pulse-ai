@@ -57,3 +57,34 @@ The story-history ledger is written only after Resend confirms at least one reci
 - Monitor the number of candidates rejected for age, duplicate status, weak source material, relevance and failed verification.
 - Confirm that the image URLs render on desktop, mobile and common email clients.
 - Keep the database migration and application release coordinated. Do not deploy the code before the image_urls, verification-audit and newsletter-history schema is present.
+
+
+## Newsletter delivery reliability
+
+The sender treats a newsletter as an immutable edition keyed to the India calendar date. An atomic database lease prevents overlapping cron executions from sending the same edition concurrently. The selected story snapshot and confirmed recipient snapshot are persisted before sending.
+
+Recipients are tracked independently. The sender rechecks confirmation immediately before sending, records Resend acceptance separately from delivery, and uses stable idempotency keys. Batches are strict/atomic and capped at 100 messages; if a validation error rejects a batch, the sender falls back to individually idempotent sends. Explicit provider rejections can be retried up to three attempts. An ambiguous network or database outcome is marked `unknown` and is not automatically resent, because doing so after the provider's 24-hour idempotency window could duplicate an email.
+
+The sender resumes the oldest unfinished edition before creating a new one. Unattempted recipients remain pending when the execution budget is reached. Unconfirmed or unsubscribed recipients are marked skipped. A permanently failed edition is surfaced to the owner instead of being silently retried forever.
+
+### Resend delivery webhook
+
+The signed webhook endpoint is `/api/webhooks/resend`. Configure a Resend webhook for the production URL and subscribe to:
+
+- `email.sent`
+- `email.delivered`
+- `email.delivery_delayed`
+- `email.bounced`
+- `email.complained`
+- `email.failed`
+- `email.suppressed`
+
+Store the webhook signing secret in the deployment environment as `RESEND_WEBHOOK_SECRET`; never commit or log it. The endpoint verifies the Svix signature and timestamp against the raw request body, records the event ID for idempotency, and reconciles the recipient using the immutable delivery tag and provider message ID. Provider acceptance is not described as inbox delivery. Bounces and complaints remain distinct terminal outcomes.
+
+### Release prerequisites
+
+- Apply `supabase/20261226_newsletter_delivery_reliability.sql` only after reviewing its schema, grants, constraints and functions; the application sender depends on these tables and RPCs.
+- Configure `RESEND_WEBHOOK_SECRET` and the Resend webhook endpoint before enabling the new sender.
+- Verify a test edition with a small controlled recipient set, including one unsubscribe, one provider rejection, one delivery webhook, a duplicate webhook, and a simulated timeout/unknown outcome.
+- Confirm a second cron invocation resumes only unresolved recipients and does not resend accepted or delivered recipients.
+- Do not enable production sending until migration, webhook configuration and these recovery tests are complete.
