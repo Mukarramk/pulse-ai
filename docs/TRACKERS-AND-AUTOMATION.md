@@ -74,4 +74,6 @@ Run `npm test`, `node scripts/validate-trackers.js` and `node scripts/validate-t
 - Confirm the exact source-host allow-list whenever feeds or public primary sources are added.
 - Review GitHub repository rulesets and Vercel preview protection separately; this code change does not modify either setting.
 - Test the workflow in an isolated preview/Actions run before considering merge.
+- The candidate artifact must include a discovery manifest so a valid zero-candidate run is distinguishable from a missing or failed artifact; artifact download failures must fail closed.
+- Candidate validation must use the shared primary-source host allow-list and validate provenance fields and timestamps.
 - Keep AI-assisted evidence extraction, independent verification and dedicated tracker-alert subscriptions as separate future work items; none is implied by this intake hardening.
