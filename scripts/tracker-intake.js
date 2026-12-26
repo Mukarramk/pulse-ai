@@ -3,6 +3,7 @@ const path = require('path')
 const crypto = require('crypto')
 const Parser = require('rss-parser')
 const { isAllowedHttpsUrl, canonicalUrl, parsePublishedDate } = require('./tracker-security')
+const { assertCompleteDiscovery } = require('./tracker-intake-status')
 
 const parser = new Parser()
 const INBOX = path.join(process.cwd(), 'data', 'trackers', 'inbox')
@@ -160,6 +161,7 @@ async function main() {
   }
 
   console.log(JSON.stringify({ discovered, failed, rejectedDates, inbox: INBOX }, null, 2))
+  assertCompleteDiscovery({ configuredSources: SOURCES.length, failedSources: failed })
 }
 
 main().catch(error => {
