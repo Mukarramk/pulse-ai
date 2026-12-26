@@ -1,6 +1,6 @@
 const test = require('node:test')
 const assert = require('node:assert/strict')
-const { isAllowedHttpsUrl, isStrictDate, canonicalUrl, parsePublishedDate } = require('./tracker-security')
+const { isAllowedHttpsUrl, isStrictDate, isIsoDateTime, canonicalUrl, parsePublishedDate } = require('./tracker-security')
 
 const hosts = ['pib.gov.in', 'www.pib.gov.in']
 
@@ -37,4 +37,11 @@ test('distinguishes absent dates from invalid dates', () => {
   assert.equal(parsePublishedDate('not-a-date'), undefined)
   assert.equal(parsePublishedDate('2026-02-30'), undefined)
   assert.equal(parsePublishedDate('2026-12-24T00:00:00Z').toISOString(), '2026-12-24T00:00:00.000Z')
+})
+
+test('accepts only canonical UTC ISO timestamps for candidate provenance', () => {
+  assert.equal(isIsoDateTime('2026-12-24T00:00:00.000Z'), true)
+  assert.equal(isIsoDateTime('2026-02-30T00:00:00.000Z'), false)
+  assert.equal(isIsoDateTime('2026-12-24'), false)
+  assert.equal(isIsoDateTime('2026-12-24T00:00:00+05:30'), false)
 })
