@@ -15,6 +15,22 @@ on:
       - 'pages/sitemap.xml.js'
       - 'package.json'
       - 'package-lock.json'
+  push:
+    branches:
+      - 'security/tracker-intake-workflow-reliability'
+    paths:
+      - 'components/TrackerExplorer.js'
+      - 'data/trackers/**'
+      - 'data/tracker-sources.json'
+      - 'pages/trackers/**'
+      - 'scripts/tracker-*.js'
+      - 'scripts/validate-trackers.js'
+      - 'styles/trackers.module.css'
+      - '.github/workflows/*.yml'
+      - 'components/SiteChrome.js'
+      - 'pages/sitemap.xml.js'
+      - 'package.json'
+      - 'package-lock.json'
   workflow_dispatch:
 
 permissions:
