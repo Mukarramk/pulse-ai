@@ -23,6 +23,6 @@
     "rss-parser": "^3.12.0"
   },
   "engines": {
-    "node": ">=20.9"
+    "node": "24.x"
   }
 }
