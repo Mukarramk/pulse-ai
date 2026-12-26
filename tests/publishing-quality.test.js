@@ -1,0 +1,101 @@
+const test = require('node:test')
+const assert = require('node:assert/strict')
+
+const {
+  normalizeItem,
+  extractImageUrls,
+  extractArticleText,
+  isAllowedSourceHost
+} = require('../lib/rss')
+const { cleanSourceContent, verifyArticle } = require('../lib/gemini')
+const { storyTitleSimilarity, newsletterPublisherKey } = require('../lib/newsletter')
+
+test('missing RSS publication dates remain unknown', () => {
+  const item = normalizeItem({
+    title: 'New AI model adds tool-use capabilities',
+    link: 'https://publisher.example/news/model',
+    content: '<p>' + 'A substantive source paragraph. '.repeat(30) + '</p>'
+  }, 'Publisher', 'publisher.example')
+  assert.ok(item)
+  assert.equal(item.pubDate, null)
+})
+
+test('publisher images are disabled unless reuse is explicitly allowed', () => {
+  const raw = {
+    title: 'AI research update',
+    link: 'https://publisher.example/news/research',
+    content: '<img src="https://publisher.example/media/story.jpg" width="900" height="600">'
+  }
+  const denied = normalizeItem(raw, 'Publisher', 'publisher.example')
+  const allowed = normalizeItem(raw, 'Publisher', 'publisher.example', true)
+  assert.deepEqual(denied.imageUrls, [])
+  assert.deepEqual(allowed.imageUrls, ['https://publisher.example/media/story.jpg'])
+})
+
+test('image extraction rejects tiny tracking assets', () => {
+  const urls = extractImageUrls({}, [
+    '<img src="https://cdn.example/hero.jpg" width="900" height="600">',
+    '<img src="https://cdn.example/pixel.gif" width="1" height="1">'
+  ].join(''))
+  assert.deepEqual(urls, ['https://cdn.example/hero.jpg'])
+})
+
+test('article extraction reads substantive paragraph text', () => {
+  const html = '<html><nav>Navigation noise</nav><article><h1>Headline</h1>' +
+    '<p>' + 'Substantive reporting about a new AI system. '.repeat(15) + '</p>' +
+    '<p>' + 'Additional verified details and context. '.repeat(15) + '</p>' +
+    '</article></html>'
+  const text = extractArticleText(html)
+  assert.ok(text.split(/\s+/).length >= 30)
+  assert.ok(!text.includes('Navigation noise'))
+})
+
+test('article enrichment is restricted to the configured publisher host', () => {
+  assert.equal(isAllowedSourceHost('https://publisher.example/story', 'publisher.example'), true)
+  assert.equal(isAllowedSourceHost('https://cdn.publisher.example/story', 'publisher.example'), true)
+  assert.equal(isAllowedSourceHost('https://evilpublisher.example/story', 'publisher.example'), false)
+})
+
+test('newsletter title similarity catches reordered near-duplicate headlines', () => {
+  assert.ok(storyTitleSimilarity('OpenAI launches a new reasoning model for developers', 'Developers get a new reasoning model launched by OpenAI') >= 0.45)
+  assert.ok(storyTitleSimilarity('OpenAI launches a new reasoning model', 'Court rules on social media privacy') < 0.2)
+})
+
+test('newsletter publisher diversity groups www and non-www URLs', () => {
+  assert.equal(newsletterPublisherKey({ source_url: 'https://www.publisher.example/story', source: 'Publisher' }), 'publisher.example')
+})
+
+test('claim verification fails closed when a factual excerpt is absent', async () => {
+  const previousFetch = global.fetch
+  process.env.GEMINI_API_KEY = 'test-key'
+  const source = 'The company announced a new model on December 24. The model supports tool use, according to the company.'
+  const response = {
+    verdict: 'pass',
+    claims: [
+      { claim: 'A model was announced.', status: 'attributed', source_excerpt: 'The company announced a new model on December 24.', attribution: 'the company' },
+      { claim: 'It supports tool use.', status: 'attributed', source_excerpt: 'The model supports tool use, according to the company.', attribution: 'the company' }
+    ],
+    issues: []
+  }
+  try {
+    global.fetch = async () => new Response(JSON.stringify({
+      candidates: [{ content: { parts: [{ text: JSON.stringify(response) }] } }]
+    }), { status: 200, headers: { 'content-type': 'application/json' } })
+    const pass = await verifyArticle({ title: 'Model launch', content: source, story: 'A new model was announced.' })
+    assert.equal(pass.passed, true)
+
+    response.claims[1].source_excerpt = 'The model supports an unverified 10 million users.'
+    const fail = await verifyArticle({ title: 'Model launch', content: source, story: 'A new model was announced.' })
+    assert.equal(fail.passed, false)
+  } finally {
+    global.fetch = previousFetch
+    delete process.env.GEMINI_API_KEY
+  }
+})
+
+test('source cleanup removes markup and preserves usable words', () => {
+  const clean = cleanSourceContent('<p>Verified AI research details.</p><script>tracking()</script>')
+  assert.equal(clean.includes('<p>'), false)
+  assert.equal(clean.includes('tracking'), false)
+  assert.ok(clean.includes('Verified AI research details.'))
+})
