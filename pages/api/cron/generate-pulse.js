@@ -1,7 +1,8 @@
+import { createHash } from 'crypto'
 import { requireCron } from '../../../lib/auth'
 import { getServerSupabase } from '../../../lib/supabase'
 import { fetchAllFeeds } from '../../../lib/rss'
-import { rewriteArticle, cleanSourceContent } from '../../../lib/gemini'
+import { rewriteArticle, verifyArticle, cleanSourceContent, GEMINI_MODEL } from '../../../lib/gemini'
 import { alertOwner } from '../../../lib/alert'
 
 export const config = { maxDuration: 60 }
@@ -91,6 +92,7 @@ export default async function handler(req, res) {
     const skipped = []
     let selected = null
     let data = null
+    let verificationDetails = null
 
     for (const candidate of candidates) {
       if (recentIds.has(candidate.id) || isNearDuplicate(candidate, recent)) {
@@ -139,8 +141,34 @@ export default async function handler(req, res) {
         return res.status(502).json({ category: targetCategory, status: 'story generation failed' })
       }
 
+      const verification = await verifyArticle({
+        title: candidate.title,
+        content: candidate.content,
+        story: result.data.story
+      })
+      if (verification.error) {
+        await alertOwner('Source verification unavailable for ' + targetCategory, {
+          headline: candidate.title,
+          publisher: candidate.source || 'Unknown publisher',
+          error: verification.error,
+          message: 'Publishing stopped because claim-level verification could not complete.'
+        })
+        return res.status(502).json({ category: targetCategory, status: 'verification unavailable' })
+      }
+      if (!verification.passed) {
+        skipped.push({
+          headline: candidate.title,
+          publisher: candidate.source || 'Unknown publisher',
+          reason: 'claim-level evidence verification failed',
+          claims_checked: verification.data?.evidence_checks_total || 0,
+          issues: verification.data?.issues || []
+        })
+        continue
+      }
+
       selected = candidate
       data = result.data
+      verificationDetails = verification.data
       break
     }
 
@@ -161,6 +189,8 @@ export default async function handler(req, res) {
     }
 
     const generatedAt = new Date().toISOString()
+    const sourceExcerpt = cleanSourceContent(selected.content)
+    const sourceContentHash = createHash('sha256').update(sourceExcerpt).digest('hex')
     const imageUrls = Array.isArray(selected.imageUrls) ? selected.imageUrls.slice(0, 3) : (selected.imageUrl ? [selected.imageUrl] : [])
     const heroImage = imageUrls[0] || selected.imageUrl || null
 
@@ -174,6 +204,12 @@ export default async function handler(req, res) {
       take_email: data.email,
       image_url: heroImage,
       image_urls: imageUrls,
+      source_excerpt: sourceExcerpt,
+      source_content_hash: sourceContentHash,
+      source_fetched_at: generatedAt,
+      verification_status: 'passed',
+      verification_details: verificationDetails,
+      generation_model: GEMINI_MODEL,
       published_at: selected.pubDate,
       generated_at: generatedAt
     }
