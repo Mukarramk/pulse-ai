@@ -40,3 +40,18 @@ The initial public record is MeitY's 24 December 2026 consultation paper, “Reg
 ## Validation
 
 Run node scripts/validate-trackers.js before merging. Run node scripts/tracker-intake.js to collect candidate items. The intake script may create unreviewed candidates only; it must never publish them.
+
+
+## Subscription experience
+
+The tracker hub and both tracker detail pages reuse the existing SignupBox component and /api/subscribe endpoint. This preserves the current confirmation, validation, rate limiting, Supabase subscriber records and attribution behavior. These forms subscribe readers to the existing PulseAI daily newsletter; they do not yet create a separate instant tracker-alert preference or promise immediate alert emails.
+
+## Automation maturity and editorial ownership
+
+The current scheduled intake is automated source discovery, not autonomous AI fact-checking. It polls the approved RSS feeds, applies keyword filters, normalizes source URLs, deduplicates candidates and creates an editorial-review PR. It does not yet call a language model, establish legal status, assess liability or generate publication-ready factual conclusions.
+
+The accountable reviewer is the PulseAI editorial desk. A named editor must be assigned to inspect the original primary document, compare material claims and dates, verify the procedural status, review wording for fairness and approve any promotion into public data. The public tracker remains unchanged until that review is complete.
+
+A later AI-assisted triage stage may extract candidate entities, dates, document types, relevant passages and suggested status labels, each linked to source evidence. It must label uncertainty and abstain when evidence is insufficient. AI output remains a draft recommendation; it cannot approve, merge or publish. Any hosted model/API integration requires an explicit cost, privacy and provider review before activation.
+
+The workflow currently monitors the approved PIB and FTC RSS feeds only. It is not yet comprehensive coverage of every regulator, court, company notice or jurisdiction. Additional official feeds should be added in reviewed batches, with feed reliability and host allow-lists tested.
