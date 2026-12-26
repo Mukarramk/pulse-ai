@@ -9,8 +9,8 @@ const {
 } = require('../lib/rss')
 const { cleanSourceContent, verifyArticle } = require('../lib/gemini')
 const { storyTitleSimilarity, newsletterPublisherKey, batchDeliveryIdempotencyKey, isAmbiguousProviderError, sendChunk } = require('../lib/newsletter')
-const { isPublicAddress, hostAllowed } = require('../lib/safe-fetch')
-const { verifyResendWebhook, resendEventStatus } = require('../lib/resend-webhook')
+const { isPublicAddress, hostAllowed, safeFetchTextWithRequest } = require('../lib/safe-fetch')
+const { verifyResendWebhook, resendEventStatus, validateResendEvent } = require('../lib/resend-webhook')
 const crypto = require('crypto')
 
 test('missing RSS publication dates remain unknown', () => {
@@ -200,4 +200,33 @@ test('ambiguous Resend failures are never marked as safely retryable rejections'
   assert.equal(isAmbiguousProviderError({ name: 'idempotency_error', statusCode: 409 }), true)
   assert.equal(isAmbiguousProviderError({ statusCode: 429 }), false)
   assert.equal(isAmbiguousProviderError({ statusCode: 422, name: 'validation_error' }), false)
+})
+
+test('safe fetch follows only allowlisted HTTPS redirects', async () => {
+ const calls=[]
+ const response=await safeFetchTextWithRequest('https://publisher.example/feed.xml',{allowHosts:['publisher.example'],requireHttps:true,maxRedirects:2},async target=>{
+  calls.push(target.href)
+  return calls.length===1?{status:302,headers:{location:'https://cdn.publisher.example/feed.xml'},body:''}:{status:200,headers:{'content-type':'application/rss+xml'},body:'<rss></rss>'}
+ })
+ assert.equal(response.ok,true)
+ assert.deepEqual(calls,['https://publisher.example/feed.xml','https://cdn.publisher.example/feed.xml'])
+})
+test('safe fetch rejects unapproved redirects and HTTPS downgrade',async()=>{
+ for(const location of ['https://attacker.example/collect','http://publisher.example/feed.xml']){
+  let calls=0
+  await assert.rejects(safeFetchTextWithRequest('https://publisher.example/feed.xml',{allowHosts:['publisher.example'],requireHttps:true,maxRedirects:2},async()=>{calls++;return{status:302,headers:{location},body:''}}))
+  assert.equal(calls,1)
+ }
+})
+test('safe fetch rejects HTTP initial URLs when HTTPS is required',async()=>{
+ let calls=0
+ await assert.rejects(safeFetchTextWithRequest('http://publisher.example/feed.xml',{allowHosts:['publisher.example'],requireHttps:true},async()=>{calls++;return{status:200,headers:{},body:''}}),/HTTPS is required/)
+ assert.equal(calls,0)
+})
+test('Resend webhook validation rejects malformed payloads, timestamps and delivery tokens',()=>{
+ assert.equal(validateResendEvent(null).valid,false)
+ assert.equal(validateResendEvent({type:'email.delivered',data:{},created_at:'not-a-date'}).valid,false)
+ assert.equal(validateResendEvent({type:'email.delivered',data:{tags:{pulseai_delivery:'not-a-uuid'}},created_at:'2026-12-26T10:00:00.000Z'}).valid,false)
+ const valid=validateResendEvent({type:'email.delivered',data:{email_id:'mail_123',tags:{pulseai_delivery:'123e4567-e89b-12d3-a456-426614174000'}},created_at:'2026-12-26T10:00:00.000Z'})
+ assert.equal(valid.valid,true);assert.equal(valid.providerMessageId,'mail_123');assert.equal(valid.deliveryToken,'123e4567-e89b-12d3-a456-426614174000')
 })
