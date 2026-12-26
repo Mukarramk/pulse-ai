@@ -264,9 +264,14 @@ export default function Home({ articles, pulse, deepDives = [] }) {
                     <div className="pulse-card" key={cat}>
                       {item.imageUrl && (
                         <div className="card-image-wrapper">
-                          <img src={item.imageUrl} alt="" loading="lazy" className="card-image" />
+                          <img src={item.imageUrl} alt={item.articleTitle} loading="lazy" className="card-image" />
                         </div>
                       )}
+                      {Array.isArray(item.imageUrls) && item.imageUrls.length > 1 ? (
+                        <div className="pulse-image-strip">
+                          {item.imageUrls.slice(1, 3).map(url => <img key={url} src={url} alt={item.articleTitle + ' — additional image'} loading="lazy" />)}
+                        </div>
+                      ) : null}
                       <div className="pulse-card-header"><div className="category-badge">{cat}</div></div>
                       <h3 className="pulse-title">
                         <Link href={`/article/${item.articleId}`}>{item.articleTitle}</Link>
@@ -401,6 +406,7 @@ export async function getStaticProps() {
         take_pm: row.take_pm,
         take_founder: row.take_founder,
         imageUrl: row.image_url || null,
+        imageUrls: Array.isArray(row.image_urls) ? row.image_urls.slice(0, 3) : (row.image_url ? [row.image_url] : []),
       }
     })
   } catch (err) {
