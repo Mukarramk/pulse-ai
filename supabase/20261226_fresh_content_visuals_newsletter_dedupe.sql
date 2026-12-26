@@ -46,13 +46,33 @@ CREATE TABLE IF NOT EXISTS public.newsletter_story_history (
   newsletter_date date NOT NULL,
   sent_at timestamptz NOT NULL DEFAULT now(),
   delivery_status text NOT NULL DEFAULT 'sent'
-    CHECK (delivery_status IN ('sent', 'partial')),
+    CHECK (delivery_status IN ('sent', 'partial', 'legacy_suppressed')),
   delivered_count integer NOT NULL DEFAULT 0
     CHECK (delivered_count >= 0)
 );
 
 CREATE INDEX IF NOT EXISTS newsletter_story_history_sent_at_idx
   ON public.newsletter_story_history (sent_at DESC);
+
+-- Historical sends were not tracked. Conservatively suppress all archive stories
+-- generated in the preceding 30 days so the first post-migration edition cannot
+-- accidentally repeat a story from the old newsletter cycle.
+INSERT INTO public.newsletter_story_history (
+  article_id, article_title, source, source_url,
+  newsletter_date, sent_at, delivery_status, delivered_count
+)
+SELECT
+  article_id,
+  article_title,
+  source,
+  source_url,
+  COALESCE(published_at, generated_at, now())::date,
+  COALESCE(generated_at, created_at, now()),
+  'legacy_suppressed',
+  0
+FROM public.pulse_articles
+WHERE generated_at >= now() - interval '30 days'
+ON CONFLICT (article_id) DO NOTHING;
 
 ALTER TABLE public.newsletter_story_history ENABLE ROW LEVEL SECURITY;
 
