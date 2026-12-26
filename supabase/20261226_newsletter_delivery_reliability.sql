@@ -261,3 +261,32 @@ $$;
 
 REVOKE ALL ON FUNCTION public.apply_resend_webhook_event(text, text, text, text, timestamptz, uuid) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.apply_resend_webhook_event(text, text, text, text, timestamptz, uuid) TO service_role;
+
+-- Reconcile the narrow race where a provider webhook arrives just before the
+-- sender first creates its story-history rows.
+CREATE OR REPLACE FUNCTION public.sync_newsletter_story_delivery_counts(p_edition_id uuid)
+RETURNS integer
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+DECLARE
+  updated_rows integer;
+BEGIN
+  UPDATE public.newsletter_story_history h
+     SET delivered_count = (
+           SELECT count(*)::integer FROM public.newsletter_deliveries d
+            WHERE d.edition_id = p_edition_id AND d.status = 'delivered'
+         ),
+         accepted_count = (
+           SELECT count(*)::integer FROM public.newsletter_deliveries d
+            WHERE d.edition_id = p_edition_id
+              AND d.status IN ('accepted', 'delivered', 'delayed', 'bounced', 'complained')
+         )
+   WHERE h.edition_id = p_edition_id;
+  GET DIAGNOSTICS updated_rows = ROW_COUNT;
+  RETURN updated_rows;
+END;
+$$;
+REVOKE ALL ON FUNCTION public.sync_newsletter_story_delivery_counts(uuid) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.sync_newsletter_story_delivery_counts(uuid) TO service_role;
