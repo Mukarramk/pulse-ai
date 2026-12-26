@@ -36,6 +36,13 @@ function matches(item, keywords) {
   return keywords.some(keyword => text.includes(keyword.toLowerCase()))
 }
 
+function canonicalUrl(value) {
+  const url = new URL(value)
+  url.hash = ''
+  if (url.pathname.length > 1) url.pathname = url.pathname.replace(/\\/+$/, '')
+  return url.toString()
+}
+
 function stableId(url) {
   return crypto.createHash('sha256').update(url).digest('hex').slice(0, 20)
 }
@@ -56,8 +63,9 @@ async function main() {
     try {
       const feed = await parser.parseURL(source.url)
       for (const item of (feed.items || [])) {
-        const sourceUrl = item.link || item.guid
-        if (!sourceUrl || !allowedUrl(sourceUrl, source.allowedHosts)) continue
+        const rawSourceUrl = item.link || item.guid
+        if (!rawSourceUrl || !allowedUrl(rawSourceUrl, source.allowedHosts)) continue
+        const sourceUrl = canonicalUrl(rawSourceUrl)
         if (!matches(item, source.keywords || [])) continue
 
         const rawDate = item.isoDate || item.pubDate
