@@ -40,6 +40,9 @@ ALTER TABLE public.newsletter_deliveries
 
 CREATE INDEX IF NOT EXISTS newsletter_deliveries_status_idx
   ON public.newsletter_deliveries (edition_id, status, updated_at);
+CREATE UNIQUE INDEX IF NOT EXISTS newsletter_deliveries_provider_id_uidx
+  ON public.newsletter_deliveries (provider_message_id)
+  WHERE provider_message_id IS NOT NULL;
 CREATE UNIQUE INDEX IF NOT EXISTS newsletter_deliveries_delivery_token_uidx
   ON public.newsletter_deliveries (delivery_token);
 
