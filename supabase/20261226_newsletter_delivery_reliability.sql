@@ -274,6 +274,7 @@ $$;
 REVOKE ALL ON FUNCTION public.sync_newsletter_story_delivery_counts(uuid) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.sync_newsletter_story_delivery_counts(uuid) TO service_role;
 
+DROP FUNCTION IF EXISTS public.finalize_newsletter_edition(uuid, uuid, text);
 CREATE OR REPLACE FUNCTION public.finalize_newsletter_edition(p_edition_id uuid,p_lease_token uuid,p_status text)
 RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public
 AS $$
