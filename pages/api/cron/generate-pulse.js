@@ -14,6 +14,7 @@ const FUTURE_DATE_TOLERANCE_MS = 5 * 60 * 1000
 const DUPLICATE_LOOKBACK_MS = 30 * 24 * 60 * 60 * 1000
 const SOURCE_DAILY_LIMIT = 2
 const MIN_SOURCE_WORDS = 180
+const MAX_CANDIDATES_TO_TRY = 2
 
 const STOPWORDS = new Set(['a', 'an', 'and', 'are', 'as', 'at', 'by', 'for', 'from', 'in', 'into', 'is', 'its', 'of', 'on', 'or', 'the', 'to', 'with', 'will', 'how', 'why', 'what', 'after', 'over', 'new'])
 
@@ -105,6 +106,7 @@ export default async function handler(req, res) {
     let selectedSourceFetchedAt = null
     let selectedSourceFetchMethod = null
     let selectedSourceWordCount = 0
+    let attemptedCandidates = 0
 
     for (const candidate of candidates) {
       if (recentIds.has(candidate.id) || isNearDuplicate(candidate, recent)) {
@@ -117,6 +119,9 @@ export default async function handler(req, res) {
         skipped.push({ headline: candidate.title, publisher: candidate.source, reason: 'publisher diversity limit reached' })
         continue
       }
+
+      if (attemptedCandidates >= MAX_CANDIDATES_TO_TRY) break
+      attemptedCandidates += 1
 
       const sourceMaterial = await fetchSourceMaterial(candidate)
       const cleanedSource = cleanSourceContent(sourceMaterial.content)
@@ -197,6 +202,7 @@ export default async function handler(req, res) {
         message: 'No sufficiently fresh, original and well-supported story was available. The existing latest story was left unchanged.',
         fresh_candidates: candidates.length,
         skipped_candidates: skipped.length,
+        attempted_candidates: attemptedCandidates,
         feed_sources_healthy: healthyFeedCount,
         feed_sources_failed: failedFeedCount,
         feed_health: feedHealth,
@@ -281,6 +287,7 @@ export default async function handler(req, res) {
       headline: selected.title,
       image_count: imageUrls.length,
       skipped_candidates: skipped.length,
+      attempted_candidates: attemptedCandidates,
       feed_sources_healthy: healthyFeedCount,
       feed_sources_failed: failedFeedCount
     })
