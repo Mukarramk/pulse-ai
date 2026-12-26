@@ -9,7 +9,7 @@ const FILTERS = [
 ]
 
 function isActive(entry) {
-  return ['consultation_open', 'proposed', 'under_review', 'investigation', 'enforcement_action'].includes(entry.status)
+  return ['consultation_open', 'proposed', 'under_review', 'enacted', 'in_force', 'investigation', 'enforcement_action'].includes(entry.status)
 }
 
 function statusLabel(entry) {
