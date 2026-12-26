@@ -66,6 +66,7 @@ export async function getServerSideProps({ req, res }) {
       title: item.article_title,
       category: item.category || 'AI & Technology',
       source: item.source || '',
+      imageUrl: item.image_url || null,
       summary: item.take_email || '',
       date: new Date(item.published_at || item.generated_at).toLocaleDateString('en-IN', {
         day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata'
