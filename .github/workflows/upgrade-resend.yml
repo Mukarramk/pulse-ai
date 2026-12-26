@@ -1,4 +1,4 @@
-name: One-time Resend SDK security upgrade
+name: One-time Resend SDK security upgrade (retry)
 
 on:
   push:
@@ -31,4 +31,5 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add package.json package-lock.json
           git commit -m 'Upgrade Resend SDK to patched 6.51.2'
+          git pull --rebase origin feat/fresh-content-visuals-newsletter-dedupe
           git push origin HEAD:refs/heads/feat/fresh-content-visuals-newsletter-dedupe
