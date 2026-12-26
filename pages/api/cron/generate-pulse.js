@@ -45,7 +45,7 @@ function isFresh(pubDate, nowMs) {
 }
 
 function publisherKey(url, fallback) {
-  try { return new URL(url).hostname.toLowerCase().replace(/^www\\./, '') } catch (_) { return String(fallback || '').toLowerCase() }
+  try { return new URL(url).hostname.toLowerCase().replace(/^www\./, '') } catch (_) { return String(fallback || '').toLowerCase() }
 }
 
 function isNearDuplicate(candidate, recent) {
