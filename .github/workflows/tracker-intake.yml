@@ -6,8 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 concurrency:
   group: pulseai-tracker-intake
@@ -17,12 +16,14 @@ jobs:
   discover:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
-          fetch-depth: 0
+          fetch-depth: 1
           persist-credentials: false
 
       - name: Set up Node.js
@@ -37,25 +38,46 @@ jobs:
       - name: Validate published tracker records
         run: node scripts/validate-trackers.js
 
-      - name: Prepare intake branch
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          git config user.name "PulseAI Tracker Intake"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          if git ls-remote --exit-code --heads origin automation/tracker-intake >/dev/null 2>&1; then
-            git fetch origin automation/tracker-intake
-            git checkout -B automation/tracker-intake origin/automation/tracker-intake
-            git merge origin/main --no-edit
-          else
-            git checkout -b automation/tracker-intake
-          fi
-
       - name: Discover official source updates
         run: node scripts/tracker-intake.js
 
-      - name: Open or update review pull request
+      - name: Upload candidate-only inbox
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: tracker-candidates
+          path: data/trackers/inbox/*.json
+          if-no-files-found: ignore
+          retention-days: 1
+
+  editorial-review-pr:
+    needs: discover
+    if: needs.discover.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Check out repository without persisted credentials
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Download candidate artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: tracker-candidates
+          path: data/trackers/inbox
+        continue-on-error: true
+
+      - name: Validate candidate-only artifact
+        run: |
+          mkdir -p data/trackers/inbox
+          node scripts/validate-tracker-inbox.js
+
+      - name: Open or update editorial review pull request
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -63,12 +85,23 @@ jobs:
             echo "No new source candidates."
             exit 0
           fi
+          git config user.name "PulseAI Tracker Intake"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          gh auth setup-git
           git add data/trackers/inbox
           git commit -m "chore: collect tracker source candidates"
+          if git ls-remote --exit-code --heads origin automation/tracker-intake >/dev/null 2>&1; then
+            git fetch origin automation/tracker-intake
+            git checkout -B automation/tracker-intake origin/automation/tracker-intake
+            git merge main --no-edit
+          else
+            git checkout -b automation/tracker-intake
+          fi
           git push origin automation/tracker-intake
           PR_STATE="$(gh pr view automation/tracker-intake --repo "${GITHUB_REPOSITORY}" --json state --jq .state 2>/dev/null || true)"
+          PR_BODY="Automated discovery has added source candidates to data/trackers/inbox. These are not published tracker entries. Editors must open each primary source, verify claims and legal status, check for duplicates, and manually promote approved records into the public tracker data."
           if [ "$PR_STATE" = "OPEN" ]; then
-            gh pr edit automation/tracker-intake --repo "${GITHUB_REPOSITORY}" --title "Tracker source intake — editorial review required" --body "Automated discovery has added source candidates to data/trackers/inbox. These are not published tracker entries. Editors must open each primary source, verify claims and legal status, check for duplicates, and manually promote approved records into the public tracker data."
+            gh pr edit automation/tracker-intake --repo "${GITHUB_REPOSITORY}" --title "Tracker source intake — editorial review required" --body "$PR_BODY"
           else
-            gh pr create --repo "${GITHUB_REPOSITORY}" --base main --head automation/tracker-intake --title "Tracker source intake — editorial review required" --body "Automated discovery has added source candidates to data/trackers/inbox. These are not published tracker entries. Editors must open each primary source, verify claims and legal status, check for duplicates, and manually promote approved records into the public tracker data."
+            gh pr create --repo "${GITHUB_REPOSITORY}" --base main --head automation/tracker-intake --title "Tracker source intake — editorial review required" --body "$PR_BODY"
           fi
