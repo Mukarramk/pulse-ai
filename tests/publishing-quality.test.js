@@ -174,6 +174,27 @@ test('newsletter batch uses strict atomic validation and only falls back after v
   assert.ok(individualCalls.every(call => Boolean(call.options.idempotencyKey)))
 })
 
+test('newsletter does not retry a rejected batch individually for account or ambiguous failures', async () => {
+  for (const error of [
+    { statusCode: 401, name: 'authentication_error', message: 'invalid API key' },
+    { statusCode: 500, name: 'internal_server_error', message: 'provider unavailable' }
+  ]) {
+    let individualCalls = 0
+    const resend = {
+      batch: { send: async (_payload, options) => {
+        assert.equal(options.batchValidation, 'strict')
+        return { data: null, error }
+      } },
+      emails: { send: async () => { individualCalls += 1; return { data: { id: 'unexpected' } } } }
+    }
+    const result = await sendChunk(resend, [{ to: ['reader@example.com'] }], {
+      dayKey: '2026-12-26', batchIndex: 0, deadline: Date.now() + 5000
+    })
+    assert.equal(individualCalls, 0)
+    assert.equal(result.failed, 1)
+  }
+})
+
 test('ambiguous Resend failures are never marked as safely retryable rejections', () => {
   assert.equal(isAmbiguousProviderError({ statusCode: 500 }), true)
   assert.equal(isAmbiguousProviderError({ name: 'idempotency_error', statusCode: 409 }), true)
