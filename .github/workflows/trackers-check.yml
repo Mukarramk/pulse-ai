@@ -5,10 +5,12 @@ on:
     paths:
       - 'components/TrackerExplorer.js'
       - 'data/trackers/**'
+      - 'data/tracker-sources.json'
       - 'pages/trackers/**'
       - 'scripts/tracker-*.js'
+      - 'scripts/validate-trackers.js'
       - 'styles/trackers.module.css'
-      - '.github/workflows/tracker-*.yml'
+      - '.github/workflows/*.yml'
       - 'components/SiteChrome.js'
       - 'pages/sitemap.xml.js'
       - 'package.json'
