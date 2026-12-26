@@ -213,7 +213,7 @@ export default function Home({ articles, pulse, deepDives = [] }) {
         <div className="broadsheet-cover">
           {articles[0] ? (
             <>
-              {articles[0].imageUrl && <img src={articles[0].imageUrl} alt="" className="broadsheet-cover-img" />}
+              {articles[0].imageUrl && <img src={articles[0].imageUrl} alt="" alt={articles[0].title} className="broadsheet-cover-img" />}
               <span className="broadsheet-cover-kicker">Latest story &bull; {articles[0].category}</span>
               <h2 className="broadsheet-cover-title"><Link href={`/article/${articles[0].id}`}>{articles[0].title}</Link></h2>
               {articles[0].snippet && articles[0].snippet.trim().toLowerCase() !== articles[0].title.trim().toLowerCase() && (
