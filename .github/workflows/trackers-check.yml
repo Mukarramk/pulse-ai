@@ -36,6 +36,11 @@ jobs:
           cache: npm
       - name: Install locked dependencies
         run: npm ci
+      - name: Capture and report dependency audit findings
+        run: |
+          npm audit --json > "$RUNNER_TEMP/pulseai-npm-audit.json" || audit_exit=$?
+          node scripts/summarize-npm-audit.js "$RUNNER_TEMP/pulseai-npm-audit.json"
+          echo "npm audit exit code: ${audit_exit:-0}"
       - name: Validate published tracker data
         run: node scripts/validate-trackers.js
       - name: Build the site
