@@ -66,7 +66,7 @@ export default async function handler(req, res) {
     const duplicateSince = new Date(now - DUPLICATE_LOOKBACK_MS).toISOString()
     const sourceWindowSince = new Date(now - 24 * 60 * 60 * 1000).toISOString()
 
-    const [feedItems, recentResult] = await Promise.all([
+    const [feedResult, recentResult] = await Promise.all([
       fetchAllFeeds(),
       supabase.from('pulse_articles')
         .select('article_id, article_title, source, generated_at')
@@ -77,6 +77,10 @@ export default async function handler(req, res) {
 
     if (recentResult.error) throw new Error('Recent story lookup failed: ' + recentResult.error.message)
     const sourceFetchedAt = new Date().toISOString()
+    const feedItems = feedResult.items || []
+    const feedHealth = feedResult.feedHealth || []
+    const failedFeedCount = feedHealth.filter(feed => feed.status !== 'ok').length
+    const healthyFeedCount = feedHealth.length - failedFeedCount
     const recent = recentResult.data || []
     const recentIds = new Set(recent.map(item => item.article_id))
     const recentSourceCounts = new Map()
@@ -180,6 +184,9 @@ export default async function handler(req, res) {
         message: 'No sufficiently fresh, original and well-supported story was available. The existing latest story was left unchanged.',
         fresh_candidates: candidates.length,
         skipped_candidates: skipped.length,
+        feed_sources_healthy: healthyFeedCount,
+        feed_sources_failed: failedFeedCount,
+        feed_health: feedHealth,
         skipped
       }
       await alertOwner('No new publishable story for ' + targetCategory, details)
@@ -187,7 +194,9 @@ export default async function handler(req, res) {
         category: targetCategory,
         status: 'no new publishable story',
         fresh_candidates: candidates.length,
-        skipped_candidates: skipped.length
+        skipped_candidates: skipped.length,
+        feed_sources_healthy: healthyFeedCount,
+        feed_sources_failed: failedFeedCount
       })
     }
 
@@ -256,7 +265,9 @@ export default async function handler(req, res) {
       source: selected.source,
       headline: selected.title,
       image_count: imageUrls.length,
-      skipped_candidates: skipped.length
+      skipped_candidates: skipped.length,
+      feed_sources_healthy: healthyFeedCount,
+      feed_sources_failed: failedFeedCount
     })
   } catch (err) {
     await alertOwner('generate-pulse crashed (' + targetCategory + ')', err && err.message ? err.message : String(err))
