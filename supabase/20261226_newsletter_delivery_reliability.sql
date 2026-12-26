@@ -20,6 +20,7 @@ CREATE TABLE IF NOT EXISTS public.newsletter_editions (
 CREATE TABLE IF NOT EXISTS public.newsletter_deliveries (
   edition_id uuid NOT NULL REFERENCES public.newsletter_editions(id) ON DELETE CASCADE,
   recipient_email text NOT NULL,
+  delivery_token uuid NOT NULL DEFAULT gen_random_uuid(),
   status text NOT NULL DEFAULT 'pending'
     CHECK (status IN ('pending', 'sending', 'accepted', 'delivered', 'delayed', 'bounced', 'complained', 'failed', 'unknown', 'skipped')),
   provider_message_id text,
@@ -31,6 +32,11 @@ CREATE TABLE IF NOT EXISTS public.newsletter_deliveries (
   updated_at timestamptz NOT NULL DEFAULT now(),
   PRIMARY KEY (edition_id, recipient_email)
 );
+
+ALTER TABLE public.newsletter_deliveries
+  ADD COLUMN IF NOT EXISTS delivery_token uuid DEFAULT gen_random_uuid();
+ALTER TABLE public.newsletter_deliveries
+  ALTER COLUMN delivery_token SET NOT NULL;
 
 CREATE INDEX IF NOT EXISTS newsletter_deliveries_status_idx
   ON public.newsletter_deliveries (edition_id, status, updated_at);
@@ -189,10 +195,6 @@ ALTER TABLE public.newsletter_deliveries
 ALTER TABLE public.newsletter_story_history
   ADD COLUMN IF NOT EXISTS accepted_count integer NOT NULL DEFAULT 0 CHECK (accepted_count >= 0);
 
-ALTER TABLE public.newsletter_deliveries
-  ADD COLUMN IF NOT EXISTS delivery_token uuid DEFAULT gen_random_uuid();
-ALTER TABLE public.newsletter_deliveries
-  ALTER COLUMN delivery_token SET NOT NULL;
 ALTER TABLE public.resend_webhook_events
   ADD COLUMN IF NOT EXISTS delivery_token uuid;
 
