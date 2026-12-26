@@ -20,7 +20,7 @@ END;
 $roles$;
 DO $roles$
 BEGIN
-  CREATE ROLE service_role NOLOGIN;
+  CREATE ROLE service_role NOLOGIN BYPASSRLS;
 EXCEPTION WHEN duplicate_object THEN NULL;
 END;
 $roles$;
@@ -46,9 +46,12 @@ INSERT INTO public.pulse_articles (
   'legacy-story', 'Previously generated story', 'Test Source',
   'https://publisher.example/legacy', now() - interval '1 day', now() - interval '1 day'
 );
+GRANT ALL ON public.pulse_articles, public.pulse_takes TO service_role;
 SQL
 
 cat > "$tmpdir/assertions.sql" <<'SQL'
+SET ROLE service_role;
+
 DO $test$
 DECLARE
   lease uuid := gen_random_uuid();
@@ -70,6 +73,9 @@ BEGIN
     RAISE EXCEPTION '30-day legacy suppression backfill did not run';
   END IF;
 
+  IF NOT (SELECT rolbypassrls FROM pg_roles WHERE rolname = 'service_role') THEN
+    RAISE EXCEPTION 'service_role fixture must model Supabase BYPASSRLS';
+  END IF;
   IF NOT (
     SELECT relrowsecurity FROM pg_class
      WHERE oid = 'public.newsletter_editions'::regclass
@@ -237,6 +243,7 @@ BEGIN
   END;
 END;
 $test$;
+RESET ROLE;
 SQL
 
 docker cp "$tmpdir/bootstrap.sql" "$container_id:/tmp/bootstrap.sql"
