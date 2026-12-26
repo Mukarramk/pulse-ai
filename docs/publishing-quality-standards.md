@@ -65,7 +65,9 @@ The sender treats a newsletter as an immutable edition keyed to the India calend
 
 Recipients are tracked independently. The sender rechecks confirmation immediately before sending, records Resend acceptance separately from delivery, and uses stable idempotency keys. Batches are strict/atomic and capped at 100 messages; if a validation error rejects a batch, the sender falls back to individually idempotent sends. Explicit provider rejections can be retried up to three attempts. An ambiguous network or database outcome is marked `unknown` and is not automatically resent, because doing so after the provider's 24-hour idempotency window could duplicate an email.
 
-The sender resumes the oldest unfinished edition before creating a new one. Unattempted recipients remain pending when the execution budget is reached. Unconfirmed or unsubscribed recipients are marked skipped. A permanently failed edition is surfaced to the owner instead of being silently retried forever.
+The sender resumes the oldest unfinished edition before creating a new one.
+Delivery milestones are stored independently of the current suppression state: accepted and delivered totals are derived from `accepted_at` and `delivered_at`, so a later bounce or complaint does not erase an earlier acceptance or delivery event.
+ Unattempted recipients remain pending when the execution budget is reached. Unconfirmed or unsubscribed recipients are marked skipped. A permanently failed edition is surfaced to the owner instead of being silently retried forever.
 
 ### Resend delivery webhook
 
