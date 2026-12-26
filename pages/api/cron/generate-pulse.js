@@ -106,6 +106,7 @@ export default async function handler(req, res) {
     let selectedSourceFetchedAt = null
     let selectedSourceFetchMethod = null
     let selectedSourceWordCount = 0
+    let selectedSourceImageUrls = []
     let attemptedCandidates = 0
 
     for (const candidate of candidates) {
@@ -194,6 +195,7 @@ export default async function handler(req, res) {
       selectedSourceFetchedAt = sourceMaterial.fetchedAt
       selectedSourceFetchMethod = sourceMaterial.method
       selectedSourceWordCount = sourceWordCount
+      selectedSourceImageUrls = Array.isArray(sourceMaterial.imageUrls) ? sourceMaterial.imageUrls.slice(0, 3) : []
       break
     }
 
@@ -222,7 +224,7 @@ export default async function handler(req, res) {
     const generatedAt = new Date().toISOString()
     const sourceExcerpt = cleanSourceContent(selectedSourceContent)
     const sourceContentHash = createHash('sha256').update(sourceExcerpt).digest('hex')
-    const imageUrls = Array.isArray(selected.imageUrls) ? selected.imageUrls.slice(0, 3) : (selected.imageUrl ? [selected.imageUrl] : [])
+    const imageUrls = selectedSourceImageUrls.length ? selectedSourceImageUrls : (Array.isArray(selected.imageUrls) ? selected.imageUrls.slice(0, 3) : (selected.imageUrl ? [selected.imageUrl] : []))
     const heroImage = imageUrls[0] || selected.imageUrl || null
 
     const archiveRow = {
