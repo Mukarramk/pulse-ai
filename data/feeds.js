@@ -14,6 +14,7 @@ module.exports = [
   { title: "Google DeepMind", url: "https://deepmind.google/blog/rss.xml", kind: "primary" },
   { title: "Google AI Blog", url: "https://blog.google/innovation-and-ai/technology/ai/rss/", kind: "primary" },
   { title: "AWS Machine Learning Blog", url: "https://aws.amazon.com/blogs/machine-learning/feed/", kind: "primary" },
+  { title: "PIB India Press Releases", url: "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=1", kind: "primary" },
 
   // Research discovery: papers require careful interpretation and should not be treated as peer-reviewed by default.
   { title: "arXiv AI", url: "https://rss.arxiv.org/rss/cs.AI", kind: "research" }
