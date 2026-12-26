@@ -122,7 +122,8 @@ export default async function handler(req, res) {
         title: candidate.title,
         content: candidate.content,
         category: targetCategory,
-        source: candidate.source
+        source: candidate.source,
+        sourceKind: candidate.sourceKind
       })
 
       if (result.error === INSUFFICIENT_SOURCE_ERROR) {
@@ -144,7 +145,8 @@ export default async function handler(req, res) {
       const verification = await verifyArticle({
         title: candidate.title,
         content: candidate.content,
-        story: result.data.story
+        story: result.data.story,
+        sourceKind: candidate.sourceKind
       })
       if (verification.error) {
         await alertOwner('Source verification unavailable for ' + targetCategory, {
