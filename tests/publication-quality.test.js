@@ -1,6 +1,10 @@
 const test = require('node:test')
 const assert = require('node:assert/strict')
-const { validatePulsePublication } = require('../lib/publication-quality')
+const {
+  indiaDateKey,
+  validateNewsletterApproval,
+  validatePulsePublication,
+} = require('../lib/publication-quality')
 
 const NOW = Date.parse('2026-12-28T03:00:00.000Z')
 const categories = ['Models', 'Tools', 'Money', 'Policy']
@@ -21,6 +25,16 @@ function fixture({ staleCategory = null, missingCategory = null, missingArchiveC
     }))
   return { takes, archivedStories }
 }
+
+test('uses India local date for the approval key', () => {
+  assert.equal(indiaDateKey(NOW), '2026-12-28')
+})
+
+test('requires an exact approval date for this edition', () => {
+  assert.equal(validateNewsletterApproval('2026-12-28', NOW).ok, true)
+  assert.equal(validateNewsletterApproval('2026-12-27', NOW).ok, false)
+  assert.equal(validateNewsletterApproval(undefined, NOW).ok, false)
+})
 
 test('accepts a complete set of recent, archived category stories', () => {
   const { takes, archivedStories } = fixture()
