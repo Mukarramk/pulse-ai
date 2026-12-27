@@ -1,4 +1,6 @@
 import { requireCron } from '../../../lib/auth'
+import { getServerSupabase } from '../../../lib/supabase'
+import { validatePulsePublication } from '../../../lib/publication-quality'
 import { sendDailyNewsletter } from '../../../lib/newsletter'
 import { alertOwner } from '../../../lib/alert'
 
@@ -8,8 +10,33 @@ export default async function handler(req, res) {
   if (!requireCron(req, res)) return
 
   try {
+    // Check source publication dates as well as generation timestamps. RSS can resurface
+    // old stories, and a recently generated summary is not necessarily current news.
+    const supabase = getServerSupabase()
+    const { data: takes, error: takesError } = await supabase
+      .from('pulse_takes')
+      .select('category, article_id, generated_at')
+    if (takesError) throw new Error('pulse_takes preflight failed: ' + takesError.message)
+
+    const articleIds = [...new Set((takes || []).map(take => take.article_id).filter(Boolean))]
+    let archivedStories = []
+    if (articleIds.length) {
+      const { data, error } = await supabase
+        .from('pulse_articles')
+        .select('article_id, published_at, generated_at')
+        .in('article_id', articleIds)
+      if (error) throw new Error('pulse_articles preflight failed: ' + error.message)
+      archivedStories = data || []
+    }
+
+    const quality = validatePulsePublication(takes || [], archivedStories)
+    if (!quality.ok) {
+      await alertOwner('Daily newsletter blocked by publication quality gate', quality)
+      return res.status(200).json({ status: 'skipped', ...quality })
+    }
+
     const result = await sendDailyNewsletter()
-    if (result.status === 'partial' || (result.status === 'skipped' && /stale/.test(result.reason || ''))) {
+    if (result.status === 'partial' || (result.status === 'skipped' && /stale|incomplete/.test(result.reason || ''))) {
       await alertOwner('Daily newsletter problem', result)
     }
     return res.status(200).json(result)
