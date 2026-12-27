@@ -1,6 +1,6 @@
 import { requireCron } from '../../../lib/auth'
 import { getServerSupabase } from '../../../lib/supabase'
-import { validatePulsePublication } from '../../../lib/publication-quality'
+import { validateNewsletterApproval, validatePulsePublication } from '../../../lib/publication-quality'
 import { sendDailyNewsletter } from '../../../lib/newsletter'
 import { alertOwner } from '../../../lib/alert'
 
@@ -33,6 +33,13 @@ export default async function handler(req, res) {
     if (!quality.ok) {
       await alertOwner('Daily newsletter blocked by publication quality gate', quality)
       return res.status(200).json({ status: 'skipped', ...quality })
+    }
+
+    // Explicit, date-scoped editorial approval is required for every daily edition.
+    const approval = validateNewsletterApproval(process.env.PULSEAI_NEWSLETTER_APPROVED_DATE)
+    if (!approval.ok) {
+      await alertOwner('Daily newsletter awaiting editorial approval', approval)
+      return res.status(200).json({ status: 'skipped', ...approval })
     }
 
     const result = await sendDailyNewsletter()
