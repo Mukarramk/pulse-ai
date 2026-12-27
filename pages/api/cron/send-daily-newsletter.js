@@ -1,6 +1,10 @@
 import { requireCron } from '../../../lib/auth'
 import { getServerSupabase } from '../../../lib/supabase'
-import { validateNewsletterApproval, validatePulsePublication } from '../../../lib/publication-quality'
+import {
+  validateNewsletterApproval,
+  validateNewsletterSender,
+  validatePulsePublication,
+} from '../../../lib/publication-quality'
 import { sendDailyNewsletter } from '../../../lib/newsletter'
 import { alertOwner } from '../../../lib/alert'
 
@@ -35,18 +39,31 @@ export default async function handler(req, res) {
       return res.status(200).json({ status: 'skipped', ...quality })
     }
 
-    // Explicit, date-scoped editorial approval is required for every daily edition.
-    const approval = validateNewsletterApproval(process.env.PULSEAI_NEWSLETTER_APPROVED_DATE)
+    // Never use Resend's onboarding test sender for the subscriber list.
+    const sender = validateNewsletterSender(process.env.NEWSLETTER_FROM)
+    if (!sender.ok) {
+      await alertOwner('Daily newsletter blocked: sender configuration', sender)
+      return res.status(200).json({ status: 'skipped', ...sender })
+    }
+
+    // Standing auto-send is an explicit production feature flag. If disabled,
+    // the existing date-scoped approval remains mandatory.
+    const autoSendEnabled = process.env.PULSEAI_NEWSLETTER_AUTO_SEND === 'true'
+    const approval = validateNewsletterApproval(
+      process.env.PULSEAI_NEWSLETTER_APPROVED_DATE,
+      Date.now(),
+      autoSendEnabled
+    )
     if (!approval.ok) {
       await alertOwner('Daily newsletter awaiting editorial approval', approval)
       return res.status(200).json({ status: 'skipped', ...approval })
     }
 
     const result = await sendDailyNewsletter()
-    if (result.status === 'partial' || (result.status === 'skipped' && /stale|incomplete/.test(result.reason || ''))) {
+    if (result.status === 'partial' || result.status === 'skipped') {
       await alertOwner('Daily newsletter problem', result)
     }
-    return res.status(200).json(result)
+    return res.status(200).json({ ...result, approvalMode: approval.mode })
   } catch (err) {
     await alertOwner('Daily newsletter crashed', err?.message || String(err))
     return res.status(500).json({ error: 'Newsletter send failed. Check server logs.' })

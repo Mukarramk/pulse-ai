@@ -3,6 +3,7 @@ const assert = require('node:assert/strict')
 const {
   indiaDateKey,
   validateNewsletterApproval,
+  validateNewsletterSender,
   validatePulsePublication,
 } = require('../lib/publication-quality')
 
@@ -30,10 +31,28 @@ test('uses India local date for the approval key', () => {
   assert.equal(indiaDateKey(NOW), '2026-12-28')
 })
 
-test('requires an exact approval date for this edition', () => {
+test('requires an exact approval date when standing auto-send is disabled', () => {
   assert.equal(validateNewsletterApproval('2026-12-28', NOW).ok, true)
   assert.equal(validateNewsletterApproval('2026-12-27', NOW).ok, false)
   assert.equal(validateNewsletterApproval(undefined, NOW).ok, false)
+})
+
+test('standing authorization allows routine send without a per-day approval date', () => {
+  const result = validateNewsletterApproval(undefined, NOW, true)
+  assert.equal(result.ok, true)
+  assert.equal(result.mode, 'standing-auto-approval')
+})
+
+test('a false or absent standing flag does not bypass date-scoped approval', () => {
+  assert.equal(validateNewsletterApproval(undefined, NOW, false).ok, false)
+  assert.equal(validateNewsletterApproval(undefined, NOW).ok, false)
+})
+
+test('requires a configured PulseAI sender address', () => {
+  assert.equal(validateNewsletterSender('PulseAI <daily@pulseaibrief.com>').ok, true)
+  assert.equal(validateNewsletterSender('onboarding@resend.dev').ok, false)
+  assert.equal(validateNewsletterSender(undefined).ok, false)
+  assert.equal(validateNewsletterSender('daily@other-domain.com').ok, false)
 })
 
 test('accepts a complete set of recent, archived category stories', () => {
