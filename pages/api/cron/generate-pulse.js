@@ -3,6 +3,7 @@ import { getServerSupabase } from '../../../lib/supabase'
 import { fetchAllFeeds } from '../../../lib/rss'
 import { rewriteArticle, cleanSourceContent } from '../../../lib/gemini'
 import { alertOwner } from '../../../lib/alert'
+import { selectFreshCandidates } from '../../../lib/freshness'
 
 export const config = { maxDuration: 60 }
 
@@ -28,13 +29,38 @@ export default async function handler(req, res) {
       return res.status(200).json({ category: targetCategory, status: 'no articles found' })
     }
 
+    // Never replace the live story with an older one, or publish one the newsletter gate would reject.
+    const { data: currentTake, error: takeError } = await supabase
+      .from('pulse_takes')
+      .select('article_id')
+      .eq('category', targetCategory)
+      .maybeSingle()
+    if (takeError) throw new Error('pulse_takes lookup failed: ' + takeError.message)
+
+    let currentPublishedAt = null
+    if (currentTake?.article_id) {
+      const { data: currentStory, error: currentError } = await supabase
+        .from('pulse_articles')
+        .select('published_at')
+        .eq('article_id', currentTake.article_id)
+        .maybeSingle()
+      if (currentError) throw new Error('pulse_articles lookup failed: ' + currentError.message)
+      currentPublishedAt = currentStory?.published_at || null
+    }
+
+    const fresh = selectFreshCandidates(candidates, currentPublishedAt)
+    if (fresh.length === 0) {
+      await alertOwner('No fresh story for ' + targetCategory, 'No feed item is both under 72 hours old and newer than the live story, so the live story was left unchanged.')
+      return res.status(200).json({ category: targetCategory, status: 'no fresh source material' })
+    }
+
     // Feeds arrive newest-first. Skip thin excerpts and try the next candidate
     // rather than letting one incomplete RSS item block the whole category.
     const skipped = []
     let selected = null
     let data = null
 
-    for (const candidate of candidates) {
+    for (const candidate of fresh) {
       const sourceLength = cleanSourceContent(candidate.content).length
       const result = await rewriteArticle({
         title: candidate.title,

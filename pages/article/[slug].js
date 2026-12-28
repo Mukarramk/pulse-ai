@@ -1,6 +1,7 @@
 import Head from 'next/head'
 import Link from 'next/link'
 import { getServerSupabase } from '../../lib/supabase'
+import { storyParagraphs } from '../../lib/format'
 import { safeUrl } from '../../lib/email-utils'
 import SiteChrome from '../../components/SiteChrome'
 import SignupBox from '../../components/SignupBox'
@@ -23,7 +24,7 @@ export default function ArticlePage({ article }) {
     )
   }
 
-  const paragraphs = (article.story || '').split(/\n\s*\n/).filter(Boolean)
+  const paragraphs = storyParagraphs(article.story)
   return (
     <>
       <Head>
@@ -130,8 +131,8 @@ export async function getServerSideProps({ params, req, res }) {
           sourceUrl: safeUrl(data.source_url),
           category: data.category,
           story: visibleStory || null,
-          legacySummary: !isLocked && !data.story ? (data.take_email || null) : null,
-          description: visibleStory ? visibleStory.slice(0, 180) : 'A curated PulseAI news story.',
+          legacySummary: !isLocked && !data.story ? storyParagraphs(data.take_email).join(' ') || null : null,
+          description: visibleStory ? storyParagraphs(visibleStory).join(' ').slice(0, 180) : 'A curated PulseAI news story.',
           imageUrl: safeUrl(data.image_url) || null,
           dateLabel: new Date(data.published_at || data.generated_at).toLocaleDateString('en-IN', {
             weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Kolkata'

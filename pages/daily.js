@@ -1,3 +1,4 @@
+import { storyParagraphs } from '../lib/format'
 import Head from 'next/head'
 import Link from 'next/link'
 import SiteChrome from '../components/SiteChrome'
@@ -61,7 +62,7 @@ export async function getServerSideProps({ req, res }) {
       title: item.article_title,
       category: item.category || 'AI & Technology',
       source: item.source || '',
-      summary: item.take_email || '',
+      summary: storyParagraphs(item.take_email).join(' '),
       date: new Date(item.published_at || item.generated_at).toLocaleDateString('en-IN', {
         day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata'
       }),

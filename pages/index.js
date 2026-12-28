@@ -5,7 +5,7 @@ import AdSlot from '../components/AdSlot'
 import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
-import { formatDate } from '../lib/format'
+import { formatDate, storyParagraphs } from '../lib/format'
 import { getServerSupabase } from '../lib/supabase'
 import { SITE_URL } from '../lib/site'
 import PricingPlans from '../components/PricingPlans'
@@ -386,7 +386,7 @@ export async function getStaticProps() {
       pubDate: row.published_at || row.generated_at,
       source: row.source,
       imageUrl: row.image_url || null,
-      snippet: row.take_email || '',
+      snippet: storyParagraphs(row.take_email)[0] || '',
     }))
 
     const { data, error } = await supabase.from('pulse_takes').select('*')
