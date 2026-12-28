@@ -12,16 +12,17 @@ export default function TrackersIndex() {
   return (
     <SiteChrome active="/trackers">
       <Head>
-        <title>AI Accountability &amp; India Policy Trackers — PulseAI</title>
-        <meta name="description" content="Explore PulseAI's source-led AI accountability and India AI policy trackers. Follow investigations, regulatory actions, consultations and official decisions with clear status and primary sources." />
+        <title>AI Accountability &amp; India AI Policy Trackers | PulseAI</title>
+        <meta name="description" content="Explore PulseAI's AI accountability and India AI policy trackers, with verified developments, official sources and clear regulatory status." />
         <link rel="canonical" href={canonical} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={canonical} />
         <meta property="og:title" content="AI Accountability &amp; India Policy Trackers — PulseAI" />
         <meta property="og:description" content="Source-led records of AI accountability developments and India's evolving AI policy landscape." />
-        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="AI Accountability &amp; India Policy Trackers — PulseAI" />
         <meta name="twitter:description" content="Source-led records of AI accountability developments and India's evolving AI policy landscape." />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"CollectionPage","name":"AI Accountability & India AI Policy Trackers | PulseAI","description":"Explore PulseAI's AI accountability and India AI policy trackers, with verified developments, official sources and clear regulatory status.","url":"https://www.pulseaibrief.com/trackers","inLanguage":"en-IN","isPartOf":{"@type":"WebSite","name":"PulseAI","url":"https://www.pulseaibrief.com/"},"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI Accountability Tracker","url":"https://www.pulseaibrief.com/trackers/ai-accountability"},{"@type":"ListItem","position":2,"name":"India AI Policy Tracker","url":"https://www.pulseaibrief.com/trackers/india-ai-policy"}]}}) }} />
       </Head>
       <div className={styles.page}>
         <header className={styles.intro}>
