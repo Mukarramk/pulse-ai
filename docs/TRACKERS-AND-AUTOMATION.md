@@ -33,9 +33,19 @@ The repository retains a local intake script and source configuration as impleme
 - Existing Vercel cron jobs, newsletter delivery, /api/subscribe, sitemap generation and feed routes remain otherwise unchanged.
 - Any future intake automation may assist with candidate discovery only; it must never make legal determinations or publish records.
 
-## Initial India policy record
+## Reviewed public records
 
-The initial public record is MeitY's 24 December 2026 consultation paper, “Regulatory Framework for Artificial Intelligence in India”. It is explicitly classified as a stakeholder consultation draft, not a final Government of India decision. The paper invites comments by 15 January 2027. The official MeitY PDF is the primary source.
+### India AI Policy Tracker
+
+- MeitY's 24 December 2026 consultation paper, “Regulatory Framework for Artificial Intelligence in India”, is classified as a stakeholder consultation draft, not a final Government of India decision. The paper invites comments by 15 January 2027. The official MeitY PDF is the primary source.
+- TRAI's draft guidelines on responsible AI use in telecommunication networks and services were released on 30 October 2026. The consultation closed on 4 December 2026 and TRAI's official page lists stakeholder submissions. The entry remains classified as a proposal; closure of consultation does not make the draft binding or final. The official TRAI consultation page and draft PDF are the primary sources.
+
+### AI Accountability Tracker
+
+- The FTC filed a complaint against Google LLC on 16 December 2026 concerning alleged default availability of Gemini and Gemini-powered Search features to children under 13 without adequate parental notice and verifiable parental consent. The FTC case page lists the matter as pending and links the complaint and proposed stipulated order.
+- The entry distinguishes FTC allegations from judicial findings. The proposed order provides for a $1 billion civil penalty and safeguards, but is not represented as a final court judgment. The proposed order states that Google neither admits nor denies the complaint allegations. The FTC case page, complaint and proposed order are primary sources.
+
+All three entries have explicit source links, procedural-status caveats, verification dates and update histories. The datasets are manually maintained; no source-intake automation is active.
 
 ## Validation
 
@@ -63,10 +73,12 @@ The tracker hub and detail pages are Next.js Pages Router pages with no `getServ
 
 The three public tracker URLs are listed in `pages/sitemap.xml.js`, and `pages/robots.txt.js` allows public crawling while disallowing API routes. The shared `pages/_app.js` head emits one route-specific production canonical URL for each page. Each tracker page adds its own title, description, Open Graph and Twitter summary metadata. Internal links connect the hub and detail pages. The sitemap and robots endpoints remain server-generated; this does not make the tracker content pages dynamic.
 
-The accountability page has no published entries at this stage. Its methodology content explains scope, evidence standards, procedural status distinctions, corrections and coverage limitations; it must not be padded with invented examples. The India policy page currently contains one published consultation record. Its methodology clarifies how consultation, draft, guidance, notified/enacted and in-force stages differ. A consultation must not be described as binding law.
+The accountability page currently contains one published enforcement record; its methodology explains scope, evidence standards, procedural status distinctions, corrections and coverage limitations. The India policy page currently contains two published records: one open MeitY consultation and one TRAI proposal whose consultation has closed. Its methodology clarifies how consultation, draft, guidance, notified/enacted and in-force stages differ. A consultation or proposal must not be described as binding law.
 
 SEO validation still required before release: inspect the actual preview's rendered HTML and response headers; confirm the three pages are prerendered in the Next.js build output; check canonical, title, description, robots directives, internal links, mobile layout, accessibility and source-link behaviour; fetch sitemap.xml and robots.txt from the preview; and confirm the production domain is used in canonical URLs. A successful build or sitemap entry does not guarantee Google indexing. After a separately approved production release, inspect the URLs in Google Search Console and monitor indexing and enhancement reports.
 
-## Scope of this SEO change
+## Scope of this SEO and tracker-quality change
 
-This branch changes only the three tracker page templates, their tracker stylesheet and this documentation. It does not change the tracker datasets, source-intake workflow, subscription endpoint, site navigation, global metadata defaults, database, production settings or published articles. These changes remain confined to this pull request until all checks are complete and a separate release approval is given.
+This branch changes the three tracker page templates, tracker stylesheet, preview-only robots response header, reviewed tracker datasets, tracker explorer filtering and this documentation. It does not change the source-intake workflow, subscription endpoint, site navigation, global metadata defaults, database, production settings or published articles. These changes remain confined to this pull request until all checks are complete and a separate release approval is given.
+
+The explorer classifies completed records only when their status is explicitly `settlement` or `resolved`; disputed and unknown statuses are not silently treated as completed. Its empty state distinguishes a tracker with no records from a filter with no matches and announces the latter as a status update.
