@@ -11,16 +11,17 @@ export default function IndiaPolicyTracker() {
   return (
     <SiteChrome active="/trackers">
       <Head>
-        <title>India AI Policy Tracker: Rules, Consultations &amp; Guidelines — PulseAI</title>
-        <meta name="description" content="Track India's AI policy consultations, proposals, guidelines, rules and official decisions. See what is proposed, what is in force and what remains under discussion, with primary sources." />
+        <title>India AI Policy Tracker: Rules &amp; Updates | PulseAI</title>
+        <meta name="description" content="Track India's AI policy consultations, proposals, rules and official decisions. See what is proposed, in force or still under discussion." />
         <link rel="canonical" href={canonical} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={canonical} />
         <meta property="og:title" content="India AI Policy Tracker — PulseAI" />
         <meta property="og:description" content={tracker.description} />
-        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="India AI Policy Tracker — PulseAI" />
         <meta name="twitter:description" content={tracker.description} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"CollectionPage","name":"India AI Policy Tracker: Rules & Updates | PulseAI","description":"Track India's AI policy consultations, proposals, rules and official decisions. See what is proposed, in force or still under discussion.","url":"https://www.pulseaibrief.com/trackers/india-ai-policy","inLanguage":"en-IN","isPartOf":{"@type":"WebSite","name":"PulseAI","url":"https://www.pulseaibrief.com/"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.pulseaibrief.com/"},{"@type":"ListItem","position":2,"name":"Trackers","item":"https://www.pulseaibrief.com/trackers"},{"@type":"ListItem","position":3,"name":"India AI Policy Tracker","item":"https://www.pulseaibrief.com/trackers/india-ai-policy"}]}}) }} />
       </Head>
       <div className={styles.page}>
         <header className={styles.intro}>
