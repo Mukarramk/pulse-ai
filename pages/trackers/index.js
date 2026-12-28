@@ -14,7 +14,6 @@ export default function TrackersIndex() {
       <Head>
         <title>AI Accountability &amp; India AI Policy Trackers | PulseAI</title>
         <meta name="description" content="Explore PulseAI's AI accountability and India AI policy trackers, with verified developments, official sources and clear regulatory status." />
-        <meta property="og:type" content="website" />
         <meta property="og:url" content={canonical} />
         <meta property="og:title" content="AI Accountability &amp; India Policy Trackers — PulseAI" />
         <meta property="og:description" content="Source-led records of AI accountability developments and India's evolving AI policy landscape." />
