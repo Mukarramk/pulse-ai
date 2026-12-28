@@ -7,7 +7,7 @@ import ReactMarkdown from 'react-markdown'
 import SiteChrome from '../../components/SiteChrome'
 import { formatDate } from '../../lib/format'
 
-export default function EditorialArticle({ frontmatter, content, slug }) {
+export default function EditorialArticle({ frontmatter, content, slug, previous, next }) {
   const canonical = `https://www.pulseaibrief.com/editorial/${slug}`
   const structuredData = {
     '@context': 'https://schema.org',
@@ -53,6 +53,16 @@ export default function EditorialArticle({ frontmatter, content, slug }) {
           <h2>Vanita Ghumnani</h2>
           <p>Editor-in-Chief, PulseAI Brief</p>
           <Link href="/editorial" className="editorial-read-link">Explore the editorial archive <span aria-hidden="true">↗</span></Link>
+          <nav className="editorial-edition-navigation" aria-label="Editorial edition navigation">
+            {previous ? <Link href={`/editorial/${previous.slug}`}>← Previous edition<span>{previous.title}</span></Link> : <span />}
+            {next ? <Link href={`/editorial/${next.slug}`}>Next edition →<span>{next.title}</span></Link> : <span />}
+          </nav>
+          <div className="editorial-social-share" aria-label="Share this editorial">
+            <span>Share this letter</span>
+            <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(canonical)}`} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(canonical)}&text=${encodeURIComponent(frontmatter.title)}`} target="_blank" rel="noopener noreferrer">X</a>
+            <a href={`mailto:?subject=${encodeURIComponent(frontmatter.title)}&body=${encodeURIComponent(canonical)}`}>Email</a>
+          </div>
         </footer>
       </article>
     </SiteChrome>
@@ -74,5 +84,13 @@ export async function getStaticProps({ params }) {
   if (!fs.existsSync(filePath)) return { notFound: true }
   const { data, content } = matter(fs.readFileSync(filePath, 'utf8'))
   if (data.status === 'draft') return { notFound: true }
-  return { props: { frontmatter: JSON.parse(JSON.stringify(data)), content, slug: params.slug } }
+  const filenames = fs.readdirSync(path.dirname(filePath)).filter(filename => filename.endsWith('.md'))
+  const editions = filenames.map(filename => {
+    const parsed = matter(fs.readFileSync(path.join(path.dirname(filePath), filename), 'utf8'))
+    return { slug: filename.replace(/\.md$/, ''), title: parsed.data.title, date: parsed.data.date, status: parsed.data.status }
+  }).filter(edition => edition.status !== 'draft').sort((a, b) => new Date(b.date) - new Date(a.date))
+  const index = editions.findIndex(edition => edition.slug === params.slug)
+  const previous = index >= 0 && index < editions.length - 1 ? editions[index + 1] : null
+  const next = index > 0 ? editions[index - 1] : null
+  return { props: { frontmatter: JSON.parse(JSON.stringify(data)), content, slug: params.slug, previous, next } }
 }
