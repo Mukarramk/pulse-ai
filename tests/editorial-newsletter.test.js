@@ -35,5 +35,5 @@ test('escapes editorial content before embedding it in HTML', async () => {
   })
   assert.doesNotMatch(email.html, /<script>/)
   assert.doesNotMatch(email.html, /<img src=x/)
-  assert.match(email.html, /&lt;script&gt;alert\\(1\\)&lt;\\/script&gt;/)
+  assert.match(email.html, /&lt;script&gt;alert\(1\)&lt;\/script&gt;/)
 })
