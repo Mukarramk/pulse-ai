@@ -1712,3 +1712,23 @@ a.page-button:hover {
  .editorial-article-header { padding-top:34px; }
  .editorial-article-body { font-size:17px; }
 }
+
+
+.editorial-archive-year { margin:26px 0 34px; }
+.editorial-archive-year > h3 { margin:0 0 18px; color:#a48a5b; font-family:Georgia,'Times New Roman',serif; font-size:32px; font-weight:400; }
+.editorial-archive-month { margin:0 0 24px; }
+.editorial-archive-month > h4 { margin:0; padding:0 0 10px; color:#756b59; border-bottom:1px solid #e4dfd6; font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
+.editorial-archive-content h5 { margin:0 0 8px; color:#2b2a24; font-family:Georgia,'Times New Roman',serif; font-size:clamp(21px,3vw,27px); font-weight:400; line-height:1.2; }
+.editorial-archive-content h5 a:hover { color:#8a7047; }
+.editorial-edition-navigation { display:flex; justify-content:space-between; gap:22px; margin:36px 0 28px; padding:22px 0; border-top:1px solid #dcd4c7; border-bottom:1px solid #dcd4c7; }
+.editorial-edition-navigation a { display:flex; flex-direction:column; gap:7px; max-width:48%; color:#7c6541; font-size:12px; font-weight:800; }
+.editorial-edition-navigation a:last-child { margin-left:auto; text-align:right; }
+.editorial-edition-navigation a span { color:#393831; font-family:Georgia,'Times New Roman',serif; font-size:16px; font-weight:400; }
+.editorial-social-share { display:flex; flex-wrap:wrap; align-items:center; gap:16px; color:#81796c; font-size:12px; }
+.editorial-social-share > span { color:#393831; font-weight:800; }
+.editorial-social-share a { color:#7c6541; text-decoration:underline; text-underline-offset:4px; }
+@media(max-width:480px) {
+ .editorial-edition-navigation { gap:12px; }
+ .editorial-edition-navigation a span { font-size:14px; }
+ .editorial-social-share { gap:12px; }
+}
