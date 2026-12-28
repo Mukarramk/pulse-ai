@@ -30,20 +30,7 @@ jobs:
           BEFORE: ${{ github.event.before }}
         run: |
           set -euo pipefail
-          files=$(git diff --name-only "$BEFORE" "$GITHUB_SHA" -- 'posts/editorials/*.md')
-          count=$(printf '%s\n' "$files" | sed '/^$/d' | wc -l | tr -d ' ')
-          if [ "$count" -ne 1 ]; then
-            echo "Expected exactly one editorial markdown change; found $count. No email will be sent."
-            exit 1
-          fi
-          file=$(printf '%s\n' "$files" | sed -n '1p')
-          status=$(grep -m1 '^status:' "$file" | cut -d: -f2- | tr -d ' "\047')
-          if [ "$status" != "published" ]; then
-            echo "Editorial is not marked published. No email will be sent."
-            exit 0
-          fi
-          slug=$(basename "$file" .md)
-          echo "slug=$slug" >> "$GITHUB_OUTPUT"
+          node scripts/editorial-publication-transition.js "$BEFORE" "$GITHUB_SHA" >> "$GITHUB_OUTPUT"
 
       - name: Wait for the canonical production page
         if: steps.editorial.outputs.slug != ''
