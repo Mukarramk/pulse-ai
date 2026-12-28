@@ -1,5 +1,29 @@
 {
   "title": "AI Accountability Tracker",
   "description": "A source-led record of material AI incidents, regulatory actions, formal investigations, settlements and verified corrections.",
-  "entries": []
+  "entries": [
+    {
+      "id": "ftc-google-gemini-coppa-enforcement-2026",
+      "title": "FTC files child-privacy enforcement action over Google Gemini",
+      "authority": "Federal Trade Commission (FTC), United States",
+      "stage": "Complaint filed; proposed stipulated order pending",
+      "status": "enforcement_action",
+      "announcedAt": "2026-12-16",
+      "scope": "United States",
+      "summary": "The FTC filed a complaint in the US District Court for the Northern District of California alleging that Google made its Gemini chatbot and Gemini-powered Search features available by default to Google account users under 13 without adequate parental notice and verifiable parental consent, in violation of the FTC Act and the Children's Online Privacy Protection Rule. A proposed stipulated order provides for a $1 billion civil penalty and safeguards including parental controls. The FTC's case page lists the matter as pending.",
+      "whyItMatters": "The case puts child privacy, parental consent and default access to generative-AI features under regulatory scrutiny. It is also a reminder that AI features embedded in widely used services can raise child-protection obligations even when they are not marketed solely as standalone chatbots.",
+      "legalStatus": "These are FTC allegations, not judicial findings. The proposed stipulated order has not been treated here as a final court judgment; the FTC case page lists the matter as pending. Under the proposed order, Google neither admits nor denies the complaint's allegations.",
+      "sourceTitle": "FTC Case 2423011: Federal Trade Commission v. Google LLC (Google Gemini)",
+      "sourceUrl": "https://www.ftc.gov/legal-library/browse/cases-proceedings/2423011-google-gemini",
+      "sourceType": "primary",
+      "lastVerifiedAt": "2026-12-28",
+      "updates": [
+        {
+          "date": "2026-12-16",
+          "label": "Complaint and proposed stipulated order filed",
+          "detail": "The FTC case page links the complaint and proposed stipulated order filed in the Northern District of California."
+        }
+      ]
+    }
+  ]
 }

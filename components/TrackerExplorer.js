@@ -1,16 +1,15 @@
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import styles from '../styles/trackers.module.css'
+import { filterTrackerEntries } from '../lib/tracker-filters'
 
 const FILTERS = [
   { value: 'all', label: 'All records' },
   { value: 'active', label: 'Active' },
   { value: 'completed', label: 'Completed / resolved' },
+  { value: 'other', label: 'Disputed / other' },
 ]
 
-function isActive(entry) {
-  return ['consultation_open', 'proposed', 'under_review', 'enacted', 'in_force', 'investigation', 'enforcement_action'].includes(entry.status)
-}
 
 function statusLabel(entry) {
   const labels = {
@@ -37,11 +36,13 @@ function formatDate(value) {
 
 export default function TrackerExplorer({ entries = [], emptyTitle, emptyText, accountability = false }) {
   const [filter, setFilter] = useState('all')
-  const visible = useMemo(() => entries.filter(entry => {
-    if (filter === 'active') return isActive(entry)
-    if (filter === 'completed') return !isActive(entry)
-    return true
-  }), [entries, filter])
+  const visible = useMemo(() => filterTrackerEntries(entries, filter), [entries, filter])
+
+  const noRecords = entries.length === 0
+  const emptyHeading = noRecords ? emptyTitle : 'No records match this filter.'
+  const emptyMessage = noRecords
+    ? emptyText
+    : 'Try selecting “All records” to see every verified entry.'
 
   return (
     <section className={styles.explorer} aria-label="Tracker records">
@@ -107,10 +108,10 @@ export default function TrackerExplorer({ entries = [], emptyTitle, emptyText, a
           ))}
         </div>
       ) : (
-        <div className={styles.empty}>
+        <div className={styles.empty} role="status" aria-live="polite">
           <p className={styles.kicker}>Editorial standard first</p>
-          <h2>{emptyTitle}</h2>
-          <p>{emptyText}</p>
+          <h2>{emptyHeading}</h2>
+          <p>{emptyMessage}</p>
         </div>
       )}
       <p className={styles.disclaimer}>
