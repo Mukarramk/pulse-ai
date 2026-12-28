@@ -6,6 +6,7 @@ const FILTERS = [
   { value: 'all', label: 'All records' },
   { value: 'active', label: 'Active' },
   { value: 'completed', label: 'Completed / resolved' },
+  { value: 'other', label: 'Disputed / other' },
 ]
 
 const ACTIVE_STATUSES = new Set([
@@ -20,6 +21,10 @@ function isActive(entry) {
 
 function isCompleted(entry) {
   return COMPLETED_STATUSES.has(entry.status)
+}
+
+function isOther(entry) {
+  return !isActive(entry) && !isCompleted(entry)
 }
 
 function statusLabel(entry) {
@@ -50,6 +55,7 @@ export default function TrackerExplorer({ entries = [], emptyTitle, emptyText, a
   const visible = useMemo(() => entries.filter(entry => {
     if (filter === 'active') return isActive(entry)
     if (filter === 'completed') return isCompleted(entry)
+    if (filter === 'other') return isOther(entry)
     return true
   }), [entries, filter])
 
