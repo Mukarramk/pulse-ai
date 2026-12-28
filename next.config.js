@@ -29,6 +29,10 @@ const nextConfig = {
       { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(self "https://checkout.razorpay.com" "https://api.razorpay.com")' },
       { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains' },
     ]
+    // Prevent search engines from indexing non-production preview deployments.
+    if (process.env.VERCEL_ENV === 'preview') {
+      security.push({ key: 'X-Robots-Tag', value: 'noindex, nofollow' })
+    }
     if (isProd) {
       // Enforced now: the directives that cannot break pages (no plugins, no <base> hijack, no framing).
       security.push({ key: 'Content-Security-Policy', value: "object-src 'none'; base-uri 'self'; frame-ancestors 'none'" })
