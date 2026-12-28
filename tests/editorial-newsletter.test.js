@@ -6,6 +6,10 @@ const {
   loadPublishedEditorial,
   buildEditorialEmail,
 } = require('../lib/editorial-newsletter')
+const {
+  parseEditorialStatus,
+  shouldSendNewlyPublishedEditorial,
+} = require('../scripts/editorial-publication-transition')
 
 test('loads the published December editorial without rewriting its source text', () => {
   const editorial = loadPublishedEditorial('welcome-to-pulse-ai-brief-december-2026')
@@ -66,4 +70,25 @@ test('stops pagination on an empty page when total rows are an exact page multip
   )
   assert.equal(result.length, 1000)
   assert.equal(calls, 3)
+})
+
+test('recognizes a draft-to-published transition', () => {
+  assert.equal(parseEditorialStatus('title: Test\nstatus: draft\n'), 'draft')
+  assert.equal(shouldSendNewlyPublishedEditorial('title: Test\nstatus: draft\n', 'title: Test\nstatus: published\n'), true)
+})
+
+test('allows a newly added editorial only when its current status is published', () => {
+  assert.equal(shouldSendNewlyPublishedEditorial(null, 'title: Test\nstatus: published\n'), true)
+  assert.equal(shouldSendNewlyPublishedEditorial(null, 'title: Test\nstatus: draft\n'), false)
+})
+
+test('does not resend when an already-published editorial is edited', () => {
+  assert.equal(shouldSendNewlyPublishedEditorial('title: Old\nstatus: published\n', 'title: Updated\nstatus: published\n'), false)
+})
+
+test('fails closed when an existing editorial has an invalid previous status', () => {
+  assert.throws(
+    () => shouldSendNewlyPublishedEditorial('title: Old\n', 'title: Updated\nstatus: published\n'),
+    /Previous editorial publication status is missing or invalid/
+  )
 })
