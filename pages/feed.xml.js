@@ -1,3 +1,4 @@
+import { storyParagraphs } from '../lib/format'
 import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
@@ -41,7 +42,7 @@ function generateFeed(posts, articles) {
   const articleItems = articles.map(a => ({
     title: a.article_title || 'PulseAI story',
     link: `${SITE_URL}/article/${encodeURIComponent(a.article_id)}`,
-    description: a.take_email || a.take || '',
+    description: storyParagraphs(a.take_email || a.take).join(' '),
     pubDate: rfc822(a.published_at || a.generated_at),
     guid: `${SITE_URL}/article/${encodeURIComponent(a.article_id)}`,
   }))
