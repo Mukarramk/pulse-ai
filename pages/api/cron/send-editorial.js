@@ -16,7 +16,7 @@ export default async function handler(req, res) {
   try {
     const result = await sendMonthlyEditorial(slug)
     if (result.status !== 'ok') await alertOwner('PulseAI monthly editorial email issue', result)
-    return res.status(result.status === 'ok' || result.status === 'skipped' ? 200 : 207).json(result)
+    return res.status(result.status === 'ok' || result.status === 'skipped' ? 200 : 503).json(result)
   } catch (error) {
     await alertOwner('PulseAI monthly editorial email blocked', error?.message || String(error))
     return res.status(500).json({ error: 'Editorial email blocked. Check server logs and send ledger.' })
