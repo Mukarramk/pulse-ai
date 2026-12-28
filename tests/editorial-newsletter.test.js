@@ -1,5 +1,6 @@
 const test = require('node:test')
 const assert = require('node:assert/strict')
+process.env.UNSUBSCRIBE_SECRET = 'unit-test-only-secret'
 const {
   loadPublishedEditorial,
   buildEditorialEmail,
@@ -13,9 +14,9 @@ test('loads the published December editorial without rewriting its source text',
   assert.match(editorial.markdown, /\*\*Vanita Ghumnani\*\*/)
 })
 
-test('uses the approved subject and includes the complete editorial body and unsubscribe link', () => {
+test('uses the approved subject and includes the complete editorial body and unsubscribe link', async () => {
   const editorial = loadPublishedEditorial('welcome-to-pulse-ai-brief-december-2026')
-  const email = buildEditorialEmail({ editorial, email: 'reader@example.org' })
+  const email = await buildEditorialEmail({ editorial, email: 'reader@example.org' })
   assert.equal(email.subject, 'Pulse AI Editorial')
   assert.match(email.text, /Hello, and thank you for being here at the beginning of our journey\./)
   assert.match(email.text, /Our Promises to You/)
@@ -23,8 +24,8 @@ test('uses the approved subject and includes the complete editorial body and uns
   assert.match(email.html, /Read this editorial on PulseAI/)
 })
 
-test('escapes editorial content before embedding it in HTML', () => {
-  const email = buildEditorialEmail({
+test('escapes editorial content before embedding it in HTML', async () => {
+  const email = await buildEditorialEmail({
     editorial: {
       slug: 'safe-test',
       frontmatter: { title: '<script>alert(1)</script>', subtitle: 'Test', author: 'PulseAI Team' },
