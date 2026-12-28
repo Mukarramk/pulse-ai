@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import styles from '../styles/trackers.module.css'
+import { filterTrackerEntries } from '../lib/tracker-filters'
 
 const FILTERS = [
   { value: 'all', label: 'All records' },
@@ -9,23 +10,6 @@ const FILTERS = [
   { value: 'other', label: 'Disputed / other' },
 ]
 
-const ACTIVE_STATUSES = new Set([
-  'consultation_open', 'proposed', 'under_review', 'enacted', 'in_force',
-  'investigation', 'enforcement_action'
-])
-const COMPLETED_STATUSES = new Set(['settlement', 'resolved'])
-
-function isActive(entry) {
-  return ACTIVE_STATUSES.has(entry.status)
-}
-
-function isCompleted(entry) {
-  return COMPLETED_STATUSES.has(entry.status)
-}
-
-function isOther(entry) {
-  return !isActive(entry) && !isCompleted(entry)
-}
 
 function statusLabel(entry) {
   const labels = {
@@ -52,12 +36,7 @@ function formatDate(value) {
 
 export default function TrackerExplorer({ entries = [], emptyTitle, emptyText, accountability = false }) {
   const [filter, setFilter] = useState('all')
-  const visible = useMemo(() => entries.filter(entry => {
-    if (filter === 'active') return isActive(entry)
-    if (filter === 'completed') return isCompleted(entry)
-    if (filter === 'other') return isOther(entry)
-    return true
-  }), [entries, filter])
+  const visible = useMemo(() => filterTrackerEntries(entries, filter), [entries, filter])
 
   const noRecords = entries.length === 0
   const emptyHeading = noRecords ? emptyTitle : 'No records match this filter.'
