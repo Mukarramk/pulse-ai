@@ -10,7 +10,7 @@ const EDITORIAL_URL = 'https://www.pulseaibrief.com/editorial'
 
 export default function Editorial({ editions }) {
   const featured = editions[0]
-  const archive = editions.slice(1)
+  const archive = editions
 
   return (
     <SiteChrome active="/editorial">
@@ -68,7 +68,7 @@ export default function Editorial({ editions }) {
 
       <section className="editorial-editor-profile" aria-labelledby="editor-in-chief-heading">
         <div className="editorial-portrait-wrap">
-          <img src="/vanita-ghumnani-editor-in-chief.webp" alt="Vanita Ghumnani, Editor-in-Chief of PulseAI Brief" width="1080" height="1267" loading="lazy" decoding="async" />
+          <img src="/vanita-ghumnani-editor-in-chief.jpeg" alt="Vanita Ghumnani, Editor-in-Chief of PulseAI Brief" width="1080" height="1267" loading="lazy" decoding="async" />
         </div>
         <div className="editorial-editor-copy">
           <p className="editorial-kicker">A note from the editor</p>
@@ -83,18 +83,35 @@ export default function Editorial({ editions }) {
           <div><p className="editorial-kicker">The collection</p><h2 id="editorial-archive-heading">The editorial archive</h2></div>
           <span>{editions.length} {editions.length === 1 ? 'letter' : 'letters'}</span>
         </div>
-        {editions.length ? (
+        {archive.length ? (
           <div className="editorial-archive-list">
-            {editions.map((edition, index) => (
-              <article className="editorial-archive-item" key={edition.slug}>
-                <span className="editorial-archive-number">{String(editions.length - index).padStart(2, '0')}</span>
-                <div className="editorial-archive-content">
-                  <p className="editorial-archive-date">{formatDate(edition.date)} · {edition.author || 'PulseAI Brief'}</p>
-                  <h3><Link href={`/editorial/${edition.slug}`}>{edition.title}</Link></h3>
-                  {edition.excerpt ? <p>{edition.excerpt}</p> : null}
-                </div>
-                <Link href={`/editorial/${edition.slug}`} className="editorial-archive-arrow" aria-label={`Read ${edition.title}`}>↗</Link>
-              </article>
+            {Object.entries(archive.reduce((groups, edition) => {
+              const date = new Date(edition.date)
+              const year = date.getFullYear()
+              const month = date.toLocaleString('en', { month: 'long' })
+              groups[year] = groups[year] || {}
+              groups[year][month] = groups[year][month] || []
+              groups[year][month].push(edition)
+              return groups
+            }, {})).sort(([a], [b]) => Number(b) - Number(a)).map(([year, months]) => (
+              <section className="editorial-archive-year" key={year}>
+                <h3>{year}</h3>
+                {Object.entries(months).sort(([a], [b]) => new Date(`${b} 1, ${year}`) - new Date(`${a} 1, ${year}`)).map(([month, monthEditions]) => (
+                  <div className="editorial-archive-month" key={month}>
+                    <h4>{month}</h4>
+                    {monthEditions.map(edition => (
+                      <article className="editorial-archive-item" key={edition.slug}>
+                        <div className="editorial-archive-content">
+                          <p className="editorial-archive-date">{formatDate(edition.date)} · {edition.author || 'PulseAI Brief'}</p>
+                          <h5><Link href={`/editorial/${edition.slug}`}>{edition.title}</Link></h5>
+                          {edition.excerpt ? <p>{edition.excerpt}</p> : null}
+                        </div>
+                        <Link href={`/editorial/${edition.slug}`} className="editorial-archive-arrow" aria-label={`Read ${edition.title}`}>↗</Link>
+                      </article>
+                    ))}
+                  </div>
+                ))}
+              </section>
             ))}
           </div>
         ) : (
