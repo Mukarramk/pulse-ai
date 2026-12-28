@@ -27,16 +27,16 @@ jobs:
         id: editorial
         shell: bash
         env:
-          BEFORE: ${{ github.event.before }}
+          BEFORE: \${{ github.event.before }}
         run: |
           set -euo pipefail
           files=$(git diff --name-only "$BEFORE" "$GITHUB_SHA" -- 'posts/editorials/*.md')
-          count=$(printf '%s\\n' "$files" | sed '/^$/d' | wc -l | tr -d ' ')
+          count=$(printf '%s\n' "$files" | sed '/^$/d' | wc -l | tr -d ' ')
           if [ "$count" -ne 1 ]; then
             echo "Expected exactly one editorial markdown change; found $count. No email will be sent."
             exit 1
           fi
-          file=$(printf '%s\\n' "$files" | sed -n '1p')
+          file=$(printf '%s\n' "$files" | sed -n '1p')
           status=$(grep -m1 '^status:' "$file" | cut -d: -f2- | tr -d ' "\047')
           if [ "$status" != "published" ]; then
             echo "Editorial is not marked published. No email will be sent."
@@ -48,7 +48,7 @@ jobs:
       - name: Wait for the canonical production page
         if: steps.editorial.outputs.slug != ''
         env:
-          SLUG: ${{ steps.editorial.outputs.slug }}
+          SLUG: \${{ steps.editorial.outputs.slug }}
         run: |
           set -euo pipefail
           url="https://www.pulseaibrief.com/editorial/$SLUG"
@@ -63,13 +63,13 @@ jobs:
       - name: Trigger protected editorial distribution
         if: steps.editorial.outputs.slug != ''
         env:
-          CRON_SECRET: ${{ secrets.CRON_SECRET }}
-          SLUG: ${{ steps.editorial.outputs.slug }}
+          CRON_SECRET: \${{ secrets.CRON_SECRET }}
+          SLUG: \${{ steps.editorial.outputs.slug }}
         run: |
           set -euo pipefail
           test -n "$CRON_SECRET" || { echo "CRON_SECRET GitHub Actions secret is not configured."; exit 1; }
-          curl --fail-with-body --silent --show-error \\
-            -X POST 'https://www.pulseaibrief.com/api/cron/send-editorial' \\
-            -H "Authorization: Bearer $CRON_SECRET" \\
-            -H 'Content-Type: application/json' \\
+          curl --fail-with-body --silent --show-error \
+            -X POST 'https://www.pulseaibrief.com/api/cron/send-editorial' \
+            -H "Authorization: Bearer $CRON_SECRET" \
+            -H 'Content-Type: application/json' \
             --data "$(python3 -c 'import json,os; print(json.dumps({"slug":os.environ["SLUG"]}))')"
