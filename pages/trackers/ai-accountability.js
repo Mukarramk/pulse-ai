@@ -5,6 +5,8 @@ import TrackerExplorer from '../../components/TrackerExplorer'
 import tracker from '../../data/trackers/accountability.json'
 import styles from '../../styles/trackers.module.css'
 
+const canonical = 'https://www.pulseaibrief.com/trackers/ai-accountability'
+
 export default function AccountabilityTracker() {
   return (
     <SiteChrome active="/trackers">
