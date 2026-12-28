@@ -5,7 +5,13 @@ const {
   fetchAllPages,
   loadPublishedEditorial,
   buildEditorialEmail,
+  isCanonicalEditorialUrl,
 } = require('../lib/editorial-newsletter')
+const {
+  canClaimDelivery,
+  shouldSkipUnconfirmedSubscriber,
+  classifyProviderOutcome,
+} = require('../lib/editorial-delivery-state')
 const {
   parseEditorialStatus,
   shouldSendNewlyPublishedEditorial,
@@ -43,33 +49,78 @@ test('escapes editorial content before embedding it in HTML', async () => {
   assert.match(email.html, /&lt;script&gt;alert\(1\)&lt;\/script&gt;/)
 })
 
-test('paginates beyond Supabase response caps without dropping rows', async () => {
-  const source = Array.from({ length: 1205 }, (_, index) => ({ email: 'reader' + index + '@example.org' }))
-  const result = await fetchAllPages(
-    () => ({
-      range: async (from, to) => ({ data: source.slice(from, to + 1), error: null }),
-    }),
-    'test query failed'
-  )
+function mockKeysetQuery(source, cursor, calls) {
+  return {
+    order(field, options) {
+      assert.equal(field, 'email')
+      assert.deepEqual(options, { ascending: true })
+      return this
+    },
+    async limit(size) {
+      calls.push(cursor)
+      return { data: source.filter(row => !cursor || row.email > cursor).slice(0, size), error: null }
+    },
+  }
+}
+
+test('paginates confirmed recipients by stable email key without skipping rows', async () => {
+  const source = Array.from({ length: 1205 }, (_, index) => ({ email: 'reader' + String(index).padStart(4, '0') + '@example.org' }))
+  const calls = []
+  const result = await fetchAllPages(cursor => mockKeysetQuery(source, cursor, calls), 'test query failed')
   assert.equal(result.length, 1205)
-  assert.equal(result[0].email, 'reader0@example.org')
+  assert.equal(result[0].email, 'reader0000@example.org')
   assert.equal(result[1204].email, 'reader1204@example.org')
+  assert.equal(calls.length, 3)
+  assert.equal(calls[1], 'reader0499@example.org')
+  assert.equal(calls[2], 'reader0999@example.org')
 })
 
-test('stops pagination on an empty page when total rows are an exact page multiple', async () => {
-  const source = Array.from({ length: 1000 }, (_, index) => ({ id: index }))
-  let calls = 0
-  const result = await fetchAllPages(
-    () => ({
-      range: async (from, to) => {
-        calls += 1
-        return { data: source.slice(from, to + 1), error: null }
-      },
-    }),
-    'test query failed'
-  )
+test('keyset pagination handles an exact page multiple without offset shifting', async () => {
+  const source = Array.from({ length: 1000 }, (_, index) => ({ email: 'reader' + String(index).padStart(4, '0') + '@example.org' }))
+  const calls = []
+  const result = await fetchAllPages(cursor => mockKeysetQuery(source, cursor, calls), 'test query failed')
   assert.equal(result.length, 1000)
-  assert.equal(calls, 3)
+  assert.equal(calls.length, 3)
+})
+
+test('canonical editorial URL requires exact HTTPS origin and path', () => {
+  const expected = 'https://www.pulseaibrief.com/editorial/monthly-edition'
+  assert.equal(isCanonicalEditorialUrl(expected, expected), true)
+  assert.equal(isCanonicalEditorialUrl('https://www.pulseaibrief.com.evil.test/editorial/monthly-edition', expected), false)
+  assert.equal(isCanonicalEditorialUrl('https://preview.pulseaibrief.com/editorial/monthly-edition', expected), false)
+  assert.equal(isCanonicalEditorialUrl('https://www.pulseaibrief.com/editorial/monthly-edition/extra', expected), false)
+  assert.equal(isCanonicalEditorialUrl('https://www.pulseaibrief.com/editorial/monthly-edition?redirect=evil', expected), false)
+  assert.equal(isCanonicalEditorialUrl('http://www.pulseaibrief.com/editorial/monthly-edition', expected), false)
+})
+
+test('successful provider acceptance with message ID becomes sent', () => {
+  assert.equal(classifyProviderOutcome({ providerCallStarted: true, providerAccepted: true, providerRejected: false, messageId: 're_123' }), 'sent')
+})
+
+test('unsubscribed recipient is excluded before provider delivery', () => {
+  assert.equal(shouldSkipUnconfirmedSubscriber(null), true)
+  assert.equal(shouldSkipUnconfirmedSubscriber({ email: 'confirmed@example.org' }), false)
+})
+
+test('definite provider rejection is retryable as failed', () => {
+  assert.equal(classifyProviderOutcome({ providerCallStarted: true, providerAccepted: false, providerRejected: true }), 'failed')
+})
+
+test('ambiguous provider outcome remains sending and is not retryable', () => {
+  assert.equal(classifyProviderOutcome({ providerCallStarted: true, providerAccepted: false, providerRejected: false }), 'sending')
+  assert.equal(canClaimDelivery('sending'), false)
+})
+
+test('conditional delivery claim permits only one concurrent claimant', () => {
+  let status = 'queued'
+  const claim = () => {
+    if (!canClaimDelivery(status)) return false
+    status = 'sending'
+    return true
+  }
+  assert.equal(claim(), true)
+  assert.equal(claim(), false)
+  assert.equal(status, 'sending')
 })
 
 test('recognizes a draft-to-published transition', () => {
