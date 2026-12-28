@@ -68,8 +68,16 @@ jobs:
         run: |
           set -euo pipefail
           test -n "$CRON_SECRET" || { echo "CRON_SECRET GitHub Actions secret is not configured."; exit 1; }
-          curl --fail-with-body --silent --show-error \
-            -X POST 'https://www.pulseaibrief.com/api/cron/send-editorial' \
-            -H "Authorization: Bearer $CRON_SECRET" \
-            -H 'Content-Type: application/json' \
-            --data "$(python3 -c 'import json,os; print(json.dumps({"slug":os.environ["SLUG"]}))')"
+          for attempt in 1 2 3 4 5; do
+            if curl --fail-with-body --silent --show-error \
+              -X POST 'https://www.pulseaibrief.com/api/cron/send-editorial' \
+              -H "Authorization: Bearer $CRON_SECRET" \
+              -H 'Content-Type: application/json' \
+              --data "$(python3 -c 'import json,os; print(json.dumps({"slug":os.environ["SLUG"]}))')"; then
+              exit 0
+            fi
+            echo "Editorial delivery incomplete; retrying safely (attempt $attempt of 5)."
+            sleep 15
+          done
+          echo "Editorial delivery remains incomplete. Check the delivery ledger before any manual retry."
+          exit 1
