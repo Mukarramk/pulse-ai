@@ -10,6 +10,7 @@ const primaryLinks = [
   { href: '/blog', label: 'Blog' },
   { href: '/guest-post', label: 'Guest Post' },
   { href: '/topics', label: 'Topics' },
+  { href: '/trackers', label: 'Trackers' },
   { href: '/about', label: 'About' },
   { href: '/pricing', label: 'Pro' },
 ]
@@ -115,6 +116,7 @@ export function SiteFooter() {
           <Link href="/reviews">Reviews</Link>
           <Link href="/interviews">Interviews</Link>
           <Link href="/editorial">Editorial</Link>
+          <Link href="/trackers">AI &amp; Policy Trackers</Link>
           <Link href="/pricing">Membership and pricing</Link>
         </nav>
         <nav aria-label="Policies" className="site-footer-col">

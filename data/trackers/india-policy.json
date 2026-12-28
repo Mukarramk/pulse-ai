@@ -1,0 +1,30 @@
+{
+  "title": "India AI Policy Tracker",
+  "description": "A living record of Indian AI policy proposals, consultations, guidelines, rules and decisions, with their actual legal status made explicit.",
+  "entries": [
+    {
+      "id": "meity-ai-regulatory-framework-consultation-2026",
+      "title": "MeitY opens consultation on a regulatory framework for artificial intelligence in India",
+      "authority": "Ministry of Electronics and Information Technology (MeitY)",
+      "stage": "Stakeholder consultation",
+      "status": "consultation_open",
+      "announcedAt": "2026-12-24",
+      "deadline": "2027-01-15",
+      "scope": "India",
+      "summary": "MeitY published a 20-page consultation paper inviting views on whether additional legal, regulatory or institutional measures, including a possible AI-specific law, are needed. The paper discusses AI-related harms, accountability across the AI value chain, privacy and intellectual property, consequential decisions, safety evaluation and institutional capacity.",
+      "whyItMatters": "This is a consultation draft, not an enacted law or a final government decision. It gives organisations, developers, deployers, researchers and civil-society groups a defined opportunity to respond to questions about responsibilities, safeguards, incident reporting and possible future regulatory design.",
+      "legalStatus": "Draft for stakeholder consultation. The document expressly states that it does not represent a final decision of the Government of India.",
+      "sourceTitle": "Consultation Paper: Regulatory Framework for Artificial Intelligence in India",
+      "sourceUrl": "https://www.meity.gov.in/static/uploads/2026/12/39be1989d4b9e7bbf5232c02ea4886ee.pdf",
+      "sourceType": "primary",
+      "lastVerifiedAt": "2026-12-26",
+      "updates": [
+        {
+          "date": "2026-12-24",
+          "label": "Consultation paper published",
+          "detail": "MeitY issued the draft for stakeholder consultation."
+        }
+      ]
+    }
+  ]
+}
