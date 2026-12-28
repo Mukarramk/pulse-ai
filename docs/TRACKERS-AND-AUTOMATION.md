@@ -18,20 +18,20 @@ The pages use the existing Next.js Pages Router, shared SiteChrome, and the curr
 - Corrections and material status changes must be recorded in the entry's update history.
 - No placeholder source URLs or unverified sample cases may be published.
 
-## Automation
+## Automation status
 
-The GitHub Actions workflow runs daily and on manual dispatch. It checks the public RSS feeds in data/tracker-sources.json, filters relevant AI policy/accountability items, validates that each URL belongs to the approved source host, deduplicates by a stable hash of the normalized source URL, and stores candidates in data/trackers/inbox/.
+Automated tracker intake is currently **disabled**. The scheduled source-intake workflow was removed before the static tracker release and must not be described as running on a schedule or monitoring feeds. No unattended polling, candidate PR creation, or automated publication is active.
 
-The workflow opens or updates a pull request. It does not write to the public tracker datasets, merge its own pull request, deploy, or publish a record. Editorial review is required before a candidate can be promoted to a public dataset.
+The repository retains a local intake script and source configuration as implementation material for a future, separately reviewed workflow. Do not run or re-enable intake as part of routine publishing until the security review, permissions, failure handling, source coverage and editorial approval path have been tested and explicitly approved. Public tracker datasets remain manually maintained and editorially reviewed.
 
 ## Security and operating boundaries
 
-- Workflow permissions are limited to repository contents and pull requests.
-- The workflow uses the repository-scoped GitHub Actions token; no new external API key is required.
+- No tracker source-intake workflow is currently enabled, and no scheduled GitHub Actions intake job should be present on the production branch.
+- Any future workflow requires a fresh permissions and token-scope review before activation.
 - No production secrets, Supabase credentials, subscriber data, payment data or member data are accessed.
 - No database schema changes are included.
 - Existing Vercel cron jobs, newsletter delivery, /api/subscribe, sitemap generation and feed routes remain otherwise unchanged.
-- The tracker intake workflow is a candidate-discovery assistant, not a legal decision engine.
+- Any future intake automation may assist with candidate discovery only; it must never make legal determinations or publish records.
 
 ## Initial India policy record
 
@@ -39,7 +39,7 @@ The initial public record is MeitY's 24 December 2026 consultation paper, “Reg
 
 ## Validation
 
-Run node scripts/validate-trackers.js before merging. Run node scripts/tracker-intake.js to collect candidate items. The intake script may create unreviewed candidates only; it must never publish them.
+Run `node scripts/validate-trackers.js` before merging tracker data or code changes. The intake script is not part of the active publishing process and must remain unused until its security review is complete. Validation does not itself approve a record for publication.
 
 
 ## Subscription experience
@@ -48,13 +48,13 @@ The tracker hub and both tracker detail pages reuse the existing SignupBox compo
 
 ## Automation maturity and editorial ownership
 
-The current scheduled intake is automated source discovery, not autonomous AI fact-checking. It polls the approved RSS feeds, applies keyword filters, normalizes source URLs, deduplicates candidates and creates an editorial-review PR. It does not yet call a language model, establish legal status, assess liability or generate publication-ready factual conclusions.
+There is no active scheduled intake at present. The retained script is not an active service and must not be represented as polling feeds, creating editorial PRs or operating unattended. If reintroduced later, it may identify candidates only; it must not establish legal status, assess liability or generate publication-ready factual conclusions.
 
 The accountable reviewer is the PulseAI editorial desk. A named editor must be assigned to inspect the original primary document, compare material claims and dates, verify the procedural status, review wording for fairness and approve any promotion into public data. The public tracker remains unchanged until that review is complete.
 
 A later AI-assisted triage stage may extract candidate entities, dates, document types, relevant passages and suggested status labels, each linked to source evidence. It must label uncertainty and abstain when evidence is insufficient. AI output remains a draft recommendation; it cannot approve, merge or publish. Any hosted model/API integration requires an explicit cost, privacy and provider review before activation.
 
-The workflow currently monitors the approved PIB and FTC RSS feeds only. It is not yet comprehensive coverage of every regulator, court, company notice or jurisdiction. Additional official feeds should be added in reviewed batches, with feed reliability and host allow-lists tested.
+The source configuration contains a limited set of candidate feeds and does not constitute active monitoring or comprehensive coverage of regulators, courts, company notices or jurisdictions. Any future feed expansion must be reviewed in batches, with feed reliability and host allow-lists tested before activation.
 
 
 ## Static rendering, discoverability and SEO baseline
@@ -69,4 +69,4 @@ SEO validation still required before release: inspect the actual preview's rende
 
 ## Scope of this SEO change
 
-This branch changes only the three tracker page templates, their tracker stylesheet and this documentation. It does not change the tracker datasets, source-intake workflow, subscription endpoint, site navigation, global metadata defaults, database, production settings or published articles.
+This branch changes only the three tracker page templates, their tracker stylesheet and this documentation. It does not change the tracker datasets, source-intake workflow, subscription endpoint, site navigation, global metadata defaults, database, production settings or published articles. These changes remain confined to this pull request until all checks are complete and a separate release approval is given.
