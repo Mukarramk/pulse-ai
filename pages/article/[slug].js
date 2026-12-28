@@ -2,6 +2,7 @@ import Head from 'next/head'
 import Link from 'next/link'
 import { getServerSupabase } from '../../lib/supabase'
 import { storyParagraphs } from '../../lib/format'
+import { isArticleId } from '../../lib/article-id'
 import { safeUrl } from '../../lib/email-utils'
 import SiteChrome from '../../components/SiteChrome'
 import SignupBox from '../../components/SignupBox'
@@ -103,7 +104,7 @@ export default function ArticlePage({ article }) {
 export async function getServerSideProps({ params, req, res }) {
   res.setHeader('Cache-Control', 'private, no-store')
   const slug = typeof params.slug === 'string' ? params.slug : ''
-  if (!slug || slug.length > 2048 || !/^[A-Za-z0-9_-]+$/.test(slug)) return { notFound: true }
+  if (!isArticleId(slug)) return { notFound: true }
 
   try {
     const supabase = getServerSupabase()
