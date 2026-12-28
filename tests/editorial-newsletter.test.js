@@ -2,6 +2,7 @@ const test = require('node:test')
 const assert = require('node:assert/strict')
 process.env.UNSUBSCRIBE_SECRET = 'unit-test-only-secret'
 const {
+  fetchAllPages,
   loadPublishedEditorial,
   buildEditorialEmail,
 } = require('../lib/editorial-newsletter')
@@ -36,4 +37,33 @@ test('escapes editorial content before embedding it in HTML', async () => {
   assert.doesNotMatch(email.html, /<script>/)
   assert.doesNotMatch(email.html, /<img src=x/)
   assert.match(email.html, /&lt;script&gt;alert\(1\)&lt;\/script&gt;/)
+})
+
+test('paginates beyond Supabase response caps without dropping rows', async () => {
+  const source = Array.from({ length: 1205 }, (_, index) => ({ email: 'reader' + index + '@example.org' }))
+  const result = await fetchAllPages(
+    () => ({
+      range: async (from, to) => ({ data: source.slice(from, to + 1), error: null }),
+    }),
+    'test query failed'
+  )
+  assert.equal(result.length, 1205)
+  assert.equal(result[0].email, 'reader0@example.org')
+  assert.equal(result[1204].email, 'reader1204@example.org')
+})
+
+test('stops pagination on an empty page when total rows are an exact page multiple', async () => {
+  const source = Array.from({ length: 1000 }, (_, index) => ({ id: index }))
+  let calls = 0
+  const result = await fetchAllPages(
+    () => ({
+      range: async (from, to) => {
+        calls += 1
+        return { data: source.slice(from, to + 1), error: null }
+      },
+    }),
+    'test query failed'
+  )
+  assert.equal(result.length, 1000)
+  assert.equal(calls, 3)
 })
