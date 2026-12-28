@@ -5,7 +5,7 @@ create table if not exists public.pulse_editorial_email_sends (
   editorial_slug text not null,
   email text not null,
   status text not null default 'queued'
-    check (status in ('queued', 'sending', 'sent', 'failed')),
+    check (status in ('queued', 'sending', 'sent', 'failed', 'skipped')),
   resend_id text,
   sent_at timestamptz,
   created_at timestamptz not null default now(),
