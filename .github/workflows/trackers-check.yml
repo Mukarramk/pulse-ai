@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - 'components/TrackerExplorer.js'
+      - 'lib/tracker-filters.js'
+      - 'tests/**'
       - 'data/trackers/**'
       - 'data/tracker-sources.json'
       - 'pages/trackers/**'
@@ -38,5 +40,7 @@ jobs:
         run: npm ci
       - name: Validate published tracker data
         run: node scripts/validate-trackers.js
+      - name: Run unit and regression tests
+        run: npm test
       - name: Build the site
         run: npm run build
