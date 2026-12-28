@@ -29,7 +29,7 @@ export default function ArticlePage({ article }) {
   return (
     <>
       <Head>
-        <title>{article.title} — PulseAI</title>
+        <title>{`${article.title} — PulseAI`}</title>
         <meta name="description" content={article.description || article.title} />
         <meta property="og:title" content={article.title} />
         <meta property="og:description" content={article.description || 'Read the curated story on PulseAI'} />

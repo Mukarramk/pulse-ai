@@ -11,7 +11,7 @@ export default function EditorialArticle({ frontmatter, content }) {
   return (
     <SiteChrome active="/editorial">
       <Head>
-        <title>{frontmatter.title} — PulseAI Editorial</title>
+        <title>{`${frontmatter.title} — PulseAI Editorial`}</title>
         <meta name="description" content={frontmatter.excerpt || 'The monthly Editor’s Editorial from PulseAI.'} />
         <meta property="og:type" content="article" />
         <meta property="og:title" content={frontmatter.title} />

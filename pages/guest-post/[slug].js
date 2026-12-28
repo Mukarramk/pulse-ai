@@ -11,7 +11,7 @@ export default function GuestPost({ frontmatter, content }) {
   return (
     <SiteChrome active="/guest-post">
       <Head>
-        <title>{frontmatter.title} — PulseAI Guest Post</title>
+        <title>{`${frontmatter.title} — PulseAI Guest Post`}</title>
         <meta name="description" content={frontmatter.excerpt || 'A selected guest contribution published by PulseAI.'} />
         <meta property="og:type" content="article" />
         <meta property="og:title" content={frontmatter.title} />

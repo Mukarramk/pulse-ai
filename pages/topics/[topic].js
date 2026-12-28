@@ -16,7 +16,7 @@ export default function TopicPage({ topic, articles, isPremium }) {
   return (
     <SiteChrome active="/topics">
       <Head>
-        <title>{topic.title} — PulseAI Topics</title>
+        <title>{`${topic.title} — PulseAI Topics`}</title>
         <meta name="description" content={topic.description} />
         <meta property="og:title" content={topic.title} />
         <meta property="og:description" content={topic.description} />
