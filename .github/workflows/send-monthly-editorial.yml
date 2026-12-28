@@ -27,7 +27,7 @@ jobs:
         id: editorial
         shell: bash
         env:
-          BEFORE: \${{ github.event.before }}
+          BEFORE: ${{ github.event.before }}
         run: |
           set -euo pipefail
           files=$(git diff --name-only "$BEFORE" "$GITHUB_SHA" -- 'posts/editorials/*.md')
@@ -48,7 +48,7 @@ jobs:
       - name: Wait for the canonical production page
         if: steps.editorial.outputs.slug != ''
         env:
-          SLUG: \${{ steps.editorial.outputs.slug }}
+          SLUG: ${{ steps.editorial.outputs.slug }}
         run: |
           set -euo pipefail
           url="https://www.pulseaibrief.com/editorial/$SLUG"
@@ -63,8 +63,8 @@ jobs:
       - name: Trigger protected editorial distribution
         if: steps.editorial.outputs.slug != ''
         env:
-          CRON_SECRET: \${{ secrets.CRON_SECRET }}
-          SLUG: \${{ steps.editorial.outputs.slug }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          SLUG: ${{ steps.editorial.outputs.slug }}
         run: |
           set -euo pipefail
           test -n "$CRON_SECRET" || { echo "CRON_SECRET GitHub Actions secret is not configured."; exit 1; }
