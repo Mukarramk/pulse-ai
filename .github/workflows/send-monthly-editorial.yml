@@ -20,13 +20,17 @@ jobs:
     steps:
       - name: Check out published source
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Find newly published editorial
         id: editorial
         shell: bash
+        env:
+          BEFORE: ${{ github.event.before }}
         run: |
           set -euo pipefail
-          files=$(git diff --name-only "$GITHUB_EVENT_BEFORE" "$GITHUB_SHA" -- 'posts/editorials/*.md')
+          files=$(git diff --name-only "$BEFORE" "$GITHUB_SHA" -- 'posts/editorials/*.md')
           count=$(printf '%s\\n' "$files" | sed '/^$/d' | wc -l | tr -d ' ')
           if [ "$count" -ne 1 ]; then
             echo "Expected exactly one editorial markdown change; found $count. No email will be sent."
