@@ -49,7 +49,7 @@ All three entries have explicit source links, procedural-status caveats, verific
 
 ## Validation
 
-Run `node scripts/validate-trackers.js` before merging tracker data or code changes. The intake script is not part of the active publishing process and must remain unused until its security review is complete. Validation does not itself approve a record for publication.
+Run `node scripts/validate-trackers.js` before merging tracker data or code changes. Run `npm test` to exercise the tracker filter classification tests along with the existing unit tests, and `npm run build` for a production build. The intake script is not part of the active publishing process and must remain unused until its security review is complete. Validation does not itself approve a record for publication.
 
 
 ## Subscription experience
