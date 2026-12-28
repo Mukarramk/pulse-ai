@@ -28,8 +28,8 @@ export default function TrackersIndex() {
           <p className={styles.kicker}>PulseAI research desk · Living records</p>
           <h1 className={styles.title}>The record behind the headlines.</h1>
           <p className={styles.lede}>Two continuously maintained trackers make consequential AI developments easier to follow: what happened, who is responsible, what stage a decision has reached, and what the primary documents actually say.</p>
-          <p className={styles.note}>Every public entry links to a primary source. Proposals, consultations, investigations and enacted rules are labelled distinctly. Discovery is automated; publication remains editorially approved.</p>
-          <a className={styles.subscribeCta} href="#tracker-subscribe">Subscribe to tracker updates ↓</a>
+          <p className={styles.note}>Every public entry links to a primary source. Proposals, consultations, investigations and enacted rules are labelled distinctly. Research and publication are editorially reviewed; automated intake is currently paused.</p>
+          <a className={styles.subscribeCta} href="#tracker-subscribe">Get the PulseAI daily brief ↓</a>
         </header>
         <section className={styles.cards} aria-label="PulseAI trackers">
           <Link href="/trackers/ai-accountability" className={styles.card}>
@@ -48,12 +48,12 @@ export default function TrackersIndex() {
         <section className={styles.hubMethod} aria-labelledby="tracker-editorial-standard">
           <p className={styles.kicker}>Our editorial standard</p>
           <h2 id="tracker-editorial-standard" className={styles.sectionTitle}>Useful context, traceable evidence</h2>
-          <p>PulseAI trackers are structured research pages, not automated headline feeds. We use automated source discovery to identify candidate developments, then require editorial review of the underlying document, dates, wording and status before anything is added to the public record.</p>
+          <p>PulseAI trackers are structured research pages, not automated headline feeds. We assess candidate developments against the underlying document, dates, wording and status before anything is added to the public record. Automated source intake is currently paused.</p>
           <p>Each tracker explains its scope, evidence approach, status labels and correction principles. Coverage is selective rather than exhaustive; where a primary source is unavailable or the procedural position is unclear, we do not present an unverified conclusion as fact.</p>
           <p><Link href="/trackers/ai-accountability">Read the AI accountability methodology</Link> · <Link href="/trackers/india-ai-policy">Read the India AI policy methodology</Link></p>
         </section>
         <div id="tracker-subscribe" className={styles.signupWrap}>
-          <SignupBox idPrefix="tracker-hub" heading="Follow the developments that matter" sub="Get PulseAI's daily AI brief, including important tracker developments, policy changes and corrections. Free, with confirmation by email." />
+          <SignupBox idPrefix="tracker-hub" heading="Get the PulseAI daily brief" sub="Subscribe to the existing PulseAI daily newsletter. Tracker developments may be covered in the brief; this form does not provide separate instant tracker alerts. Free, with email confirmation." />
         </div>
       </div>
     </SiteChrome>
