@@ -1,0 +1,71 @@
+name: Send monthly Pulse AI Editorial
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'posts/editorials/*.md'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pulseai-monthly-editorial-email
+  cancel-in-progress: false
+
+jobs:
+  send-editorial:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out published source
+        uses: actions/checkout@v4
+
+      - name: Find newly published editorial
+        id: editorial
+        shell: bash
+        run: |
+          set -euo pipefail
+          files=$(git diff-tree --no-commit-id --name-only -r "$GITHUB_SHA" -- 'posts/editorials/*.md')
+          count=$(printf '%s\n' "$files" | sed '/^$/d' | wc -l | tr -d ' ')
+          if [ "$count" -ne 1 ]; then
+            echo "Expected exactly one editorial markdown change; found $count. No email will be sent."
+            exit 1
+          fi
+          file=$(printf '%s\n' "$files" | sed -n '1p')
+          status=$(sed -n '/^---$/,/^---$/p' "$file" | grep -E '^status:' | head -n1 | sed -E 's/^status:[[:space:]]*["'"']?([^"'"']*)["'"']?.*/\1/')
+          if [ "$status" != "published" ]; then
+            echo "Editorial is not marked published. No email will be sent."
+            exit 0
+          fi
+          slug=$(basename "$file" .md)
+          echo "slug=$slug" >> "$GITHUB_OUTPUT"
+
+      - name: Wait for the canonical production page
+        if: steps.editorial.outputs.slug != ''
+        env:
+          SLUG: ${{ steps.editorial.outputs.slug }}
+        run: |
+          set -euo pipefail
+          url="https://www.pulseaibrief.com/editorial/$SLUG"
+          for attempt in $(seq 1 30); do
+            code=$(curl -L -sS -o /dev/null -w '%{http_code}' "$url" || true)
+            if [ "$code" = "200" ]; then exit 0; fi
+            sleep 20
+          done
+          echo "Production editorial page did not become available. No email sent."
+          exit 1
+
+      - name: Trigger protected editorial distribution
+        if: steps.editorial.outputs.slug != ''
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          SLUG: ${{ steps.editorial.outputs.slug }}
+        run: |
+          set -euo pipefail
+          test -n "$CRON_SECRET" || { echo "CRON_SECRET GitHub Actions secret is not configured."; exit 1; }
+          curl --fail-with-body --silent --show-error \
+            -X POST 'https://www.pulseaibrief.com/api/cron/send-editorial' \
+            -H "Authorization: Bearer $CRON_SECRET" \
+            -H 'Content-Type: application/json' \
+            --data "$(python3 -c 'import json,os; print(json.dumps({"slug":os.environ["SLUG"]}))')"
