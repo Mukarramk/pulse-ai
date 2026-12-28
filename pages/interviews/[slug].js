@@ -23,7 +23,7 @@ export default function InterviewArticle({ frontmatter, content }) {
   return (
     <SiteChrome active="/interviews">
       <Head>
-        <title>{frontmatter.title} — 7 Questions | PulseAI</title>
+        <title>{`${frontmatter.title} — 7 Questions | PulseAI`}</title>
         <meta name="description" content={description} />
         <meta property="og:type" content="article" />
         <meta property="og:title" content={frontmatter.title} />
