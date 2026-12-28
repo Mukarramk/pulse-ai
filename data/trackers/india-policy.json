@@ -25,6 +25,35 @@
           "detail": "MeitY issued the draft for stakeholder consultation."
         }
       ]
+    },
+    {
+      "id": "trai-responsible-ai-telecom-draft-guidelines-2026",
+      "title": "TRAI closes consultation on draft responsible-AI guidelines for telecom networks",
+      "authority": "Telecom Regulatory Authority of India (TRAI)",
+      "stage": "Consultation closed; stakeholder submissions published",
+      "status": "proposed",
+      "announcedAt": "2026-10-30",
+      "deadline": "2026-12-04",
+      "scope": "India",
+      "summary": "TRAI released draft guidelines proposing governance requirements for AI used in telecommunications networks and services. The draft would require applicable authorised entities to maintain board-approved internal AI policies, classify AI systems by risk, keep AI inventories, assess systems before deployment, record and report serious incidents, provide human oversight, and address supplier due diligence and consumer grievance handling. TRAI's consultation page now marks the process closed and lists stakeholder submissions.",
+      "whyItMatters": "Telecom networks support essential connectivity and services. If adopted, the proposed framework could give operators more explicit responsibilities for AI risk management, incident response, human oversight and supplier governance. The consultation's closure does not make the draft binding.",
+      "legalStatus": "Draft consultation only. TRAI's official page marks the consultation closed and lists submissions. This entry does not treat the draft as final guidelines or as an instrument currently in force.",
+      "sourceTitle": "TRAI: Draft Guidelines on Responsible Use of AI in Telecommunication Networks and Provision of Telecommunication Services",
+      "sourceUrl": "https://www.trai.gov.in/draft-guidelines-responsible-use-artificial-intelligence-ai-telecommunication-networks-and",
+      "sourceType": "primary",
+      "lastVerifiedAt": "2026-12-28",
+      "updates": [
+        {
+          "date": "2026-10-30",
+          "label": "Draft guidelines released",
+          "detail": "TRAI published the draft for stakeholder comments."
+        },
+        {
+          "date": "2026-12-04",
+          "label": "Consultation closed",
+          "detail": "The official consultation page lists the process as closed and publishes stakeholder submissions."
+        }
+      ]
     }
   ]
 }
