@@ -28,7 +28,7 @@ export default function IndiaPolicyTracker() {
           <h1 className={styles.title}>India AI Policy Tracker</h1>
           <p className={styles.lede}>{tracker.description}</p>
           <p className={styles.note}>A consultation paper is not a law. A proposal is not an enacted rule. Each entry carries its procedural stage and links to the underlying primary document.</p>
-          <a className={styles.subscribeCta} href="#tracker-subscribe">Subscribe to tracker updates ↓</a>
+          <a className={styles.subscribeCta} href="#tracker-subscribe">Get the PulseAI daily brief ↓</a>
         </header>
 
         <section className={styles.methodology} aria-labelledby="india-policy-scope">
@@ -56,7 +56,7 @@ export default function IndiaPolicyTracker() {
           emptyTitle="No verified policy records yet."
           emptyText="New records will appear after the underlying government documents, dates and legal status have been checked." />
         <div id="tracker-subscribe" className={styles.signupWrap}>
-          <SignupBox idPrefix="india-policy" heading="Stay informed as this tracker changes" sub="Receive PulseAI's daily AI brief and important updates on new records, status changes, policy deadlines and corrections. Free, with confirmation by email." />
+          <SignupBox idPrefix="india-policy" heading="Get the PulseAI daily brief" sub="Subscribe to the existing PulseAI daily newsletter. Tracker developments may be covered in the brief; this form does not provide separate instant tracker alerts. Free, with email confirmation." />
         </div>
       </div>
     </SiteChrome>
