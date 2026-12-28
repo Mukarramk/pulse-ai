@@ -11,16 +11,17 @@ export default function AccountabilityTracker() {
   return (
     <SiteChrome active="/trackers">
       <Head>
-        <title>AI Accountability Tracker: Investigations &amp; Enforcement — PulseAI</title>
-        <meta name="description" content="Follow documented AI accountability cases, investigations, regulatory actions, settlements and corrections. Each record links to primary evidence and states its procedural status." />
+        <title>AI Accountability Tracker: Cases &amp; Investigations | PulseAI</title>
+        <meta name="description" content="Follow documented AI accountability cases, investigations and regulatory actions. Each record links to primary evidence and states its procedural status." />
         <link rel="canonical" href={canonical} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={canonical} />
         <meta property="og:title" content="AI Accountability Tracker — PulseAI" />
         <meta property="og:description" content={tracker.description} />
-        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="AI Accountability Tracker — PulseAI" />
         <meta name="twitter:description" content={tracker.description} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({"@context":"https://schema.org","@type":"CollectionPage","name":"AI Accountability Tracker: Cases & Investigations | PulseAI","description":"Follow documented AI accountability cases, investigations and regulatory actions. Each record links to primary evidence and states its procedural status.","url":"https://www.pulseaibrief.com/trackers/ai-accountability","inLanguage":"en-IN","isPartOf":{"@type":"WebSite","name":"PulseAI","url":"https://www.pulseaibrief.com/"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.pulseaibrief.com/"},{"@type":"ListItem","position":2,"name":"Trackers","item":"https://www.pulseaibrief.com/trackers"},{"@type":"ListItem","position":3,"name":"AI Accountability Tracker","item":"https://www.pulseaibrief.com/trackers/ai-accountability"}]}}) }} />
       </Head>
       <div className={styles.page}>
         <header className={styles.intro}>
