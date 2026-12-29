@@ -6,6 +6,10 @@ module.exports = [
   // Extra supply for Money and Policy, which the feeds above rarely cover daily.
   { title: "TechCrunch AI",     url: "https://techcrunch.com/category/artificial-intelligence/feed/" },
   { title: "TechCrunch Venture", url: "https://techcrunch.com/category/venture/feed/", fundingFeed: true },
+  // Funding sources that accept requests from Vercel (TechCrunch answers 403). Money only.
+  { title: "Entrackr",          url: "https://entrackr.com/rss", fundingFeed: true, onlyCategory: "Money" },
+  { title: "Crunchbase News",   url: "https://news.crunchbase.com/feed/", fundingFeed: true, onlyCategory: "Money" },
+  { title: "EU-Startups",       url: "https://www.eu-startups.com/feed/", fundingFeed: true, onlyCategory: "Money" },
   { title: "Ars Technica Policy", url: "https://feeds.arstechnica.com/arstechnica/tech-policy" },
   { title: "The Verge Policy",  url: "https://www.theverge.com/rss/policy/index.xml" }
 ]
