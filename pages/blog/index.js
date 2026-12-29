@@ -42,13 +42,6 @@ export default function BlogIndex({ posts }) {
           <Link href="/guest-post" className="page-button">Explore Guest Post</Link>
         </section>
       )}
-      <section className="editorial-intro" style={{ marginTop: '42px' }}>
-        <div>
-          <h2>Have a perspective to share?</h2>
-          <p>PulseAI also welcomes considered submissions from external writers. Guest contributions are reviewed separately and are not part of the PulseAI staff blog.</p>
-          <Link href="/guest-post" className="read-more">Guest Post guidelines →</Link>
-        </div>
-      </section>
     </SiteChrome>
   )
 }
