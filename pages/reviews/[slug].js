@@ -21,7 +21,6 @@ export default function ReviewPage({ frontmatter, content, related }) {
         <meta property="og:type" content="article" />
         <meta property="og:title" content={frontmatter.seoTitle || frontmatter.title} />
         <meta property="og:description" content={frontmatter.seoDescription || frontmatter.excerpt || 'An independent technology review from PulseAI.'} />
-        <meta property="og:url" content={`${SITE_URL}/reviews/${frontmatter.slug}`} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={frontmatter.seoTitle || frontmatter.title} />
         <meta name="twitter:description" content={frontmatter.seoDescription || frontmatter.excerpt || 'An independent technology review from PulseAI.'} />
