@@ -1,6 +1,7 @@
 import { cleanImageUrl, responsiveImage } from '../../lib/images'
 import Head from 'next/head'
 import Link from 'next/link'
+import { TOPIC_BY_CATEGORY, TOPIC_NAMES } from '../../lib/topics'
 import { getServerSupabase } from '../../lib/supabase'
 import { storyParagraphs } from '../../lib/format'
 import { isArticleId } from '../../lib/article-id'
@@ -54,6 +55,11 @@ export default function ArticlePage({ article }) {
         <div className="article-page-back"><Link href="/daily" className="back-link">← Back to Daily Pulse</Link></div>
         <article className="article-shell">
           <div className="category-badge" style={{ marginBottom: '16px' }}>{article.category}</div>
+          {TOPIC_BY_CATEGORY[article.category] ? (
+            <p className="meta" style={{ marginBottom: '16px' }}>
+              <Link href={`/topics/${TOPIC_BY_CATEGORY[article.category]}`} className="read-more">More on {TOPIC_NAMES[TOPIC_BY_CATEGORY[article.category]]} →</Link>
+            </p>
+          ) : null}
           <h1 className="article-title">{article.title}</h1>
           <p className="meta" style={{ fontSize: '14px', marginBottom: '28px', color: 'var(--muted)' }}>
             PulseAI News · {article.dateLabel}{article.source ? ' · Source: ' + article.source : ''}

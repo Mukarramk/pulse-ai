@@ -6,13 +6,15 @@ import path from 'path'
 import matter from 'gray-matter'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
+import { RelatedReads } from '../../components/ShareAndRelated'
+import { getRelated } from '../../lib/related'
 import SignupBox from '../../components/SignupBox'
 import SiteChrome from '../../components/SiteChrome'
 import { getPremiumSession } from '../../lib/session'
 import { formatDate, readingMinutes, outline } from '../../lib/format'
 import { SITE_URL } from '../../lib/site'
 
-export default function DeepDive({ frontmatter, content, isPremium, minutes, headings, slug, related }) {
+export default function DeepDive({ frontmatter, content, isPremium, minutes, headings, slug, related, keepReading }) {
   const seoTitle = frontmatter.seoTitle || `${frontmatter.title} — PulseAI`
   const seoDescription = frontmatter.seoDescription || frontmatter.excerpt || 'An in-depth PulseAI analysis.'
   const canonicalUrl = `${SITE_URL}/deep-dives/${slug}`
@@ -150,6 +152,7 @@ export default function DeepDive({ frontmatter, content, isPremium, minutes, hea
             </ul>
           </aside>
         )}
+        <RelatedReads items={keepReading} />
       </article>
     </SiteChrome>
   )
@@ -184,6 +187,7 @@ export async function getServerSideProps({ params, req, res }) {
       isPremium,
       slug: params.slug,
       related: JSON.parse(JSON.stringify(related)),
+      keepReading: getRelated(`/deep-dives/${params.slug}`, 3, related.map(r => `/deep-dives/${r.slug}`)),
       minutes: readingMinutes(content),
       // Section titles only, never body text, so non-members see what the piece covers.
       headings: isPremium ? [] : outline(content),
