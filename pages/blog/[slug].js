@@ -38,7 +38,7 @@ export default function BlogPost({ frontmatter, content, slug, related }) {
         <meta property="og:title" content={seoTitle} />
         <meta property="og:description" content={seoDescription} />
         {imageUrl ? <meta property="og:image" content={imageUrl} /> : null}
-        {imageUrl ? <meta property="og:image:alt" content={frontmatter.imageAlt || `Editorial image accompanying: ${frontmatter.title}`} /> : null}
+        {imageUrl ? <meta property="og:image:alt" content={frontmatter.imageAlt || `Story thumbnail for: ${frontmatter.title}`} /> : null}
         <meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} />
         <meta name="twitter:title" content={seoTitle} />
         <meta name="twitter:description" content={seoDescription} />
@@ -57,7 +57,7 @@ export default function BlogPost({ frontmatter, content, slug, related }) {
           <figure style={{ margin: '28px 0 32px' }}>
             <img
               src={frontmatter.image}
-              alt={frontmatter.imageAlt || `Editorial image accompanying: ${frontmatter.title}`}
+              alt={frontmatter.imageAlt || `Story thumbnail for: ${frontmatter.title}`}
               width="1344"
               height="756"
               fetchPriority="high"
