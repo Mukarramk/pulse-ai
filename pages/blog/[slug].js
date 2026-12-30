@@ -34,11 +34,9 @@ export default function BlogPost({ frontmatter, content, slug, related }) {
       <Head>
         <title>{seoTitle}</title>
         <meta name="description" content={seoDescription} />
-        <link rel="canonical" href={canonicalUrl} />
         <meta property="og:type" content="article" />
         <meta property="og:title" content={seoTitle} />
         <meta property="og:description" content={seoDescription} />
-        <meta property="og:url" content={canonicalUrl} />
         {imageUrl ? <meta property="og:image" content={imageUrl} /> : null}
         {imageUrl ? <meta property="og:image:alt" content={frontmatter.imageAlt || `Editorial image accompanying: ${frontmatter.title}`} /> : null}
         <meta name="twitter:card" content={imageUrl ? 'summary_large_image' : 'summary'} />
