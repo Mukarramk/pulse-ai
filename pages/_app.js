@@ -20,7 +20,7 @@ export default function App({ Component, pageProps }) {
   const router = useRouter()
   const canonicalPath = (router.asPath.split('?')[0].split('#')[0] || '/').replace(/\/+$/, '') || '/'
   const canonical = SITE_URL + canonicalPath
-  const isDeepDiveArticle = router.pathname === '/deep-dives/[slug]'
+  const isArticlePage = ['/deep-dives/[slug]', '/blog/[slug]', '/editorial/[slug]'].includes(router.pathname)
 
   // Analytics and third-party ad scripts load only after the visitor accepts. null = not decided yet.
   const [consent, setConsent] = useState(null)
@@ -50,13 +50,13 @@ export default function App({ Component, pageProps }) {
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <meta property="og:url" content={canonical} />
         <meta property="og:site_name" content="PulseAI" />
-        {!isDeepDiveArticle ? <meta property="og:type" content="website" /> : null}
+        {!isArticlePage ? <meta property="og:type" content="website" /> : null}
         <meta property="og:locale" content="en_IN" />
-        {!isDeepDiveArticle ? <meta property="og:image" content={`${SITE_URL}/og.png`} /> : null}
-        {!isDeepDiveArticle ? <meta property="og:image:width" content="1200" /> : null}
-        {!isDeepDiveArticle ? <meta property="og:image:height" content="630" /> : null}
+        {!isArticlePage ? <meta property="og:image" content={`${SITE_URL}/og.png`} /> : null}
+        {!isArticlePage ? <meta property="og:image:width" content="1200" /> : null}
+        {!isArticlePage ? <meta property="og:image:height" content="630" /> : null}
         <meta name="twitter:card" content="summary_large_image" />
-        {!isDeepDiveArticle ? <meta name="twitter:image" content={`${SITE_URL}/og.png`} /> : null}
+        {!isArticlePage ? <meta name="twitter:image" content={`${SITE_URL}/og.png`} /> : null}
 
         {metaTags && Object.entries(metaTags).map(([property, content]) =>
           content ? <meta key={property} property={property} content={content} /> : null
