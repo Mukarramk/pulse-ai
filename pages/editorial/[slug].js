@@ -30,10 +30,8 @@ export default function EditorialArticle({ frontmatter, content, slug, previous,
         <meta property="og:type" content="article" />
         <meta property="og:title" content={frontmatter.title} />
         {frontmatter.excerpt ? <meta property="og:description" content={frontmatter.excerpt} /> : null}
-        <meta property="og:url" content={canonical} />
         <meta property="article:published_time" content={frontmatter.date} />
         <meta property="article:author" content="Vanita Ghumnani" />
-        <link rel="canonical" href={canonical} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       </Head>
       <article className="editorial-article-shell">

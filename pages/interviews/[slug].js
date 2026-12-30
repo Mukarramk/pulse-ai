@@ -28,7 +28,6 @@ export default function InterviewArticle({ frontmatter, content }) {
         <meta property="og:type" content="article" />
         <meta property="og:title" content={frontmatter.title} />
         <meta property="og:description" content={description} />
-        <link rel="canonical" href={`https://www.pulseaibrief.com/interviews/${frontmatter.slug}`} />
         {frontmatter.image ? <meta property="og:image" content={frontmatter.image} /> : null}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />
       </Head>

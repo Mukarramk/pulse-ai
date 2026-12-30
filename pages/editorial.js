@@ -6,8 +6,6 @@ import matter from 'gray-matter'
 import SiteChrome from '../components/SiteChrome'
 import { formatDate } from '../lib/format'
 
-const EDITORIAL_URL = 'https://www.pulseaibrief.com/editorial'
-
 export default function Editorial({ editions }) {
   const featured = editions[0]
   const archive = editions
@@ -18,11 +16,9 @@ export default function Editorial({ editions }) {
         <title>Editorial Letters on AI & Technology — PulseAI Brief</title>
         <meta name="description" content="Thoughtful monthly editorial letters from PulseAI Brief. Independent perspective, clear reasoning and accountability on the developments shaping AI and technology." />
         <meta name="keywords" content="AI editorial, artificial intelligence analysis, technology editorial, AI news perspective, PulseAI Brief" />
-        <link rel="canonical" href={EDITORIAL_URL} />
         <meta property="og:type" content="website" />
         <meta property="og:title" content="Editorial Letters on AI & Technology — PulseAI Brief" />
         <meta property="og:description" content="Thoughtful monthly editorial letters from PulseAI Brief. Independent perspective, clear reasoning and accountability." />
-        <meta property="og:url" content={EDITORIAL_URL} />
       </Head>
 
       <section className="editorial-masthead">

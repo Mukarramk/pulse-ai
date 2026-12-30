@@ -2,19 +2,24 @@ import '../styles/globals.css'
 import Head from 'next/head'
 import Script from 'next/script'
 import { GoogleAnalytics } from '@next/third-parties/google'
+import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google'
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/router'
 import ConsentBanner from '../components/ConsentBanner'
 import { MemberProvider } from '../components/MemberContext'
 import { SITE_URL } from '../lib/site'
 
+const inter = Inter({ subsets: ['latin'], display: 'swap' })
+const jetBrainsMono = JetBrains_Mono({ subsets: ['latin'], display: 'swap', variable: '--font-mono' })
+const plusJakarta = Plus_Jakarta_Sans({ subsets: ['latin'], display: 'swap', variable: '--font-display' })
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID || 'G-58SE3HP4CP'
 const ADSENSE_CLIENT = process.env.NEXT_PUBLIC_ADSENSE_CLIENT
 
 export default function App({ Component, pageProps }) {
   const { metaTags, ...rest } = pageProps
   const router = useRouter()
-  const canonical = SITE_URL + (router.asPath.split('?')[0].split('#')[0] || '/')
+  const canonicalPath = (router.asPath.split('?')[0].split('#')[0] || '/').replace(/\/+$/, '') || '/'
+  const canonical = SITE_URL + canonicalPath
   const isDeepDiveArticle = router.pathname === '/deep-dives/[slug]'
 
   // Analytics and third-party ad scripts load only after the visitor accepts. null = not decided yet.
@@ -33,6 +38,7 @@ export default function App({ Component, pageProps }) {
   }
 
   return (
+    <div className={`${inter.className} ${jetBrainsMono.variable} ${plusJakarta.variable}`}>
     <MemberProvider consent={consent}>
       <Head>
         <meta charSet="utf-8" />
@@ -42,9 +48,7 @@ export default function App({ Component, pageProps }) {
         <meta name="theme-color" content="#2563eb" />
         <meta name="google-site-verification" content="wJGArdQFFxsvl_09GnEoAe-lIy6qLGGIXOgKmbovjYI" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+        <meta property="og:url" content={canonical} />
         <meta property="og:site_name" content="PulseAI" />
         {!isDeepDiveArticle ? <meta property="og:type" content="website" /> : null}
         <meta property="og:locale" content="en_IN" />
@@ -62,5 +66,6 @@ export default function App({ Component, pageProps }) {
       {consent === 'granted' && <GoogleAnalytics gaId={GA_ID} />}
       {consentReady && consent === null && <ConsentBanner onChoose={chooseConsent} />}
     </MemberProvider>
+    </div>
   )
 }

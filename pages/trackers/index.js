@@ -6,15 +6,12 @@ import accountability from '../../data/trackers/accountability.json'
 import policy from '../../data/trackers/india-policy.json'
 import styles from '../../styles/trackers.module.css'
 
-const canonical = 'https://www.pulseaibrief.com/trackers'
-
 export default function TrackersIndex() {
   return (
     <SiteChrome active="/trackers">
       <Head>
         <title>AI Accountability &amp; India AI Policy Trackers | PulseAI</title>
         <meta name="description" content="Explore PulseAI's AI accountability and India AI policy trackers, with verified developments, official sources and clear regulatory status." />
-        <meta property="og:url" content={canonical} />
         <meta property="og:title" content="AI Accountability &amp; India Policy Trackers — PulseAI" />
         <meta property="og:description" content="Source-led records of AI accountability developments and India's evolving AI policy landscape." />
         <meta name="twitter:card" content="summary_large_image" />

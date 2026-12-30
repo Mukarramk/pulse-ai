@@ -29,7 +29,6 @@ export default function InterviewsIndex({ interviews }) {
         <meta property="og:type" content="website" />
         <meta property="og:title" content="7 Questions — PulseAI" />
         <meta property="og:description" content="Seven questions. Distinct perspectives. Conversations shaping what comes next in AI." />
-        <link rel="canonical" href="https://www.pulseaibrief.com/interviews" />
       </Head>
       <section className="page-hero interview-hero">
         <p className="eyebrow">A PulseAI original interview series</p>

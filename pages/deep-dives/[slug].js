@@ -59,11 +59,9 @@ export default function DeepDive({ frontmatter, content, isPremium, minutes, hea
         <meta name="description" content={seoDescription} />
         <meta name="robots" content="index,follow,max-image-preview:large" />
         {keywords ? <meta name="keywords" content={keywords} /> : null}
-        <link rel="canonical" href={canonicalUrl} />
         <meta property="og:title" content={seoTitle} />
         <meta property="og:description" content={seoDescription} />
         <meta property="og:type" content="article" />
-        <meta property="og:url" content={canonicalUrl} />
         <meta property="og:image" content={imageUrl} />
         <meta property="og:image:alt" content={imageAlt} />
         <meta property="og:image:width" content="1200" />
@@ -97,6 +95,8 @@ export default function DeepDive({ frontmatter, content, isPremium, minutes, hea
             <img
               src={imageUrl}
               alt={frontmatter.imageAlt || `Featured image for ${frontmatter.title}`}
+              width={Number.isFinite(Number(frontmatter.imageWidth)) && Number(frontmatter.imageWidth) > 0 ? Number(frontmatter.imageWidth) : undefined}
+              height={Number.isFinite(Number(frontmatter.imageHeight)) && Number(frontmatter.imageHeight) > 0 ? Number(frontmatter.imageHeight) : undefined}
               loading="eager"
               decoding="async"
               fetchPriority="high"

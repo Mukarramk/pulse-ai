@@ -5,15 +5,12 @@ import TrackerExplorer from '../../components/TrackerExplorer'
 import tracker from '../../data/trackers/india-policy.json'
 import styles from '../../styles/trackers.module.css'
 
-const canonical = 'https://www.pulseaibrief.com/trackers/india-ai-policy'
-
 export default function IndiaPolicyTracker() {
   return (
     <SiteChrome active="/trackers">
       <Head>
         <title>India AI Policy Tracker: Rules &amp; Updates | PulseAI</title>
         <meta name="description" content="Track India's AI policy consultations, proposals, rules and official decisions. See what is proposed, in force or still under discussion." />
-        <meta property="og:url" content={canonical} />
         <meta property="og:title" content="India AI Policy Tracker — PulseAI" />
         <meta property="og:description" content={tracker.description} />
         <meta name="twitter:card" content="summary_large_image" />
