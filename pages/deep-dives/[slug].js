@@ -95,6 +95,8 @@ export default function DeepDive({ frontmatter, content, isPremium, minutes, hea
             <img
               src={imageUrl}
               alt={frontmatter.imageAlt || `Featured image for ${frontmatter.title}`}
+              width={Number.isFinite(Number(frontmatter.imageWidth)) && Number(frontmatter.imageWidth) > 0 ? Number(frontmatter.imageWidth) : undefined}
+              height={Number.isFinite(Number(frontmatter.imageHeight)) && Number(frontmatter.imageHeight) > 0 ? Number(frontmatter.imageHeight) : undefined}
               loading="eager"
               decoding="async"
               fetchPriority="high"
