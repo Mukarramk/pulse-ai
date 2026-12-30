@@ -1,3 +1,4 @@
+import { webpCopy } from '../lib/images'
 import Head from 'next/head'
 import Link from 'next/link'
 import fs from 'fs'
@@ -63,7 +64,10 @@ export default function Editorial({ editions }) {
 
       <section className="editorial-editor-profile" aria-labelledby="editor-in-chief-heading">
         <div className="editorial-portrait-wrap">
-          <img src="/vanita-ghumnani-editor-in-chief.jpeg" alt="Vanita Ghumnani, Editor-in-Chief of PulseAI Brief" width="1080" height="1267" loading="lazy" decoding="async" />
+          <picture>
+            {webpCopy('/vanita-ghumnani-editor-in-chief.jpeg') ? <source srcSet={webpCopy('/vanita-ghumnani-editor-in-chief.jpeg')} type="image/webp" /> : null}
+            <img src="/vanita-ghumnani-editor-in-chief.jpeg" alt="Vanita Ghumnani, Editor-in-Chief of PulseAI Brief" width="1080" height="1267" loading="lazy" decoding="async" />
+          </picture>
         </div>
         <div className="editorial-editor-copy">
           <p className="editorial-kicker">A note from the editor</p>

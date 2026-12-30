@@ -1,9 +1,11 @@
+import { webpCopy } from '../../lib/images'
 import Head from 'next/head'
 import Link from 'next/link'
 import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
 import ReactMarkdown from 'react-markdown'
+import remarkGfm from 'remark-gfm'
 import SignupBox from '../../components/SignupBox'
 import SiteChrome from '../../components/SiteChrome'
 import { getPremiumSession } from '../../lib/session'
@@ -92,26 +94,29 @@ export default function DeepDive({ frontmatter, content, isPremium, minutes, hea
         {frontmatter.excerpt ? <p className="page-lede">{frontmatter.excerpt}</p> : null}
         {frontmatter.image ? (
           <figure style={{ margin: '28px 0' }}>
-            <img
-              src={imageUrl}
-              alt={frontmatter.imageAlt || `Featured image for ${frontmatter.title}`}
-              width={Number.isFinite(Number(frontmatter.imageWidth)) && Number(frontmatter.imageWidth) > 0 ? Number(frontmatter.imageWidth) : undefined}
-              height={Number.isFinite(Number(frontmatter.imageHeight)) && Number(frontmatter.imageHeight) > 0 ? Number(frontmatter.imageHeight) : undefined}
-              loading="eager"
-              decoding="async"
-              fetchPriority="high"
-              style={{ display: 'block', width: '100%', height: 'auto', borderRadius: '8px' }}
-            />
+            <picture>
+              {webpCopy(frontmatter.image) ? <source srcSet={webpCopy(frontmatter.image)} type="image/webp" /> : null}
+              <img
+                src={imageUrl}
+                alt={frontmatter.imageAlt || `Featured image for ${frontmatter.title}`}
+                width={Number.isFinite(Number(frontmatter.imageWidth)) && Number(frontmatter.imageWidth) > 0 ? Number(frontmatter.imageWidth) : undefined}
+                height={Number.isFinite(Number(frontmatter.imageHeight)) && Number(frontmatter.imageHeight) > 0 ? Number(frontmatter.imageHeight) : undefined}
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
+                style={{ display: 'block', width: '100%', height: 'auto', borderRadius: '8px' }}
+              />
+            </picture>
             {frontmatter.imageCaption ? <figcaption className="meta" style={{ marginTop: '8px' }}>{frontmatter.imageCaption}</figcaption> : null}
           </figure>
         ) : null}
         {isPremium ? (
-          <div className="article-body"><ReactMarkdown>{content}</ReactMarkdown></div>
+          <div className="article-body"><ReactMarkdown remarkPlugins={[remarkGfm]}>{content}</ReactMarkdown></div>
         ) : (
           <section className="deep-dive-gate" aria-labelledby="member-heading">
             {frontmatter.publicSummary ? (
               <div className="article-public-summary">
-                <ReactMarkdown>{frontmatter.publicSummary}</ReactMarkdown>
+                <ReactMarkdown remarkPlugins={[remarkGfm]}>{frontmatter.publicSummary}</ReactMarkdown>
               </div>
             ) : null}
             {headings.length > 0 && (

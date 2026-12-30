@@ -1661,6 +1661,7 @@ a.page-button:hover {
 .editorial-featured-empty { display:block; }
 .editorial-editor-profile { display:grid; grid-template-columns:minmax(210px,300px) minmax(0,1fr); gap:clamp(28px,5vw,64px); align-items:center; margin:0 0 72px; padding:34px 0; border-top:1px solid #ded8cc; border-bottom:1px solid #ded8cc; }
 .editorial-portrait-wrap { width:min(100%,270px); aspect-ratio:4/5; overflow:hidden; justify-self:center; border:7px solid #f1eee7; border-radius:50%; box-shadow:0 0 0 1px #d8cfbf; background:#e8e2d8; }
+picture { display:contents; }
 .editorial-portrait-wrap img { display:block; width:100%; height:100%; object-fit:cover; object-position:center 35%; }
 .editorial-editor-copy h2 { margin:0 0 6px; color:#292923; font-family:Georgia,'Times New Roman',serif; font-size:clamp(30px,4vw,42px); font-weight:400; letter-spacing:-.035em; }
 .editorial-editor-role { margin:0 0 17px !important; color:#91784e !important; font-size:11px !important; font-weight:800; letter-spacing:.13em; text-transform:uppercase; }
