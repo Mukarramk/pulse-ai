@@ -210,7 +210,7 @@ export default function Home({ articles, pulse, deepDives = [] }) {
         <div className="broadsheet-cover">
           {articles[0] ? (
             <>
-              {articles[0].imageUrl && <img src={articles[0].imageUrl} alt={`Editorial image accompanying: ${articles[0].title}`} width="1200" height="675" className="broadsheet-cover-img" loading="eager" decoding="async" fetchPriority="high" />}
+              {articles[0].imageUrl && <img src={articles[0].imageUrl} alt={`Story thumbnail for: ${articles[0].title}`} width="1200" height="675" className="broadsheet-cover-img" loading="eager" decoding="async" fetchPriority="high" />}
               <span className="broadsheet-cover-kicker">Latest story &bull; {articles[0].category}</span>
               <h2 className="broadsheet-cover-title"><Link href={`/article/${articles[0].id}`}>{articles[0].title}</Link></h2>
               {articles[0].snippet && articles[0].snippet.trim().toLowerCase() !== articles[0].title.trim().toLowerCase() && (
@@ -261,7 +261,7 @@ export default function Home({ articles, pulse, deepDives = [] }) {
                     <div className="pulse-card" key={cat}>
                       {item.imageUrl && (
                         <div className="card-image-wrapper">
-                          <img src={item.imageUrl} alt={`Editorial image accompanying: ${item.articleTitle}`} width="640" height="360" loading="lazy" decoding="async" className="card-image" />
+                          <img src={item.imageUrl} alt={`Story thumbnail for: ${item.articleTitle}`} width="640" height="360" loading="lazy" decoding="async" className="card-image" />
                         </div>
                       )}
                       <div className="pulse-card-header"><div className="category-badge">{cat}</div></div>
@@ -310,7 +310,7 @@ export default function Home({ articles, pulse, deepDives = [] }) {
                       <article className="card">
                       {a.imageUrl && (
                         <div className="card-image-wrapper">
-                          <img src={a.imageUrl} alt={`Editorial image accompanying: ${a.title}`} width="640" height="360" loading="lazy" decoding="async" className="card-image" />
+                          <img src={a.imageUrl} alt={`Story thumbnail for: ${a.title}`} width="640" height="360" loading="lazy" decoding="async" className="card-image" />
                         </div>
                       )}
                       <div className="category-badge">{a.category}</div>
