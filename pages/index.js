@@ -158,7 +158,6 @@ export default function Home({ articles, pulse, deepDives = [] }) {
         <meta name="description" content="PulseAI curates the most important AI and tech stories every day, so busy professionals can stay informed in 5 minutes." />
         <meta property="og:title" content="PulseAI — AI & Tech for Busy Professionals" />
         <meta property="og:description" content="The most important AI and tech stories for engineers, product managers and founders — in 5 minutes." />
-        <meta property="og:url" content={SITE_URL} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
           '@context': 'https://schema.org',
           '@graph': [
