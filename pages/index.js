@@ -158,9 +158,7 @@ export default function Home({ articles, pulse, deepDives = [] }) {
         <meta name="description" content="PulseAI curates the most important AI and tech stories every day, so busy professionals can stay informed in 5 minutes." />
         <meta property="og:title" content="PulseAI — AI & Tech for Busy Professionals" />
         <meta property="og:description" content="The most important AI and tech stories for engineers, product managers and founders — in 5 minutes." />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+        <meta property="og:url" content={SITE_URL} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
           '@context': 'https://schema.org',
           '@graph': [
@@ -213,7 +211,7 @@ export default function Home({ articles, pulse, deepDives = [] }) {
         <div className="broadsheet-cover">
           {articles[0] ? (
             <>
-              {articles[0].imageUrl && <img src={articles[0].imageUrl} alt="" className="broadsheet-cover-img" />}
+              {articles[0].imageUrl && <img src={articles[0].imageUrl} alt={`Editorial image accompanying: ${articles[0].title}`} className="broadsheet-cover-img" loading="eager" decoding="async" fetchPriority="high" />}
               <span className="broadsheet-cover-kicker">Latest story &bull; {articles[0].category}</span>
               <h2 className="broadsheet-cover-title"><Link href={`/article/${articles[0].id}`}>{articles[0].title}</Link></h2>
               {articles[0].snippet && articles[0].snippet.trim().toLowerCase() !== articles[0].title.trim().toLowerCase() && (
@@ -264,7 +262,7 @@ export default function Home({ articles, pulse, deepDives = [] }) {
                     <div className="pulse-card" key={cat}>
                       {item.imageUrl && (
                         <div className="card-image-wrapper">
-                          <img src={item.imageUrl} alt="" loading="lazy" className="card-image" />
+                          <img src={item.imageUrl} alt={`Editorial image accompanying: ${item.articleTitle}`} loading="lazy" decoding="async" className="card-image" />
                         </div>
                       )}
                       <div className="pulse-card-header"><div className="category-badge">{cat}</div></div>
@@ -313,7 +311,7 @@ export default function Home({ articles, pulse, deepDives = [] }) {
                       <article className="card">
                       {a.imageUrl && (
                         <div className="card-image-wrapper">
-                          <img src={a.imageUrl} alt="" loading="lazy" className="card-image" />
+                          <img src={a.imageUrl} alt={`Editorial image accompanying: ${a.title}`} loading="lazy" decoding="async" className="card-image" />
                         </div>
                       )}
                       <div className="category-badge">{a.category}</div>
