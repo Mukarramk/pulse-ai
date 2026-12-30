@@ -13,7 +13,6 @@ import { formatDate } from '../../lib/format'
 export default function BlogPost({ frontmatter, content, slug, related }) {
   const seoTitle = frontmatter.seoTitle || `${frontmatter.title} — PulseAI Blog`
   const seoDescription = frontmatter.seoDescription || frontmatter.excerpt || 'An original article published on the PulseAI Blog.'
-  const canonicalUrl = `https://www.pulseaibrief.com/blog/${slug}`
   const imageUrl = frontmatter.image ? `https://www.pulseaibrief.com${frontmatter.image}` : null
   const articleSchema = {
     '@context': 'https://schema.org',
