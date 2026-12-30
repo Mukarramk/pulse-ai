@@ -13,7 +13,6 @@ export default function IndiaPolicyTracker() {
       <Head>
         <title>India AI Policy Tracker: Rules &amp; Updates | PulseAI</title>
         <meta name="description" content="Track India's AI policy consultations, proposals, rules and official decisions. See what is proposed, in force or still under discussion." />
-        <meta property="og:url" content={canonical} />
         <meta property="og:title" content="India AI Policy Tracker — PulseAI" />
         <meta property="og:description" content={tracker.description} />
         <meta name="twitter:card" content="summary_large_image" />
