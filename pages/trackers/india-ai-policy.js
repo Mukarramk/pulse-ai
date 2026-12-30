@@ -5,8 +5,6 @@ import TrackerExplorer from '../../components/TrackerExplorer'
 import tracker from '../../data/trackers/india-policy.json'
 import styles from '../../styles/trackers.module.css'
 
-const canonical = 'https://www.pulseaibrief.com/trackers/india-ai-policy'
-
 export default function IndiaPolicyTracker() {
   return (
     <SiteChrome active="/trackers">
