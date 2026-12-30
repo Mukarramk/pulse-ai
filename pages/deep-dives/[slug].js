@@ -5,6 +5,7 @@ import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
 import ReactMarkdown from 'react-markdown'
+import remarkGfm from 'remark-gfm'
 import SignupBox from '../../components/SignupBox'
 import SiteChrome from '../../components/SiteChrome'
 import { getPremiumSession } from '../../lib/session'
@@ -110,12 +111,12 @@ export default function DeepDive({ frontmatter, content, isPremium, minutes, hea
           </figure>
         ) : null}
         {isPremium ? (
-          <div className="article-body"><ReactMarkdown>{content}</ReactMarkdown></div>
+          <div className="article-body"><ReactMarkdown remarkPlugins={[remarkGfm]}>{content}</ReactMarkdown></div>
         ) : (
           <section className="deep-dive-gate" aria-labelledby="member-heading">
             {frontmatter.publicSummary ? (
               <div className="article-public-summary">
-                <ReactMarkdown>{frontmatter.publicSummary}</ReactMarkdown>
+                <ReactMarkdown remarkPlugins={[remarkGfm]}>{frontmatter.publicSummary}</ReactMarkdown>
               </div>
             ) : null}
             {headings.length > 0 && (

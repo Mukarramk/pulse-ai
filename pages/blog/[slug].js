@@ -5,6 +5,7 @@ import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
 import ReactMarkdown from 'react-markdown'
+import remarkGfm from 'remark-gfm'
 import { ShareBar, RelatedReads } from '../../components/ShareAndRelated'
 import { getRelated } from '../../lib/related'
 import SignupBox from '../../components/SignupBox'
@@ -70,7 +71,7 @@ export default function BlogPost({ frontmatter, content, slug, related }) {
             {frontmatter.imageCaption ? <figcaption className="meta" style={{ marginTop: '10px' }}>{frontmatter.imageCaption}</figcaption> : null}
           </figure>
         ) : null}
-        <div className="article-body"><ReactMarkdown>{content}</ReactMarkdown></div>
+        <div className="article-body"><ReactMarkdown remarkPlugins={[remarkGfm]}>{content}</ReactMarkdown></div>
         <ShareBar url={canonicalUrl} title={frontmatter.title} />
         <SignupBox idPrefix="blog" />
         <RelatedReads items={related} />
