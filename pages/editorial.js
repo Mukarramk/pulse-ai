@@ -16,7 +16,6 @@ export default function Editorial({ editions }) {
         <title>Editorial Letters on AI & Technology — PulseAI Brief</title>
         <meta name="description" content="Thoughtful monthly editorial letters from PulseAI Brief. Independent perspective, clear reasoning and accountability on the developments shaping AI and technology." />
         <meta name="keywords" content="AI editorial, artificial intelligence analysis, technology editorial, AI news perspective, PulseAI Brief" />
-        <meta property="og:type" content="website" />
         <meta property="og:title" content="Editorial Letters on AI & Technology — PulseAI Brief" />
         <meta property="og:description" content="Thoughtful monthly editorial letters from PulseAI Brief. Independent perspective, clear reasoning and accountability." />
       </Head>
