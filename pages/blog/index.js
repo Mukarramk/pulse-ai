@@ -5,8 +5,15 @@ import path from 'path'
 import matter from 'gray-matter'
 import SiteChrome from '../../components/SiteChrome'
 import { formatDate } from '../../lib/format'
+import { buildCollectionSchema, serializeJsonLd } from '../../lib/collection-schema'
 
 export default function BlogIndex({ posts }) {
+  const collectionSchema = buildCollectionSchema({
+    name: 'PulseAI Blog',
+    description: 'Original articles, explainers and practical analysis from the PulseAI editorial team.',
+    path: '/blog',
+    items: posts.map(post => ({ name: post.title, url: `https://www.pulseaibrief.com/blog/${post.slug}` })),
+  })
   return (
     <SiteChrome active="/blog">
       <Head>
@@ -14,6 +21,7 @@ export default function BlogIndex({ posts }) {
         <meta name="description" content="Original articles, explainers and practical analysis from the PulseAI editorial team." />
         <meta property="og:title" content="Blog — PulseAI" />
         <meta property="og:description" content="Original articles, explainers and practical analysis from the PulseAI editorial team." />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(collectionSchema) }} />
       </Head>
       <section className="page-hero">
         <p className="eyebrow">The PulseAI blog</p>
