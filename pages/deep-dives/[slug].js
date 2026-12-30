@@ -13,6 +13,7 @@ import { SITE_URL } from '../../lib/site'
 export default function DeepDive({ frontmatter, content, isPremium, minutes, headings, slug, related }) {
   const seoTitle = frontmatter.seoTitle || `${frontmatter.title} — PulseAI`
   const seoDescription = frontmatter.seoDescription || frontmatter.excerpt || 'An in-depth PulseAI analysis.'
+  const canonicalUrl = `${SITE_URL}/deep-dives/${slug}`
   const imageUrl = frontmatter.image
     ? (/^https?:\/\//i.test(frontmatter.image)
       ? frontmatter.image
