@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1344" height="756" viewBox="0 0 1344 756" role="img" aria-labelledby="title desc">
+  <title id="title">Securing AI development infrastructure</title>
+  <desc id="desc">An abstract cloud infrastructure diagram with protected code pathways and a central shield.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#111b25"/><stop offset="1" stop-color="#203744"/></linearGradient>
+    <linearGradient id="shield" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8c98c"/><stop offset="1" stop-color="#a9c9c1"/></linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#c5d7d5" stroke-opacity=".08" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="1344" height="756" fill="url(#bg)"/><rect width="1344" height="756" fill="url(#grid)"/>
+  <g fill="none" stroke="#a9c9c1" stroke-opacity=".45" stroke-width="3">
+    <path d="M160 220H420Q470 220 470 270V318H570M1184 220H924Q874 220 874 270V318H774M160 536H420Q470 536 470 486V438H570M1184 536H924Q874 536 874 486V438H774M672 120V240M672 516V636"/>
+  </g>
+  <g fill="#e8c98c"><circle cx="160" cy="220" r="7"/><circle cx="1184" cy="220" r="7"/><circle cx="160" cy="536" r="7"/><circle cx="1184" cy="536" r="7"/><circle cx="672" cy="120" r="7"/><circle cx="672" cy="636" r="7"/></g>
+  <g transform="translate(672 378)">
+    <path d="M0-180c55 0 104 20 137 48v99c0 103-62 171-137 211C-75 138-137 70-137-33v-99c33-28 82-48 137-48Z" fill="url(#shield)" fill-opacity=".14" stroke="url(#shield)" stroke-width="8"/>
+    <rect x="-57" y="-12" width="114" height="91" rx="12" fill="#e8c98c" fill-opacity=".9"/>
+    <path d="M-34-12v-29a34 34 0 0 1 68 0v29" fill="none" stroke="#e8c98c" stroke-width="12" stroke-linecap="round"/>
+    <circle cy="30" r="9" fill="#203744"/><path d="M0 38v16" stroke="#203744" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <g fill="#dce7e4" font-family="Arial, Helvetica, sans-serif"><text x="672" y="76" text-anchor="middle" font-size="20" letter-spacing="6" opacity=".8">PULSEAI / SECURITY BRIEF</text><text x="672" y="694" text-anchor="middle" font-size="34" font-weight="600">Protect the systems behind the model</text></g>
+  <g fill="none" stroke="#dce7e4" stroke-opacity=".7" stroke-width="4" stroke-linecap="round">
+    <path d="M236 282h118m-118 28h78m-78 28h102M990 282h118m-118 28h78m-78 28h102M236 474h118m-118 28h78m-78 28h102M990 474h118m-118 28h78m-78 28h102"/>
+  </g>
+</svg>
