@@ -23,6 +23,7 @@ function postEntries(subdirs, urlPrefix, { requireApproved = false } = {}) {
     .map(f => {
       const { data } = matter(fs.readFileSync(path.join(full, f), 'utf8'))
       if (requireApproved && data.approved !== true) return null
+      if (data.status === 'draft') return null
       const lastmod = safeLastmod(data.dateModified || data.date)
       return { loc: `${SITE_URL}${urlPrefix}/${f.replace(/\.md$/, '')}`, lastmod, changefreq: 'monthly', priority: '0.7' }
     })
@@ -30,6 +31,9 @@ function postEntries(subdirs, urlPrefix, { requireApproved = false } = {}) {
 }
 
 function generateSiteMap(articles) {
+  // Sections with nothing published yet are left out until they have something to show.
+  const guestPosts = postEntries(['guest-posts'], '/guest-post')
+  const interviews = postEntries(['interviews'], '/interviews', { requireApproved: true })
   const entries = [
     { loc: SITE_URL, changefreq: 'daily', priority: '1.0' },
     { loc: `${SITE_URL}/daily`, changefreq: 'daily', priority: '0.9' },
@@ -43,11 +47,11 @@ function generateSiteMap(articles) {
     { loc: `${SITE_URL}/trackers/india-ai-policy`, changefreq: 'daily', priority: '0.8' },
     { loc: `${SITE_URL}/editorial`, changefreq: 'monthly', priority: '0.8' },
     { loc: `${SITE_URL}/blog`, changefreq: 'weekly', priority: '0.8' },
-    { loc: `${SITE_URL}/guest-post`, changefreq: 'weekly', priority: '0.7' },
+    ...(guestPosts.length ? [{ loc: `${SITE_URL}/guest-post`, changefreq: 'weekly', priority: '0.7' }] : []),
     { loc: `${SITE_URL}/deep-dives`, changefreq: 'weekly', priority: '0.7' },
     { loc: `${SITE_URL}/reviews`, changefreq: 'weekly', priority: '0.8' },
-    { loc: `${SITE_URL}/interviews`, changefreq: 'weekly', priority: '0.8' },
-    ...postEntries(['interviews'], '/interviews', { requireApproved: true }),
+    ...(interviews.length ? [{ loc: `${SITE_URL}/interviews`, changefreq: 'weekly', priority: '0.8' }] : []),
+    ...interviews,
     ...postEntries(['reviews'], '/reviews'),
     { loc: `${SITE_URL}/advertise`, changefreq: 'monthly', priority: '0.4' },
     { loc: `${SITE_URL}/pricing`, changefreq: 'monthly', priority: '0.6' },
@@ -58,11 +62,11 @@ function generateSiteMap(articles) {
     { loc: `${SITE_URL}/terms`, changefreq: 'yearly', priority: '0.2' },
     { loc: `${SITE_URL}/refund`, changefreq: 'yearly', priority: '0.2' },
     ...postEntries([], '/blog'),
-    ...postEntries(['guest-posts'], '/guest-post'),
+    ...guestPosts,
     ...postEntries(['deep-dives'], '/deep-dives'),
     ...postEntries(['editorials'], '/editorial'),
     ...articles.map(a => ({
-      loc: `${SITE_URL}/article/${a.article_id}`,
+      loc: `${SITE_URL}/article/${encodeURIComponent(a.article_id)}`,
       lastmod: safeLastmod(a.published_at || a.generated_at),
       changefreq: 'daily',
       priority: '0.6',
