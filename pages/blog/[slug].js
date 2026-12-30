@@ -9,6 +9,7 @@ import remarkGfm from 'remark-gfm'
 import { ShareBar, RelatedReads } from '../../components/ShareAndRelated'
 import { getRelated } from '../../lib/related'
 import SignupBox from '../../components/SignupBox'
+import { authorFor, publisher } from '../../lib/schema'
 import SiteChrome from '../../components/SiteChrome'
 import { formatDate } from '../../lib/format'
 
@@ -25,8 +26,8 @@ export default function BlogPost({ frontmatter, content, slug, related }) {
     image: imageUrl ? [imageUrl] : undefined,
     datePublished: frontmatter.date,
     dateModified: frontmatter.dateModified || frontmatter.date,
-    author: { '@type': 'Organization', name: frontmatter.author || 'PulseAI' },
-    publisher: { '@type': 'Organization', name: 'PulseAI', url: 'https://www.pulseaibrief.com/' },
+    author: authorFor(frontmatter.author),
+    publisher: publisher(),
     mainEntityOfPage: canonicalUrl,
     articleSection: frontmatter.category || 'PulseAI Blog',
     inLanguage: 'en',

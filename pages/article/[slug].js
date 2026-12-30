@@ -3,9 +3,10 @@ import Head from 'next/head'
 import Link from 'next/link'
 import { TOPIC_BY_CATEGORY, TOPIC_NAMES } from '../../lib/topics'
 import { getServerSupabase } from '../../lib/supabase'
-import { storyParagraphs } from '../../lib/format'
+import { storyParagraphs, excerpt } from '../../lib/format'
 import { isArticleId } from '../../lib/article-id'
 import { safeUrl } from '../../lib/email-utils'
+import { publisher } from '../../lib/schema'
 import SiteChrome from '../../components/SiteChrome'
 import SignupBox from '../../components/SignupBox'
 import AdSlot from '../../components/AdSlot'
@@ -47,8 +48,8 @@ export default function ArticlePage({ article }) {
           articleSection: article.category,
           isAccessibleForFree: !article.isLocked,
           author: { '@type': 'Organization', name: 'PulseAI Editorial Desk', url: SITE_URL },
-          publisher: { '@type': 'Organization', name: 'PulseAI', url: SITE_URL },
-          mainEntityOfPage: article.slug ? `${SITE_URL}/article/${article.slug}` : undefined,
+          publisher: publisher(),
+          mainEntityOfPage: article.slug ? `${SITE_URL}/article/${encodeURIComponent(article.slug)}` : undefined,
         }) }} />
       </Head>
       <SiteChrome active="/daily">
@@ -140,7 +141,7 @@ export async function getServerSideProps({ params, req, res }) {
           category: data.category,
           story: visibleStory || null,
           legacySummary: !isLocked && !data.story ? storyParagraphs(data.take_email).join(' ') || null : null,
-          description: visibleStory ? storyParagraphs(visibleStory).join(' ').slice(0, 180) : 'A curated PulseAI news story.',
+          description: visibleStory ? excerpt(storyParagraphs(visibleStory).join(' ')) : 'A curated PulseAI news story.',
           imageUrl: safeUrl(cleanImageUrl(data.image_url)) || null,
           dateLabel: new Date(data.published_at || data.generated_at).toLocaleDateString('en-IN', {
             weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Kolkata'

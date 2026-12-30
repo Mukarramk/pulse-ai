@@ -4,6 +4,7 @@ import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
 import ReactMarkdown from 'react-markdown'
+import { publisher, absoluteUrl } from '../../lib/schema'
 import SiteChrome from '../../components/SiteChrome'
 import { formatDate } from '../../lib/format'
 
@@ -16,8 +17,8 @@ export default function InterviewArticle({ frontmatter, content }) {
     description,
     datePublished: frontmatter.date,
     author: { '@type': 'Organization', name: 'PulseAI' },
-    publisher: { '@type': 'Organization', name: 'PulseAI', url: 'https://www.pulseaibrief.com' },
-    image: frontmatter.image || undefined,
+    publisher: publisher(),
+    image: frontmatter.image ? absoluteUrl(frontmatter.image) : undefined,
     mainEntityOfPage: `https://www.pulseaibrief.com/interviews/${frontmatter.slug}`
   }
   return (

@@ -8,6 +8,7 @@ import remarkGfm from 'remark-gfm'
 import { ShareBar, RelatedReads } from '../../components/ShareAndRelated'
 import { getRelated } from '../../lib/related'
 import SignupBox from '../../components/SignupBox'
+import { authorFor, publisher, absoluteUrl } from '../../lib/schema'
 import SiteChrome from '../../components/SiteChrome'
 import { formatDate } from '../../lib/format'
 import { SITE_URL } from '../../lib/site'
@@ -27,13 +28,14 @@ export default function ReviewPage({ frontmatter, content, related }) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
           '@context': 'https://schema.org',
           '@type': 'Article',
-          name: frontmatter.title,
+          image: [absoluteUrl(frontmatter.image)],
+          mainEntityOfPage: `${SITE_URL}/reviews/${frontmatter.slug}`,
           headline: frontmatter.title,
           description: frontmatter.seoDescription || frontmatter.excerpt || '',
           datePublished: frontmatter.date,
           dateModified: frontmatter.dateModified || frontmatter.date,
-          author: { '@type': 'Organization', name: frontmatter.author || 'PulseAI Editorial Desk' },
-          publisher: { '@type': 'Organization', name: 'PulseAI', url: SITE_URL },
+          author: authorFor(frontmatter.author),
+          publisher: publisher(),
           articleSection: frontmatter.productType || 'Technology Reviews',
           mainEntityOfPage: `${SITE_URL}/reviews/${frontmatter.slug}`,
         }) }} />

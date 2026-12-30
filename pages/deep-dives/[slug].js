@@ -9,6 +9,7 @@ import remarkGfm from 'remark-gfm'
 import { RelatedReads } from '../../components/ShareAndRelated'
 import { getRelated } from '../../lib/related'
 import SignupBox from '../../components/SignupBox'
+import { authorFor, publisher } from '../../lib/schema'
 import SiteChrome from '../../components/SiteChrome'
 import { getPremiumSession } from '../../lib/session'
 import { formatDate, readingMinutes, outline } from '../../lib/format'
@@ -35,15 +36,8 @@ export default function DeepDive({ frontmatter, content, isPremium, minutes, hea
     image: [imageUrl],
     datePublished: frontmatter.date,
     dateModified: frontmatter.dateModified || frontmatter.date,
-    author: {
-      '@type': 'Organization',
-      name: frontmatter.author || 'PulseAI Editorial Desk',
-    },
-    publisher: {
-      '@type': 'Organization',
-      name: 'PulseAI',
-      url: `${SITE_URL}/`,
-    },
+    author: authorFor(frontmatter.author),
+    publisher: publisher(),
     mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
     articleSection: frontmatter.category || 'Deep Dives',
     ...(keywords ? { keywords } : {}),

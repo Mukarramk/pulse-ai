@@ -4,6 +4,7 @@ import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
 import ReactMarkdown from 'react-markdown'
+import { publisher, absoluteUrl } from '../../lib/schema'
 import SiteChrome from '../../components/SiteChrome'
 import { formatDate } from '../../lib/format'
 
@@ -15,9 +16,10 @@ export default function EditorialArticle({ frontmatter, content, slug, previous,
     headline: frontmatter.title,
     description: frontmatter.excerpt,
     datePublished: frontmatter.date,
-    dateModified: frontmatter.date,
+    dateModified: frontmatter.dateModified || frontmatter.date,
+    image: [absoluteUrl(frontmatter.image)],
     author: { '@type': 'Person', name: 'Vanita Ghumnani', jobTitle: 'Editor-in-Chief' },
-    publisher: { '@type': 'Organization', name: 'PulseAI Brief', url: 'https://www.pulseaibrief.com/' },
+    publisher: publisher(),
     mainEntityOfPage: canonical,
   }
 
