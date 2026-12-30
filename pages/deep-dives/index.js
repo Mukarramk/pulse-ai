@@ -5,8 +5,15 @@ import path from 'path'
 import matter from 'gray-matter'
 import SiteChrome from '../../components/SiteChrome'
 import { formatDate } from '../../lib/format'
+import { buildCollectionSchema, serializeJsonLd } from '../../lib/collection-schema'
 
 export default function DeepDivesIndex({ posts }) {
+  const collectionSchema = buildCollectionSchema({
+    name: 'PulseAI Deep Dives',
+    description: 'In-depth analysis of important AI and technology developments for professionals.',
+    path: '/deep-dives',
+    items: posts.map(post => ({ name: post.title, url: `https://www.pulseaibrief.com/deep-dives/${post.slug}` })),
+  })
   return (
     <SiteChrome active="/deep-dives">
       <Head>
@@ -14,6 +21,7 @@ export default function DeepDivesIndex({ posts }) {
         <meta name="description" content="In-depth analysis of important AI and technology developments for professionals." />
         <meta property="og:title" content="Deep Dives — PulseAI Pro" />
         <meta property="og:description" content="In-depth analysis of important AI and technology developments for professionals." />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(collectionSchema) }} />
       </Head>
       <section className="page-hero">
         <p className="eyebrow">For readers who want to go deeper</p>
