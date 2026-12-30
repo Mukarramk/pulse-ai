@@ -1,0 +1,85 @@
+name: Send monthly Pulse AI Editorial
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'posts/editorials/*.md'
+  # Manual send for an edition that was published before this workflow existed, or to finish
+  # an incomplete run. The delivery ledger stops anyone receiving the same edition twice.
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: 'Editorial file name without .md'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pulseai-monthly-editorial-email
+  cancel-in-progress: false
+
+jobs:
+  send-editorial:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out published source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Find newly published editorial
+        id: editorial
+        shell: bash
+        env:
+          BEFORE: ${{ github.event.before }}
+          MANUAL_SLUG: ${{ inputs.slug }}
+        run: |
+          set -euo pipefail
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            test "$GITHUB_REF" = "refs/heads/main" || { echo "Manual sends run from main only."; exit 1; }
+            [[ "$MANUAL_SLUG" =~ ^[a-z0-9][a-z0-9_-]*$ ]] || { echo "Invalid editorial slug."; exit 1; }
+            echo "slug=$MANUAL_SLUG" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          node scripts/editorial-publication-transition.js "$BEFORE" "$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+
+      - name: Wait for the canonical production page
+        if: steps.editorial.outputs.slug != ''
+        env:
+          SLUG: ${{ steps.editorial.outputs.slug }}
+        run: |
+          set -euo pipefail
+          url="https://www.pulseaibrief.com/editorial/$SLUG"
+          for attempt in $(seq 1 30); do
+            code=$(curl -L -sS -o /dev/null -w '%{http_code}' "$url" || true)
+            if [ "$code" = "200" ]; then exit 0; fi
+            sleep 20
+          done
+          echo "Production editorial page did not become available. No email sent."
+          exit 1
+
+      - name: Trigger protected editorial distribution
+        if: steps.editorial.outputs.slug != ''
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          SLUG: ${{ steps.editorial.outputs.slug }}
+        run: |
+          set -euo pipefail
+          test -n "$CRON_SECRET" || { echo "CRON_SECRET GitHub Actions secret is not configured."; exit 1; }
+          for attempt in 1 2 3 4 5; do
+            if curl --fail-with-body --silent --show-error \
+              -X POST 'https://www.pulseaibrief.com/api/cron/send-editorial' \
+              -H "Authorization: Bearer $CRON_SECRET" \
+              -H 'Content-Type: application/json' \
+              --data "$(python3 -c 'import json,os; print(json.dumps({"slug":os.environ["SLUG"]}))')"; then
+              exit 0
+            fi
+            echo "Editorial delivery incomplete; retrying safely (attempt $attempt of 5)."
+            sleep 15
+          done
+          echo "Editorial delivery remains incomplete. Check the delivery ledger before any manual retry."
+          exit 1
