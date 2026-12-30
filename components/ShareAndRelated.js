@@ -21,11 +21,11 @@ export function ShareBar({ url, title }) {
   )
 }
 
-export function RelatedReads({ items }) {
+export function RelatedReads({ items, title = 'Keep reading' }) {
   if (!items || items.length === 0) return null
   return (
     <aside className="related-reads" aria-labelledby="related-reads-title">
-      <h2 id="related-reads-title">Keep reading</h2>
+      <h2 id="related-reads-title">{title}</h2>
       <ul>
         {items.map(i => (
           <li key={i.href}>

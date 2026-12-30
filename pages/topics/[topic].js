@@ -2,6 +2,8 @@ import { storyParagraphs } from '../../lib/format'
 import Head from 'next/head'
 import Link from 'next/link'
 import SiteChrome from '../../components/SiteChrome'
+import { RelatedReads } from '../../components/ShareAndRelated'
+import { getTopicPieces } from '../../lib/related'
 import { getServerSupabase } from '../../lib/supabase'
 import { getPremiumSession } from '../../lib/session'
 
@@ -12,7 +14,7 @@ const topics = {
   policy: { title: 'AI Policy, Safety & Society', category: 'Policy', description: 'The laws, governance choices, safety debates and public-interest questions influencing how AI is developed and deployed.', context: 'Separate proposals from enacted rules, stated intentions from enforceable obligations, and evidence-backed risks from speculation.' },
 }
 
-export default function TopicPage({ topic, articles, isPremium }) {
+export default function TopicPage({ topic, articles, isPremium, pieces }) {
   return (
     <SiteChrome active="/topics">
       <Head>
@@ -31,6 +33,7 @@ export default function TopicPage({ topic, articles, isPremium }) {
         <h2>What to look for</h2>
         <p>{topic.context}</p>
       </section>
+      <RelatedReads items={pieces} title="PulseAI analysis on this topic" />
       <section className="daily-list-section" aria-labelledby="topic-stories-heading">
         <div className="section-header">
           <h2 className="section-label" id="topic-stories-heading">Latest curated news</h2>
@@ -65,6 +68,8 @@ export async function getServerSideProps({ params, req, res }) {
   const topic = topics[params.topic]
   if (!topic) return { notFound: true }
 
+  const pieces = getTopicPieces(params.topic)
+
   try {
     const { isPremium } = await getPremiumSession(req)
     const supabase = getServerSupabase()
@@ -85,9 +90,9 @@ export async function getServerSideProps({ params, req, res }) {
         day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata'
       }),
     }))
-    return { props: { topic, articles, isPremium } }
+    return { props: { topic, articles, isPremium, pieces } }
   } catch (err) {
     console.error('topic archive lookup failed:', err && err.message ? err.message : err)
-    return { props: { topic, articles: [], isPremium: false } }
+    return { props: { topic, articles: [], isPremium: false, pieces } }
   }
 }

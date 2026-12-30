@@ -21,6 +21,11 @@ const csp = [
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // These pages read posts/ at request time, so the files must ship with them.
+  outputFileTracingIncludes: {
+    '/topics/[topic]': ['./posts/**/*.md'],
+    '/deep-dives/[slug]': ['./posts/**/*.md'],
+  },
   async headers() {
     const security = [
       { key: 'X-Content-Type-Options', value: 'nosniff' },
