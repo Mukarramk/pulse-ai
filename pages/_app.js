@@ -18,7 +18,8 @@ const ADSENSE_CLIENT = process.env.NEXT_PUBLIC_ADSENSE_CLIENT
 export default function App({ Component, pageProps }) {
   const { metaTags, ...rest } = pageProps
   const router = useRouter()
-  const canonical = SITE_URL + (router.asPath.split('?')[0].split('#')[0] || '/')
+  const canonicalPath = (router.asPath.split('?')[0].split('#')[0] || '/').replace(/\/+$/, '') || '/'
+  const canonical = SITE_URL + canonicalPath
   const isDeepDiveArticle = router.pathname === '/deep-dives/[slug]'
 
   // Analytics and third-party ad scripts load only after the visitor accepts. null = not decided yet.
