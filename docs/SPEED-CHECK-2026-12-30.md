@@ -21,3 +21,19 @@ Trade-off: a Pro member never sees the box, but the space closes up once members
 ## Still open
 - Google AdSense slots (not switched on in this test) have their own timing; re-check when enabled.
 - Real-visitor figures: Search Console > Core Web Vitals, or PageSpeed Insights on the live site.
+
+## PageSpeed Insights, live home page (30 December 2026, before this change)
+| | Mobile | Desktop |
+|---|---|---|
+| Performance | 92 | 99 |
+| Accessibility | 93 | 93 |
+| Best practices | 100 | 100 |
+| SEO | 100 | 100 |
+| CLS | 0.18 | 0.066 |
+
+Accessibility items fixed alongside the layout shift:
+- `<html>` had no `lang` attribute: added `pages/_document.js` (`en-IN`).
+- Low contrast grey `#78756E` (4.03 to 4.36 to 1) replaced with `#6B6860` in `styles/globals.css`.
+- Four identical "Read Story" links: each now has its story title in an `aria-label`.
+
+Image delivery savings (119 KiB mobile, 238 KiB desktop) were not changed.
