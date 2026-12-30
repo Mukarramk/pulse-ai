@@ -1,6 +1,7 @@
 import Head from 'next/head'
 import Link from 'next/link'
 import SiteChrome from '../../components/SiteChrome'
+import { buildCollectionSchema, serializeJsonLd } from '../../lib/collection-schema'
 
 const topics = [
   { slug: 'models', title: 'AI Models & Research', category: 'Models', description: 'The systems, research breakthroughs and capabilities shaping what AI can do—from frontier models to open weights, training and evaluation.', questions: ['What can the newest models reliably do?', 'How are capability, cost and access changing?', 'What does the research actually demonstrate?'] },
@@ -10,6 +11,12 @@ const topics = [
 ]
 
 export default function Topics() {
+  const collectionSchema = buildCollectionSchema({
+    name: 'Explore AI Topics — PulseAI',
+    description: 'Explore PulseAI coverage of AI models and research, tools and applications, business and economics, and policy and safety.',
+    path: '/topics',
+    items: topics.map(topic => ({ name: topic.title, url: `https://www.pulseaibrief.com/topics/${topic.slug}` })),
+  })
   return (
     <SiteChrome>
       <Head>
@@ -17,6 +24,7 @@ export default function Topics() {
         <meta name="description" content="Explore PulseAI coverage of AI models and research, tools and applications, business and economics, and policy and safety." />
         <meta property="og:title" content="Explore AI Topics — PulseAI" />
         <meta property="og:description" content="Explore PulseAI coverage of AI models and research, tools and applications, business and economics, and policy and safety." />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(collectionSchema) }} />
       </Head>
       <section className="page-hero">
         <p className="eyebrow">Explore by subject</p>
