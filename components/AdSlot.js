@@ -33,13 +33,18 @@ export default function AdSlot({ slotId, variant = 'inline', placement, house = 
     }
   }, [showGoogle])
 
-  if (!ready || isPro) return null
-
   const where = placement || variant
   const sponsor = activeSponsor(where)
+  // Our own sponsor and house boxes are part of the server-rendered page, held invisible until we
+  // know the reader is not a Pro member. That keeps their space, so the page does not jump when
+  // they appear.
+  const holdSpace = !ready && (sponsor || (house && !adsenseOn))
+  if (isPro || (!ready && !holdSpace)) return null
+  const hidden = holdSpace ? { visibility: 'hidden' } : undefined
+
   if (sponsor) {
     return (
-      <aside aria-label="Sponsored" className={`pulse-ad-slot pulse-sponsor pulse-ad-${variant} ${className}`.trim()}>
+      <aside aria-label="Sponsored" style={hidden} className={`pulse-ad-slot pulse-sponsor pulse-ad-${variant} ${className}`.trim()}>
         <div className="pulse-ad-kicker">Sponsored</div>
         <div className="pulse-house-body">
           {sponsor.logo ? <img src={sponsor.logo} alt="" className="pulse-sponsor-logo" loading="lazy" referrerPolicy="no-referrer" /> : null}
@@ -56,7 +61,7 @@ export default function AdSlot({ slotId, variant = 'inline', placement, house = 
   if (!adsenseOn) {
     if (!house) return null
     return (
-      <aside aria-label="From the publisher" className={`pulse-ad-slot pulse-ad-house pulse-ad-${variant} ${className}`.trim()}>
+      <aside aria-label="From the publisher" style={hidden} className={`pulse-ad-slot pulse-ad-house pulse-ad-${variant} ${className}`.trim()}>
         <div className="pulse-ad-kicker">From the publisher</div>
         <div className="pulse-house-body">
           <div>

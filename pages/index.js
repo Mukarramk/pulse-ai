@@ -275,7 +275,7 @@ export default function Home({ articles, pulse, deepDives = [] }) {
                       </div>
                       <div className="pulse-footer">
                         <span className="pulse-source">{item.source}</span>
-                        <Link href={`/article/${item.articleId}`} className="pulse-read-more">Read Story →</Link>
+                        <Link href={`/article/${item.articleId}`} className="pulse-read-more" aria-label={`Read Story: ${item.articleTitle}`}>Read Story →</Link>
                       </div>
                     </div>
                   )
