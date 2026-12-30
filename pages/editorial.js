@@ -6,8 +6,6 @@ import matter from 'gray-matter'
 import SiteChrome from '../components/SiteChrome'
 import { formatDate } from '../lib/format'
 
-const EDITORIAL_URL = 'https://www.pulseaibrief.com/editorial'
-
 export default function Editorial({ editions }) {
   const featured = editions[0]
   const archive = editions
