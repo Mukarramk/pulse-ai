@@ -2,12 +2,14 @@ import '../styles/globals.css'
 import Head from 'next/head'
 import Script from 'next/script'
 import { GoogleAnalytics } from '@next/third-parties/google'
+import { Inter } from 'next/font/google'
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/router'
 import ConsentBanner from '../components/ConsentBanner'
 import { MemberProvider } from '../components/MemberContext'
 import { SITE_URL } from '../lib/site'
 
+const inter = Inter({ subsets: ['latin'], display: 'swap' })
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID || 'G-58SE3HP4CP'
 const ADSENSE_CLIENT = process.env.NEXT_PUBLIC_ADSENSE_CLIENT
 
@@ -33,6 +35,7 @@ export default function App({ Component, pageProps }) {
   }
 
   return (
+    <div className={inter.className}>
     <MemberProvider consent={consent}>
       <Head>
         <meta charSet="utf-8" />
@@ -42,9 +45,7 @@ export default function App({ Component, pageProps }) {
         <meta name="theme-color" content="#2563eb" />
         <meta name="google-site-verification" content="wJGArdQFFxsvl_09GnEoAe-lIy6qLGGIXOgKmbovjYI" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+        <meta property="og:url" content={canonical} />
         <meta property="og:site_name" content="PulseAI" />
         {!isDeepDiveArticle ? <meta property="og:type" content="website" /> : null}
         <meta property="og:locale" content="en_IN" />
@@ -62,5 +63,6 @@ export default function App({ Component, pageProps }) {
       {consent === 'granted' && <GoogleAnalytics gaId={GA_ID} />}
       {consentReady && consent === null && <ConsentBanner onChoose={chooseConsent} />}
     </MemberProvider>
+    </div>
   )
 }
