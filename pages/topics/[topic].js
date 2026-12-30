@@ -6,6 +6,7 @@ import { RelatedReads } from '../../components/ShareAndRelated'
 import { getTopicPieces } from '../../lib/related'
 import { getServerSupabase } from '../../lib/supabase'
 import { getPremiumSession } from '../../lib/session'
+import { buildCollectionSchema, serializeJsonLd } from '../../lib/collection-schema'
 
 const topics = {
   models: { title: 'AI Models & Research', category: 'Models', description: 'The systems, research breakthroughs and capabilities shaping what AI can do—from frontier models to open weights, training and evaluation.', context: 'Look beyond model announcements. Compare demonstrated capability, independent evaluation, access, reliability and the trade-offs between performance and cost.' },
@@ -15,6 +16,12 @@ const topics = {
 }
 
 export default function TopicPage({ topic, articles, isPremium, pieces }) {
+  const collectionSchema = buildCollectionSchema({
+    name: topic.title,
+    description: topic.description,
+    path: `/topics/${topic.slug}`,
+    items: articles.map(article => ({ name: article.title, url: `https://www.pulseaibrief.com/article/${encodeURIComponent(article.id)}` })),
+  })
   return (
     <SiteChrome active="/topics">
       <Head>
@@ -22,6 +29,7 @@ export default function TopicPage({ topic, articles, isPremium, pieces }) {
         <meta name="description" content={topic.description} />
         <meta property="og:title" content={topic.title} />
         <meta property="og:description" content={topic.description} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(collectionSchema) }} />
       </Head>
       <section className="page-hero">
         <Link href="/topics" className="back-link">← All topics</Link>
