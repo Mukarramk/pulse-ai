@@ -1,3 +1,4 @@
+import { webpCopy } from '../../lib/images'
 import Head from 'next/head'
 import Link from 'next/link'
 import fs from 'fs'
@@ -55,14 +56,17 @@ export default function BlogPost({ frontmatter, content, slug, related }) {
         {frontmatter.excerpt ? <p className="page-lede">{frontmatter.excerpt}</p> : null}
         {frontmatter.image ? (
           <figure style={{ margin: '28px 0 32px' }}>
-            <img
-              src={frontmatter.image}
-              alt={frontmatter.imageAlt || `Story thumbnail for: ${frontmatter.title}`}
-              width="1344"
-              height="756"
-              fetchPriority="high"
-              style={{ display: 'block', width: '100%', height: 'auto', borderRadius: '4px' }}
-            />
+            <picture>
+              {webpCopy(frontmatter.image) ? <source srcSet={webpCopy(frontmatter.image)} type="image/webp" /> : null}
+              <img
+                src={frontmatter.image}
+                alt={frontmatter.imageAlt || `Story thumbnail for: ${frontmatter.title}`}
+                width="1344"
+                height="756"
+                fetchPriority="high"
+                style={{ display: 'block', width: '100%', height: 'auto', borderRadius: '4px' }}
+              />
+            </picture>
             {frontmatter.imageCaption ? <figcaption className="meta" style={{ marginTop: '10px' }}>{frontmatter.imageCaption}</figcaption> : null}
           </figure>
         ) : null}

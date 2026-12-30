@@ -1,3 +1,4 @@
+import { sendGAEvent } from '@next/third-parties/google'
 import { useState } from 'react'
 
 // Free newsletter signup for article pages. Posts to /api/subscribe and sends along
@@ -39,6 +40,8 @@ export default function SignupBox({ idPrefix = 'article', heading = 'Get the dai
       if (res.ok) {
         setStatus({ type: 'success', message: 'Almost done. Check your inbox and click the link to confirm your subscription.' })
         form.reset()
+        // Recorded only after analytics consent, when Google Analytics has loaded.
+        if (window.dataLayer) sendGAEvent('event', 'newsletter_signup_request', { signup_page: window.location.pathname })
       } else {
         setStatus({ type: 'error', message: data.error || 'Something went wrong. Please try again.' })
       }

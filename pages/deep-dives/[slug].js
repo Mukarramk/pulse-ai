@@ -1,3 +1,4 @@
+import { webpCopy } from '../../lib/images'
 import Head from 'next/head'
 import Link from 'next/link'
 import fs from 'fs'
@@ -92,16 +93,19 @@ export default function DeepDive({ frontmatter, content, isPremium, minutes, hea
         {frontmatter.excerpt ? <p className="page-lede">{frontmatter.excerpt}</p> : null}
         {frontmatter.image ? (
           <figure style={{ margin: '28px 0' }}>
-            <img
-              src={imageUrl}
-              alt={frontmatter.imageAlt || `Featured image for ${frontmatter.title}`}
-              width={Number.isFinite(Number(frontmatter.imageWidth)) && Number(frontmatter.imageWidth) > 0 ? Number(frontmatter.imageWidth) : undefined}
-              height={Number.isFinite(Number(frontmatter.imageHeight)) && Number(frontmatter.imageHeight) > 0 ? Number(frontmatter.imageHeight) : undefined}
-              loading="eager"
-              decoding="async"
-              fetchPriority="high"
-              style={{ display: 'block', width: '100%', height: 'auto', borderRadius: '8px' }}
-            />
+            <picture>
+              {webpCopy(frontmatter.image) ? <source srcSet={webpCopy(frontmatter.image)} type="image/webp" /> : null}
+              <img
+                src={imageUrl}
+                alt={frontmatter.imageAlt || `Featured image for ${frontmatter.title}`}
+                width={Number.isFinite(Number(frontmatter.imageWidth)) && Number(frontmatter.imageWidth) > 0 ? Number(frontmatter.imageWidth) : undefined}
+                height={Number.isFinite(Number(frontmatter.imageHeight)) && Number(frontmatter.imageHeight) > 0 ? Number(frontmatter.imageHeight) : undefined}
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
+                style={{ display: 'block', width: '100%', height: 'auto', borderRadius: '8px' }}
+              />
+            </picture>
             {frontmatter.imageCaption ? <figcaption className="meta" style={{ marginTop: '8px' }}>{frontmatter.imageCaption}</figcaption> : null}
           </figure>
         ) : null}

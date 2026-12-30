@@ -1,3 +1,4 @@
+import { cleanImageUrl, responsiveImage } from '../../lib/images'
 import Head from 'next/head'
 import Link from 'next/link'
 import { getServerSupabase } from '../../lib/supabase'
@@ -60,7 +61,7 @@ export default function ArticlePage({ article }) {
 
           {article.imageUrl ? (
             <div style={{ width: '100%', maxHeight: '400px', overflow: 'hidden', borderRadius: '12px', marginBottom: '32px', background: '#f1f5f9' }}>
-              <img src={article.imageUrl} alt="" style={{ width: '100%', height: 'auto', display: 'block', objectFit: 'cover' }} />
+              <img {...responsiveImage(article.imageUrl, [640, 960, 1280], '(max-width: 800px) 100vw, 720px')} alt={`Story image for: ${article.title}`} fetchPriority="high" style={{ width: '100%', height: 'auto', display: 'block', objectFit: 'cover' }} />
             </div>
           ) : null}
 
@@ -134,7 +135,7 @@ export async function getServerSideProps({ params, req, res }) {
           story: visibleStory || null,
           legacySummary: !isLocked && !data.story ? storyParagraphs(data.take_email).join(' ') || null : null,
           description: visibleStory ? storyParagraphs(visibleStory).join(' ').slice(0, 180) : 'A curated PulseAI news story.',
-          imageUrl: safeUrl(data.image_url) || null,
+          imageUrl: safeUrl(cleanImageUrl(data.image_url)) || null,
           dateLabel: new Date(data.published_at || data.generated_at).toLocaleDateString('en-IN', {
             weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Kolkata'
           }),
