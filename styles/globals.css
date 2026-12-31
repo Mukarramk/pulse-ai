@@ -1872,3 +1872,12 @@ picture { display:contents; }
   font-size: 32px;
   font-weight: 400;
 }
+/* Letter body: flowing italic literary serif, limited to editorial letters. */
+.editorial-letter .editorial-article-body > p:not(:first-of-type),
+.editorial-letter .editorial-article-body li {
+  font-family: var(--font-editorial-display), Georgia, serif;
+  font-style: italic;
+  font-size: 21px;
+  line-height: 1.85;
+  letter-spacing: .005em;
+}
