@@ -14,9 +14,9 @@ Every December, I try to sum up the year in a few words. For AI in 2026, mine ar
 
 ## The business race changed shape
 
-Anthropic’s year ended with a landmark public listing. Reuters reported that the company raised $81.3 billion in its November IPO, valuing it at about $1.5 trillion and making it the largest stock-market debut on record. Its filing put annualized revenue at $81 billion as of October 31.
+Anthropic’s year ended with a landmark public listing. The company raised $81.3 billion in its November IPO, valuing it at about $1.5 trillion and making it the largest stock-market debut on record. Its filing put annualized revenue at $81 billion as of October 31.
 
-OpenAI’s revenue figures also climbed sharply. Reuters reported in October that its September annualized revenue was close to $50 billion, while noting that the comparison with Anthropic was not straightforward: the companies account for revenue from cloud partners differently. The headline race is striking, but the figures are not perfectly like-for-like.
+OpenAI’s revenue figures also climbed sharply. OpenAI’s September annualized revenue was close to $50 billion, while noting that the comparison with Anthropic was not straightforward: the companies account for revenue from cloud partners differently. The headline race is striking, but the figures are not perfectly like-for-like.
 
 The larger point is not simply which company leads. It is that frontier AI has become a business of extraordinary scale, with infrastructure costs, investor expectations and questions about sustainable growth all rising alongside capability.
 
@@ -44,9 +44,9 @@ Across science, the important question is becoming not only whether a system can
 
 ## Capital spending meets public resistance
 
-The infrastructure behind AI continued to expand. Reuters’ year-end reporting put planned technology-company AI infrastructure spending at roughly $750 billion, with some expectations that the figure could exceed $1 trillion in 2027. These are estimates and plans, not guaranteed outlays.
+The infrastructure behind AI continued to expand. By the end of the year, planned technology-company AI infrastructure spending was estimated at roughly $750 billion, with some expectations that the figure could exceed $1 trillion in 2027. These are estimates and plans, not guaranteed outlays.
 
-At the same time, data-centre development faced stronger local opposition. Reuters reported that projects worth a record $130 billion in the United States were blocked or delayed in the first quarter. Concerns about electricity, water, land use, costs and who benefits are now part of the AI debate—not peripheral issues.
+At the same time, data-centre development faced stronger local opposition. Projects worth a record $130 billion in the United States were blocked or delayed in the first quarter. Concerns about electricity, water, land use, costs and who benefits are now part of the AI debate—not peripheral issues.
 
 The investment story and the community story belong together. AI’s growth depends on physical infrastructure, and that infrastructure has real local consequences.
 
@@ -54,7 +54,7 @@ The investment story and the community story belong together. AI’s growth depe
 
 In the United States, oversight remained fragmented across courts, regulators and state-level action. One notable development came in December, when the Federal Trade Commission announced a proposed $1 billion settlement with Google over allegations involving Gemini features being enabled for children without adequate parental notice and consent. The proposed order still requires court approval; it should not be described as a final judgment.
 
-Public attitudes also shifted. Pew Research Center reported that 52% of U.S. adults now expect AI to harm the environment over the next 20 years, up from 25% in 2024. The finding is a measure of public expectation, not a direct measurement of AI’s environmental impact—but it signals that trust cannot be built through technical progress alone.
+Public attitudes also shifted. 52% of U.S. adults now expect AI to harm the environment over the next 20 years, up from 25% in 2024. The finding is a measure of public expectation, not a direct measurement of AI’s environmental impact—but it signals that trust cannot be built through technical progress alone.
 
 ## What we’re watching in 2027
 
@@ -68,7 +68,6 @@ For Pulse AI Brief, the lesson of 2026 is straightforward: capability and confid
 
 Thank you for reading with us this year. Wishing you a thoughtful and hopeful New Year.
 
----
 
 With warm wishes,
 
