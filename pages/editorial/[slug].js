@@ -7,6 +7,10 @@ import ReactMarkdown from 'react-markdown'
 import { publisher, absoluteUrl } from '../../lib/schema'
 import SiteChrome from '../../components/SiteChrome'
 import { formatDate } from '../../lib/format'
+import { Cormorant_Garamond, Petit_Formal_Script } from 'next/font/google'
+
+const editorialDisplay = Cormorant_Garamond({ subsets: ['latin'], weight: ['400', '500', '600'], display: 'swap', variable: '--font-editorial-display' })
+const editorialScript = Petit_Formal_Script({ subsets: ['latin'], weight: '400', display: 'swap', variable: '--font-editorial-script' })
 
 export default function EditorialArticle({ frontmatter, content, slug, previous, next }) {
   const canonical = `https://www.pulseaibrief.com/editorial/${slug}`
@@ -36,7 +40,7 @@ export default function EditorialArticle({ frontmatter, content, slug, previous,
         <meta property="article:author" content="Vanita Ghumnani" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       </Head>
-      <article className="editorial-article-shell">
+      <article className={`editorial-article-shell ${editorialDisplay.variable} ${editorialScript.variable} ${frontmatter.letterFormat ? "editorial-letter" : ""}`}>
         <Link href="/editorial" className="editorial-back-link">← All editorial letters</Link>
         <header className="editorial-article-header">
           <p className="editorial-kicker">PulseAI Brief · The editorial letter</p>
