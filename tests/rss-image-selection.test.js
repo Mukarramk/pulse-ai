@@ -31,6 +31,19 @@ test('metadata extraction prefers Open Graph and resolves relative image URLs', 
   assert.equal(extractMetaImage(html, article), 'https://www.eu-startups.com/featured.jpg?width=1200&quality=85')
 })
 
+
+test('article body first image takes priority over social metadata and uses the largest original srcset', () => {
+  const html = [
+    '<meta property="og:image" content="/social-card.jpg">',
+    '<div class="entry-content">',
+    '<p>Story begins</p>',
+    '<img class="wp-image-123" src="/first-thumb.jpg" srcset="/first-thumb.jpg 300w, /first-original.jpg 1600w">',
+    '<img src="/second-image.jpg">',
+    '</div>',
+  ].join('')
+  assert.equal(extractMetaImage(html, article), 'https://www.eu-startups.com/first-original.jpg')
+})
+
 test('metadata extraction supports reversed attributes and rejects unsafe or insecure image URLs', () => {
   assert.equal(extractMetaImage('<meta content="http://www.eu-startups.com/cover.jpg" property="og:image">', article), 'https://www.eu-startups.com/cover.jpg')
   assert.equal(extractMetaImage('<meta property="og:image" content="javascript:alert(1)">', article), null)
