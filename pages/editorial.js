@@ -51,7 +51,7 @@ export default function Editorial({ editions }) {
         <section className="editorial-featured" aria-labelledby="latest-editorial-heading">
           <div className="editorial-featured-copy">
             <p className="editorial-kicker">The latest letter · {formatDate(featured.date)}</p>
-            <h2 id="latest-editorial-heading"><Link href={`/editorial/${featured.slug}`}>{featured.title}</Link></h2>
+            {!featured.letterFormat ? <h2 id="latest-editorial-heading"><Link href={`/editorial/${featured.slug}`}>{featured.title}</Link></h2> : null}
             {featured.excerpt ? <p className="editorial-featured-excerpt">{featured.excerpt}</p> : null}
             <p className="editorial-byline">From the Editor-in-Chief · {featured.author || 'PulseAI Brief'}</p>
             <Link href={`/editorial/${featured.slug}`} className="editorial-read-link">Read the letter <span aria-hidden="true">↗</span></Link>
@@ -110,10 +110,10 @@ export default function Editorial({ editions }) {
                       <article className="editorial-archive-item" key={edition.slug}>
                         <div className="editorial-archive-content">
                           <p className="editorial-archive-date">{formatDate(edition.date)} · {edition.author || 'PulseAI Brief'}</p>
-                          <h5><Link href={`/editorial/${edition.slug}`}>{edition.title}</Link></h5>
+                          {!edition.letterFormat ? <h5><Link href={`/editorial/${edition.slug}`}>{edition.title}</Link></h5> : <p className="editorial-archive-letter-label">Monthly letter</p>}
                           {edition.excerpt ? <p>{edition.excerpt}</p> : null}
                         </div>
-                        <Link href={`/editorial/${edition.slug}`} className="editorial-archive-arrow" aria-label={`Read ${edition.title}`}>↗</Link>
+                        <Link href={`/editorial/${edition.slug}`} className="editorial-archive-arrow" aria-label={`Read ${edition.letterFormat ? "monthly letter" : edition.title}`}>↗</Link>
                       </article>
                     ))}
                   </div>
