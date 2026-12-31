@@ -9,7 +9,7 @@ import SiteChrome from '../../components/SiteChrome'
 import { formatDate } from '../../lib/format'
 import { Cormorant_Garamond, Petit_Formal_Script } from 'next/font/google'
 
-const editorialDisplay = Cormorant_Garamond({ subsets: ['latin'], weight: ['400', '500', '600'], display: 'swap', variable: '--font-editorial-display' })
+const editorialDisplay = Cormorant_Garamond({ subsets: ['latin'], weight: ['400', '500', '600'], style: ['normal', 'italic'], display: 'swap', variable: '--font-editorial-display' })
 const editorialScript = Petit_Formal_Script({ subsets: ['latin'], weight: '400', display: 'swap', variable: '--font-editorial-script' })
 
 export default function EditorialArticle({ frontmatter, content, slug, previous, next }) {
