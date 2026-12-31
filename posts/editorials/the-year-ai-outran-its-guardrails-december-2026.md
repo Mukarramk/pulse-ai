@@ -8,6 +8,8 @@ letterFormat: true
 category: "Editorial"
 ---
 
+# The Year AI Outran Its Guardrails
+
 Dear Readers,
 
 Every December, I try to sum up the year in a few words. For AI in 2026, mine are simple: faster, more capable, and harder to govern. Just as important, the public became less willing to accept the costs and consequences without asking questions. That is the right place to begin.
