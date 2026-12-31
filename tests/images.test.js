@@ -4,11 +4,24 @@ const fs = require('node:fs')
 const { cleanImageUrl, sizedImage, responsiveImage, webpCopy, WEBP_COPIES } = require('../lib/images')
 
 const verge = 'https://platform.theverge.com/a.jpg?quality=90&#038;strip=all'
+const rerun = 'http://www.eu-startups.com/wp-content/uploads/2026/12/chart-bar-26-1-300x177.png'
 
 test('decodes escaped ampersands so query parameters survive', () => {
   assert.equal(cleanImageUrl(verge), 'https://platform.theverge.com/a.jpg?quality=90&strip=all')
   assert.equal(cleanImageUrl('https://x.org/a.jpg?a=1&amp;#038;b=2&amp;c=3'), 'https://x.org/a.jpg?a=1&b=2&c=3')
   assert.equal(cleanImageUrl(null), null)
+})
+
+test('upgrades the EU-Startups lead image to HTTPS without rewriting other HTTP hosts', () => {
+  assert.equal(
+    cleanImageUrl(rerun),
+    'https://www.eu-startups.com/wp-content/uploads/2026/12/chart-bar-26-1-300x177.png'
+  )
+  assert.equal(cleanImageUrl('http://images.example.org/a.jpg'), 'http://images.example.org/a.jpg')
+  assert.equal(
+    cleanImageUrl('http://eu-startups.com/a.jpg'),
+    'https://eu-startups.com/a.jpg'
+  )
 })
 
 test('resizes only hosts that support it', () => {
