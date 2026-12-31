@@ -40,8 +40,8 @@ export default function EditorialArticle({ frontmatter, content, slug, previous,
         <Link href="/editorial" className="editorial-back-link">← All editorial letters</Link>
         <header className="editorial-article-header">
           <p className="editorial-kicker">PulseAI Brief · The editorial letter</p>
-          <h1>{frontmatter.title}</h1>
-          <p className="editorial-article-subtitle">{frontmatter.subtitle}</p>
+          {!frontmatter.letterFormat ? <h1>{frontmatter.title}</h1> : null}
+          {!frontmatter.letterFormat && frontmatter.subtitle ? <p className="editorial-article-subtitle">{frontmatter.subtitle}</p> : null}
           <div className="editorial-article-meta">
             <span>{formatDate(frontmatter.date)}</span><span aria-hidden="true">·</span><span>By Vanita Ghumnani</span>
           </div>
