@@ -1,6 +1,9 @@
 const test = require('node:test')
 const assert = require('node:assert/strict')
+const Parser = require('rss-parser')
+const feeds = require('../data/feeds')
 const {
+  fetchAllFeeds,
   normalizeItem,
   extractMetaImage,
   fetchArticleMainImage,
@@ -78,6 +81,28 @@ test('publisher redirects and non-HTML responses are rejected', async t => {
   assert.equal(await fetchArticleMainImage(article), null)
   globalThis.fetch = async () => mockResponse('<meta property="og:image" content="' + featured + '">', { contentType: 'application/json' })
   assert.equal(await fetchArticleMainImage(article), null)
+})
+
+
+test('fetchAllFeeds uses publisher metadata for the EU-Startups lead story', async t => {
+  const originalFetch = globalThis.fetch
+  t.after(() => { globalThis.fetch = originalFetch })
+  const euFeed = feeds.find(feed => feed.title === 'EU-Startups')
+  assert.ok(euFeed)
+  t.mock.method(Parser.prototype, 'parseURL', async url => url === euFeed.url ? ({
+    title: 'EU-Startups',
+    items: [{
+      title: 'Physical AI startup raises €33 million in funding round',
+      link: article,
+      isoDate: '2026-12-30T12:00:00Z',
+      image: 'https://www.eu-startups.com/inline-chart.jpg',
+    }],
+  }) : ({ items: [] }))
+  globalThis.fetch = async () => mockResponse('<meta property="og:image" content="' + featured + '">')
+  const stories = await fetchAllFeeds()
+  const selected = stories.find(item => item.link === article)
+  assert.ok(selected)
+  assert.equal(selected.imageUrl, featured)
 })
 
 test('normalized article IDs remain reversible for links containing slashes and query strings', () => {
