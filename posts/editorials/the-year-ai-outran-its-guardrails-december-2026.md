@@ -1,12 +1,14 @@
 ---
 title: "The Year AI Outran Its Guardrails"
-subtitle: "Pulse AI Brief | Monthly Editorial | December 2026"
 date: "2026-12-31"
 author: "Vanita Ghumnani"
 excerpt: "From agent security failures and a record AI IPO to scientific claims and public pushback, 2026 showed how quickly AI capabilities are advancing—and how much verification still matters."
 status: "published"
+letterFormat: true
 category: "Editorial"
 ---
+
+Dear Readers,
 
 Every December, I try to sum up the year in a few words. For AI in 2026, mine are simple: faster, more capable, and harder to govern. Just as important, the public became less willing to accept the costs and consequences without asking questions. That is the right place to begin.
 
@@ -68,18 +70,7 @@ Thank you for reading with us this year. Wishing you a thoughtful and hopeful Ne
 
 ---
 
+With warm wishes,
+
 **Vanita Ghumnani**  
-*Editor-in-Chief*  
-**Pulse AI Brief**
-
-## Editorial source notes
-
-- [Reuters: Anthropic’s record IPO and valuation](https://www.investing.com/news/stock-market-news/anthropic-valued-at-15-trillion-as-ipo-raises-record-81-billion-5037110)
-- [Reuters: OpenAI’s September annualized revenue](https://www.investing.com/news/stock-market-news/openais-annualized-revenue-20-billion-less-than-previously-signaled-ft-reports-4939854)
-- [OpenAI: The Hugging Face incident and the road ahead](https://openai.com/index/hugging-face-incident-and-the-road-ahead/)
-- [OpenAI: How we will do better for Australia](https://openai.com/index/how-we-will-do-better-for-australia/)
-- [Anthropic: Project Glasswing](https://www.anthropic.com/glasswing)
-- [India Today: Reporting on the claimed Riemann hypothesis proof](https://www.indiatoday.in/science/story/riemann-hypothesis-proof-ai-claude-anthropic-levent-alpoge-lean-can-we-trust-proof-no-one-can-explain-3056674-2026-12-08)
-- [Reuters: AI raced ahead in 2026 amid data-centre opposition](https://www.reuters.com/legal/litigation/ai-raced-ahead-2026-despite-doomsday-warnings-opposition-data-centers-2026-12-29/)
-- [FTC: Proposed Google settlement announcement](https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law)
-- [Pew Research Center: What We Learned About AI in 2026](https://www.pewresearch.org/short-reads/2026/12/18/what-we-learned-about-ai-in-2026/)
+*Editor-in-Chief, Pulse AI Brief*
