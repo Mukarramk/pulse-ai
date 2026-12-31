@@ -13,7 +13,7 @@ const {
 } = require('../lib/rss')
 
 const article = 'https://www.eu-startups.com/2026/12/physical-ai-startup-rerun-reportedly-raises-e33-million-as-valuation-nearly-triples/'
-const featured = 'https://www.eu-startups.com/wp-content/uploads/2026/12/rerun-featured.jpg'
+const featured = 'https://www.eu-startups.com/wp-content/uploads/2026/12/rerun-696x410.png.webp'
 
 function mockResponse(html, { status = 200, contentType = 'text/html; charset=utf-8', url = article } = {}) {
   return {
@@ -26,22 +26,22 @@ function mockResponse(html, { status = 200, contentType = 'text/html; charset=ut
   }
 }
 
+const publisherArticleHtml = [
+  '<meta property="og:image" content="/social-sharing-card.jpg">',
+  '<article class="entry-content">',
+  '<p>Rerun funding story</p>',
+  '<img class="wp-image-rerun" src="/wp-content/uploads/2026/12/rerun-696x410.png.webp" alt="Rerun">',
+  '<img src="/wp-content/uploads/2026/12/chart-bar-26-1-300x177.png">',
+  '</article>',
+].join('')
+
 test('metadata extraction prefers Open Graph and resolves relative image URLs', () => {
   const html = '<meta name="twitter:image" content="/twitter-card.jpg"><meta property="og:image" content="/featured.jpg?width=1200&amp;quality=85">'
   assert.equal(extractMetaImage(html, article), 'https://www.eu-startups.com/featured.jpg?width=1200&quality=85')
 })
 
-
-test('article body first image takes priority over social metadata and uses the largest original srcset', () => {
-  const html = [
-    '<meta property="og:image" content="/social-card.jpg">',
-    '<div class="entry-content">',
-    '<p>Story begins</p>',
-    '<img class="wp-image-123" src="/first-thumb.jpg" srcset="/first-thumb.jpg 300w, /first-original.jpg 1600w">',
-    '<img src="/second-image.jpg">',
-    '</div>',
-  ].join('')
-  assert.equal(extractMetaImage(html, article), 'https://www.eu-startups.com/first-original.jpg')
+test('Rerun article first body image wins over social card and later chart image', () => {
+  assert.equal(extractMetaImage(publisherArticleHtml, article), featured)
 })
 
 test('metadata extraction supports reversed attributes and rejects unsafe or insecure image URLs', () => {
@@ -50,10 +50,10 @@ test('metadata extraction supports reversed attributes and rejects unsafe or ins
   assert.equal(extractMetaImage('<meta property="og:image" content="http://images.example.org/cover.jpg">', article), null)
 })
 
-test('publisher page fetch is restricted to the EU-Startups HTTPS host and reads its featured image', async t => {
+test('publisher page fetch selects the exact Rerun article image from body HTML', async t => {
   const originalFetch = globalThis.fetch
   t.after(() => { globalThis.fetch = originalFetch })
-  globalThis.fetch = async () => mockResponse('<meta property="og:image" content="' + featured + '">')
+  globalThis.fetch = async () => mockResponse(publisherArticleHtml)
   assert.equal(await fetchArticleMainImage(article), featured)
   assert.equal(await fetchArticleMainImage('https://example.org/story'), null)
 })
@@ -70,8 +70,8 @@ test('publisher metadata failure preserves the existing RSS image fallback', asy
   assert.equal(items[1].imageUrl, 'https://example.org/rss.jpg')
 })
 
-test('publisher metadata replaces the RSS inline image for the selected story', async () => {
-  const items = [{ link: article, imageUrl: 'https://www.eu-startups.com/inline-chart.jpg' }]
+test('publisher article image replaces the RSS chart fallback for the selected story', async () => {
+  const items = [{ link: article, imageUrl: 'https://www.eu-startups.com/wp-content/uploads/2026/12/chart-bar-26-1-300x177.png' }]
   await enrichPublisherImages(items, async () => featured)
   assert.equal(items[0].imageUrl, featured)
 })
@@ -90,14 +90,13 @@ test('only the 12 newest allowlisted publisher articles are fetched', async () =
 test('publisher redirects and non-HTML responses are rejected', async t => {
   const originalFetch = globalThis.fetch
   t.after(() => { globalThis.fetch = originalFetch })
-  globalThis.fetch = async () => mockResponse('<meta property="og:image" content="' + featured + '">', { status: 302 })
+  globalThis.fetch = async () => mockResponse(publisherArticleHtml, { status: 302 })
   assert.equal(await fetchArticleMainImage(article), null)
-  globalThis.fetch = async () => mockResponse('<meta property="og:image" content="' + featured + '">', { contentType: 'application/json' })
+  globalThis.fetch = async () => mockResponse(publisherArticleHtml, { contentType: 'application/json' })
   assert.equal(await fetchArticleMainImage(article), null)
 })
 
-
-test('fetchAllFeeds uses publisher metadata for the EU-Startups lead story', async t => {
+test('fetchAllFeeds selects the exact Rerun body image over the RSS chart fallback', async t => {
   const originalFetch = globalThis.fetch
   t.after(() => { globalThis.fetch = originalFetch })
   const euFeed = feeds.find(feed => feed.title === 'EU-Startups')
@@ -108,10 +107,10 @@ test('fetchAllFeeds uses publisher metadata for the EU-Startups lead story', asy
       title: 'Physical AI startup raises €33 million in funding round',
       link: article,
       isoDate: '2026-12-30T12:00:00Z',
-      image: 'https://www.eu-startups.com/inline-chart.jpg',
+      image: 'https://www.eu-startups.com/wp-content/uploads/2026/12/chart-bar-26-1-300x177.png',
     }],
   }) : ({ items: [] }))
-  globalThis.fetch = async () => mockResponse('<meta property="og:image" content="' + featured + '">')
+  globalThis.fetch = async () => mockResponse(publisherArticleHtml)
   const stories = await fetchAllFeeds()
   const selected = stories.find(item => item.link === article)
   assert.ok(selected)
