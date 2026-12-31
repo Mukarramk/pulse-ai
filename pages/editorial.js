@@ -6,8 +6,15 @@ import path from 'path'
 import matter from 'gray-matter'
 import SiteChrome from '../components/SiteChrome'
 import { formatDate } from '../lib/format'
+import { buildCollectionSchema, serializeJsonLd } from '../lib/collection-schema'
 
 export default function Editorial({ editions }) {
+  const collectionSchema = buildCollectionSchema({
+    name: 'PulseAI Editorial Letters',
+    description: 'Thoughtful monthly editorial letters from PulseAI Brief.',
+    path: '/editorial',
+    items: editions.map(edition => ({ name: edition.title, url: `https://www.pulseaibrief.com/editorial/${edition.slug}` })),
+  })
   const featured = editions[0]
   const archive = editions
 
@@ -19,6 +26,7 @@ export default function Editorial({ editions }) {
         <meta name="keywords" content="AI editorial, artificial intelligence analysis, technology editorial, AI news perspective, PulseAI Brief" />
         <meta property="og:title" content="Editorial Letters on AI & Technology — PulseAI Brief" />
         <meta property="og:description" content="Thoughtful monthly editorial letters from PulseAI Brief. Independent perspective, clear reasoning and accountability." />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(collectionSchema) }} />
       </Head>
 
       <section className="editorial-masthead">

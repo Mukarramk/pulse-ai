@@ -6,15 +6,22 @@ import { RelatedReads } from '../../components/ShareAndRelated'
 import { getTopicPieces } from '../../lib/related'
 import { getServerSupabase } from '../../lib/supabase'
 import { getPremiumSession } from '../../lib/session'
+import { buildCollectionSchema, serializeJsonLd } from '../../lib/collection-schema'
 
 const topics = {
-  models: { title: 'AI Models & Research', category: 'Models', description: 'The systems, research breakthroughs and capabilities shaping what AI can do—from frontier models to open weights, training and evaluation.', context: 'Look beyond model announcements. Compare demonstrated capability, independent evaluation, access, reliability and the trade-offs between performance and cost.' },
-  tools: { title: 'AI Tools & Applications', category: 'Tools', description: 'The products, agents, developer platforms and workflows turning AI capabilities into practical tools for people and organisations.', context: 'A product launch is only a starting point. Consider usability, integration, security, reliability and whether a tool meaningfully improves a real workflow.' },
-  business: { title: 'AI Business & Economics', category: 'Money', description: 'The commercial forces behind AI: company strategy, investment, pricing, infrastructure costs, competition and the economics of adoption.', context: 'Track who is investing, who is paying, where costs sit and whether the business model can sustain the value being promised.' },
-  policy: { title: 'AI Policy, Safety & Society', category: 'Policy', description: 'The laws, governance choices, safety debates and public-interest questions influencing how AI is developed and deployed.', context: 'Separate proposals from enacted rules, stated intentions from enforceable obligations, and evidence-backed risks from speculation.' },
+  models: { slug: 'models', title: 'AI Models & Research', category: 'Models', description: 'The systems, research breakthroughs and capabilities shaping what AI can do—from frontier models to open weights, training and evaluation.', context: 'Look beyond model announcements. Compare demonstrated capability, independent evaluation, access, reliability and the trade-offs between performance and cost.' },
+  tools: { slug: 'tools', title: 'AI Tools & Applications', category: 'Tools', description: 'The products, agents, developer platforms and workflows turning AI capabilities into practical tools for people and organisations.', context: 'A product launch is only a starting point. Consider usability, integration, security, reliability and whether a tool meaningfully improves a real workflow.' },
+  business: { slug: 'business', title: 'AI Business & Economics', category: 'Money', description: 'The commercial forces behind AI: company strategy, investment, pricing, infrastructure costs, competition and the economics of adoption.', context: 'Track who is investing, who is paying, where costs sit and whether the business model can sustain the value being promised.' },
+  policy: { slug: 'policy', title: 'AI Policy, Safety & Society', category: 'Policy', description: 'The laws, governance choices, safety debates and public-interest questions influencing how AI is developed and deployed.', context: 'Separate proposals from enacted rules, stated intentions from enforceable obligations, and evidence-backed risks from speculation.' },
 }
 
 export default function TopicPage({ topic, articles, isPremium, pieces }) {
+  const collectionSchema = buildCollectionSchema({
+    name: topic.title,
+    description: topic.description,
+    path: `/topics/${topic.slug}`,
+    items: articles.map(article => ({ name: article.title, url: `https://www.pulseaibrief.com/article/${encodeURIComponent(article.id)}` })),
+  })
   return (
     <SiteChrome active="/topics">
       <Head>
@@ -22,6 +29,7 @@ export default function TopicPage({ topic, articles, isPremium, pieces }) {
         <meta name="description" content={topic.description} />
         <meta property="og:title" content={topic.title} />
         <meta property="og:description" content={topic.description} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(collectionSchema) }} />
       </Head>
       <section className="page-hero">
         <Link href="/topics" className="back-link">← All topics</Link>
