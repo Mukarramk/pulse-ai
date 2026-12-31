@@ -1846,3 +1846,29 @@ picture { display:contents; }
   .editorial-archive-content h5 { font-size: 25px; }
   .editorial-archive-arrow { width: 28px; height: 28px; font-size: 15px; }
 }
+
+/* Editorial-only typography: literary display serif with a restrained calligraphic letter accent. */
+.editorial-article-shell .editorial-article-header h1,
+.editorial-article-shell .editorial-article-body > h1:first-child {
+  font-family: var(--font-editorial-display), Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -.035em;
+}
+.editorial-letter .editorial-article-body > h1:first-child {
+  margin: 0 0 20px;
+  font-size: clamp(38px, 6vw, 58px);
+  line-height: 1.04;
+}
+.editorial-letter .editorial-article-body > h1:first-child + p:first-of-type {
+  margin: 0 0 28px;
+  color: #806b4b;
+  font-family: var(--font-editorial-script), cursive;
+  font-size: clamp(30px, 4vw, 38px);
+  line-height: 1.25;
+}
+.editorial-letter .editorial-article-body > p:last-child strong {
+  color: #806b4b;
+  font-family: var(--font-editorial-script), cursive;
+  font-size: 32px;
+  font-weight: 400;
+}
