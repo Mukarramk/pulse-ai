@@ -1,6 +1,6 @@
 const test = require('node:test')
 const assert = require('node:assert')
-const { allPieces, getRelated } = require('../lib/related')
+const { allPieces, getRelated, getTopicPieces } = require('../lib/related')
 const { TOPIC_PIECES } = require('../lib/topics')
 
 const hrefs = allPieces().map(p => p.href)
@@ -10,7 +10,7 @@ test('every piece listed under a topic exists', () => {
 })
 
 test('every piece belongs to a topic', () => {
-  const listed = new Set(Object.values(TOPIC_PIECES).flat())
+  const listed = new Set(Object.keys(TOPIC_PIECES).flatMap(topic => getTopicPieces(topic).map(p => p.href)))
   assert.deepStrictEqual(hrefs.filter(h => !listed.has(h) && h !== '/blog/welcome-to-pulseai'), [])
 })
 
