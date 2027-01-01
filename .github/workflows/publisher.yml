@@ -1,0 +1,92 @@
+name: Publish articles
+
+# Lets the named publisher put articles live without the owner, and nothing else.
+# pull_request_target always uses this file and the check scripts from main, so a submission
+# cannot change the rules it is judged by. Submissions must come from the publisher's own fork.
+on:
+  pull_request_target:
+    branches:
+      - main
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+
+permissions: {}
+
+concurrency:
+  group: publish-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    if: >-
+      github.event.pull_request.user.login == 'Vanita-PulseAI' &&
+      github.event.pull_request.head.repo.owner.login == 'Vanita-PulseAI' &&
+      github.event.pull_request.head.repo.full_name != github.repository &&
+      !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      report: ${{ steps.rules.outputs.report }}
+      editorial: ${{ steps.rules.outputs.editorial }}
+    steps:
+      - name: Check out the live site
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: npm ci
+      - name: Apply the publishing rules
+        id: rules
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/publisher-check.js
+      - name: Test and build the site with the article
+        run: |
+          npm test
+          npm run build
+
+  publish:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      PR: ${{ github.event.pull_request.number }}
+      SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - name: Approve and merge exactly the version that was checked
+        run: |
+          gh api -X POST "repos/$REPO/pulls/$PR/reviews" -f commit_id="$SHA" -f event=APPROVE -f body="Publishing checks passed."
+          gh api -X PUT "repos/$REPO/pulls/$PR/merge" -f sha="$SHA" -f merge_method=merge
+      - name: Email a newly published editorial
+        # A merge made by this workflow does not start other workflows by itself.
+        if: needs.check.outputs.editorial != ''
+        env:
+          SLUG: ${{ needs.check.outputs.editorial }}
+        run: gh workflow run send-monthly-editorial.yml --repo "$REPO" --ref main -f slug="$SLUG"
+
+  explain:
+    needs: [check, publish]
+    if: failure()
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Say why it was not published
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPORT: ${{ needs.check.outputs.report }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          URL: repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/comments
+        run: |
+          body="Not published yet."$'\n\n'"${REPORT:-The test, build or merge step failed. Details: $RUN}"
+          gh api -X POST "$URL" -f body="$body"
