@@ -4,9 +4,15 @@ const Parser = require('rss-parser')
 const feeds = require('../data/feeds')
 const { fetchAllFeeds } = require('../lib/rss')
 
+test('Policy and Tools sources cannot spill into other categories', () => {
+  const only = url => feeds.find(f => f.url === url).onlyCategory
+  assert.strictEqual(only('https://www.medianama.com/feed/'), 'Policy')
+  assert.strictEqual(only('https://thenewstack.io/feed/'), 'Tools')
+})
+
 test('a Money-only feed never supplies another category', async t => {
   const moneyOnly = feeds.filter(f => f.onlyCategory === 'Money').map(f => f.url)
-  assert.strictEqual(moneyOnly.length, 3)
+  assert.strictEqual(moneyOnly.length, 4)
   const pubDate = new Date().toISOString()
   t.mock.method(Parser.prototype, 'parseURL', async url => ({
     items: url !== moneyOnly[0] ? [] : [

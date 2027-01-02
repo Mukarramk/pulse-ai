@@ -11,5 +11,9 @@ module.exports = [
   { title: "Crunchbase News",   url: "https://news.crunchbase.com/feed/", fundingFeed: true, onlyCategory: "Money" },
   { title: "EU-Startups",       url: "https://www.eu-startups.com/feed/", fundingFeed: true, onlyCategory: "Money" },
   { title: "Ars Technica Policy", url: "https://feeds.arstechnica.com/arstechnica/tech-policy" },
-  { title: "The Verge Policy",  url: "https://www.theverge.com/rss/policy/index.xml" }
+  { title: "The Verge Policy",  url: "https://www.theverge.com/rss/policy/index.xml" },
+  // Each supplies one category only.
+  { title: "Inc42",             url: "https://inc42.com/feed/", fundingFeed: true, onlyCategory: "Money" },
+  { title: "MediaNama",         url: "https://www.medianama.com/feed/", onlyCategory: "Policy" },
+  { title: "The New Stack",     url: "https://thenewstack.io/feed/", onlyCategory: "Tools" }
 ]
