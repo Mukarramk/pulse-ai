@@ -10,6 +10,9 @@ module.exports = [
   { title: "Entrackr",          url: "https://entrackr.com/rss", fundingFeed: true, onlyCategory: "Money" },
   { title: "Crunchbase News",   url: "https://news.crunchbase.com/feed/", fundingFeed: true, onlyCategory: "Money" },
   { title: "EU-Startups",       url: "https://www.eu-startups.com/feed/", fundingFeed: true, onlyCategory: "Money" },
+  // Extra supply for Models, which often has nothing new over holidays. Models only.
+  { title: "Ars Technica AI",   url: "https://arstechnica.com/ai/feed/", onlyCategory: "Models" },
+  { title: "MarkTechPost",      url: "https://www.marktechpost.com/feed/", onlyCategory: "Models" },
   { title: "Ars Technica Policy", url: "https://feeds.arstechnica.com/arstechnica/tech-policy" },
   { title: "The Verge Policy",  url: "https://www.theverge.com/rss/policy/index.xml" }
 ]

@@ -17,3 +17,8 @@ test('a Money-only feed never supplies another category', async t => {
   const items = await fetchAllFeeds()
   assert.deepStrictEqual(items.map(i => [i.category, i.link]), [['Money', 'https://example.org/a']])
 })
+
+test('the extra model news feeds cannot spill into other categories', () => {
+  const extra = ['https://arstechnica.com/ai/feed/', 'https://www.marktechpost.com/feed/']
+  for (const url of extra) assert.strictEqual(feeds.find(f => f.url === url).onlyCategory, 'Models')
+})
